@@ -1552,6 +1552,173 @@ app.post("/api/gemini/command", async (req, res) => {
   }
 });
 
+interface DailyNewsHeadline {
+  text: string;
+  source: string;
+  url: string;
+}
+
+interface DailyNewsPayload {
+  date: string;
+  updatedAt: string;
+  headlines: DailyNewsHeadline[];
+  sources: Array<{ url: string; title: string }>;
+}
+
+const DAILY_NEWS_CACHE_TTL_MS = 3 * 60 * 60 * 1000;
+let cachedDailyNews: { fetchedAt: number; payload: DailyNewsPayload } | null = null;
+
+function sanitizeHttpLink(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return "";
+  try {
+    const u = new URL(trimmed);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : "";
+  } catch {
+    return "";
+  }
+}
+
+app.get("/api/music/trending-news", async (req, res) => {
+  const forceRefresh = req.query.refresh === "1" || req.query.refresh === "true";
+  const todayKey = new Date().toISOString().slice(0, 10);
+
+  if (
+    !forceRefresh &&
+    cachedDailyNews &&
+    cachedDailyNews.payload.date === todayKey &&
+    Date.now() - cachedDailyNews.fetchedAt < DAILY_NEWS_CACHE_TTL_MS
+  ) {
+    res.json({ ...cachedDailyNews.payload, cached: true });
+    return;
+  }
+
+  if (!process.env.GEMINI_API_KEY) {
+    res.status(503).json({ error: "GEMINI_API_KEY is not configured." });
+    return;
+  }
+
+  try {
+    const systemInstruction = [
+      "You are the daily trending music news desk for HeatsNoHits.",
+      "Use Google Search to gather today's top 5 trending music news stories (new album or single drops, chart movers, Amapiano/Afrobeat/Hip-Hop/Pop/Electronic highlights, tours, festivals, or major industry news).",
+      "Write each headline as a punchy, factual single-sentence news ticker line (max 140 characters).",
+      "Only include real URLs observed in Google Search results.",
+      "Return strictly a JSON object inside a ```json``` code fence with shape:",
+      '{"headlines":[{"text":"...","source":"Publication or site name","url":"https://..."}]}',
+    ].join("\n");
+
+    const interaction = await ai.interactions.create({
+      model: "gemini-helium",
+      input: `Gather today's (${todayKey}) top 5 trending global music news headlines and brief daily news script lines from Google Search.`,
+      system_instruction: systemInstruction,
+      tools: [{ type: "google_search" }],
+      generation_config: { thinking_level: "low" },
+      store: false,
+    });
+
+    const sources: Array<{ url: string; title: string }> = [];
+    const seenUrls = new Set<string>();
+    const addSource = (rawUrl: unknown, rawTitle?: unknown) => {
+      const cleanUrl = sanitizeHttpLink(rawUrl);
+      if (!cleanUrl || seenUrls.has(cleanUrl)) return;
+      seenUrls.add(cleanUrl);
+      let fallbackTitle = cleanUrl;
+      try {
+        fallbackTitle = new URL(cleanUrl).hostname.replace(/^www\./i, "");
+      } catch {}
+      const title =
+        typeof rawTitle === "string" && rawTitle.trim()
+          ? rawTitle.trim().slice(0, 80)
+          : fallbackTitle;
+      sources.push({ url: cleanUrl, title });
+    };
+
+    for (const step of interaction.steps ?? []) {
+      if (step.type === "model_output") {
+        for (const block of step.content ?? []) {
+          if (block.type === "text") {
+            for (const ann of block.annotations ?? []) {
+              if (ann.type === "url_citation" && ann.url) {
+                addSource(ann.url, ann.title);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const rawText = interaction.output_text?.trim() || "";
+    const fenceMatch = rawText.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const jsonCandidate = (fenceMatch ? fenceMatch[1] : rawText).trim();
+    let parsedHeadlines: DailyNewsHeadline[] = [];
+
+    try {
+      const start = jsonCandidate.indexOf("{");
+      const end = jsonCandidate.lastIndexOf("}");
+      if (start >= 0 && end > start) {
+        const sliced = jsonCandidate
+          .slice(start, end + 1)
+          .replace(/,\s*([}\]])/g, "$1");
+        const parsed = JSON.parse(sliced) as {
+          headlines?: Array<Record<string, unknown>>;
+        };
+        if (Array.isArray(parsed.headlines)) {
+          parsedHeadlines = parsed.headlines
+            .map((h) => {
+              const text = String(h?.text || "").replace(/\s+/g, " ").trim().slice(0, 180);
+              if (!text) return null;
+              const url = sanitizeHttpLink(h?.url);
+              if (url) addSource(url, h?.source);
+              let source = String(h?.source || "").trim().slice(0, 40);
+              if (!source && url) {
+                try {
+                  source = new URL(url).hostname.replace(/^www\./i, "");
+                } catch {}
+              }
+              return { text, source: source || "Music News", url };
+            })
+            .filter((item): item is DailyNewsHeadline => Boolean(item))
+            .slice(0, 6);
+        }
+      }
+    } catch {
+      parsedHeadlines = [];
+    }
+
+    if (!parsedHeadlines.length && rawText) {
+      parsedHeadlines = rawText
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^[-*•\d.)\s]+/, "").trim())
+        .filter((line) => line.length >= 16 && !line.startsWith("{") && !line.startsWith("```"))
+        .slice(0, 5)
+        .map((line, i) => ({
+          text: line.slice(0, 180),
+          source: sources[i]?.title || "Google Search",
+          url: sources[i]?.url || "",
+        }));
+    }
+
+    if (!parsedHeadlines.length) {
+      res.status(502).json({ error: "No trending music news headlines returned." });
+      return;
+    }
+
+    const payload: DailyNewsPayload = {
+      date: todayKey,
+      updatedAt: new Date().toISOString(),
+      headlines: parsedHeadlines,
+      sources: sources.slice(0, 8),
+    };
+    cachedDailyNews = { fetchedAt: Date.now(), payload };
+    res.json({ ...payload, cached: false });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to fetch trending daily music news.";
+    res.status(502).json({ error: message });
+  }
+});
+
 async function startServer() {
   const server = http.createServer(app);
 

@@ -1743,8 +1743,9 @@
     #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) .home-icon-page,
     #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) .home-icon-page {
       margin-top: 0;
+      margin-bottom: 0;
       padding-top: 0;
-      padding-bottom: clamp(5px, 0.9dvh, 9px);
+      padding-bottom: 0;
     }
 
     #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) .home-stage-hero,
@@ -1763,9 +1764,9 @@
       border-bottom: none;
     }
 
-    #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) .footer-transport-gadget,
+    #pastel-player-shell.is-home-tab:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) .footer-transport-gadget,
     #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) .footer-transport-gadget {
-      margin-top: auto;
+      margin-top: 0;
       margin-bottom: calc(env(safe-area-inset-bottom, 0px));
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
@@ -3833,18 +3834,78 @@
       justify-content: space-between;
       gap: 8px;
       padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 0;
-      background:
-        linear-gradient(180deg, rgba(241, 245, 249, 0.05) 0%, rgba(226, 232, 240, 0.05) 100%),
-        radial-gradient(circle at 18% 18%, rgba(236, 72, 153, 0.22), transparent 45%),
-        radial-gradient(circle at 82% 80%, rgba(34, 211, 238, 0.24), transparent 48%),
-        rgba(8, 11, 26, 0.82);
-      -webkit-backdrop-filter: blur(24px) saturate(1.55);
-      backdrop-filter: blur(24px) saturate(1.55);
+      background: #070616;
       overflow-y: auto;
+      overflow-x: hidden;
+      isolation: isolate;
     }
 
     .portal-login-overlay.is-open {
       display: flex;
+    }
+
+    /* Login Page Only: Hidden SVG Displacement Filter Definitions */
+    .portal-login-svg-defs {
+      position: fixed;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Login Page Only: Dense Organic Color Transitions Layer feeding SVG Displacement */
+    .portal-login-organic-bg {
+      display: none;
+      position: fixed;
+      inset: -14%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 46% 38% at 14% 18%, rgba(236, 72, 153, 0.92) 0%, rgba(190, 24, 93, 0.56) 36%, transparent 72%),
+        radial-gradient(ellipse 52% 42% at 86% 22%, rgba(6, 182, 212, 0.92) 0%, rgba(14, 116, 144, 0.52) 40%, transparent 74%),
+        radial-gradient(ellipse 48% 44% at 24% 82%, rgba(124, 58, 237, 0.94) 0%, rgba(79, 70, 229, 0.58) 42%, transparent 76%),
+        radial-gradient(ellipse 42% 36% at 82% 84%, rgba(251, 146, 60, 0.82) 0%, rgba(244, 63, 94, 0.54) 38%, transparent 72%),
+        radial-gradient(ellipse 38% 34% at 52% 48%, rgba(20, 184, 166, 0.72) 0%, rgba(56, 189, 248, 0.42) 45%, transparent 78%),
+        conic-gradient(from 135deg at 50% 50%, #ec4899, #8b5cf6, #06b6d4, #14b8a6, #fb7185, #6366f1, #ec4899);
+      filter: url(#login-svg-mesh-warp) saturate(1.28) contrast(1.08);
+      transform-origin: center;
+      animation: portalOrganicFlow 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .portal-login-organic-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-radial-gradient(circle at 28% 32%, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.02) 22px, rgba(6, 182, 212, 0.24) 44px, rgba(236, 72, 153, 0.22) 66px, transparent 88px),
+        repeating-conic-gradient(from 18deg at 70% 62%, rgba(168, 85, 247, 0.26) 0deg 22deg, rgba(34, 211, 238, 0.24) 22deg 44deg, rgba(251, 113, 133, 0.22) 44deg 66deg, rgba(20, 184, 166, 0.2) 66deg 90deg);
+      mix-blend-mode: soft-light;
+      opacity: 0.9;
+    }
+
+    .portal-login-organic-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 8, 22, 0.14) 0%, rgba(5, 6, 18, 0.56) 100%);
+    }
+
+    .portal-login-overlay.is-open .portal-login-organic-bg {
+      display: block;
+    }
+
+    @keyframes portalOrganicFlow {
+      0% { transform: scale(1.04) translate3d(-1.5%, -1%, 0) rotate(0deg); }
+      50% { transform: scale(1.1) translate3d(1.5%, 1.2%, 0) rotate(4deg); }
+      100% { transform: scale(1.06) translate3d(-1%, 2%, 0) rotate(-3deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portal-login-organic-bg {
+        animation: none;
+      }
     }
 
     /* Top Head Bar (Appears Strictly on the Login Page Only): White Musical CDJs Logo + Neon Blinking HeatsNoHits */
@@ -3871,7 +3932,24 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.56);
       flex-shrink: 0;
       position: relative;
+      z-index: 2;
+      isolation: isolate;
       overflow: hidden;
+    }
+
+    .portal-login-overlay.is-open .portal-login-top-head::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      z-index: -1;
+      border-radius: 22px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 16% 50%, rgba(236, 72, 153, 0.65), transparent 52%),
+        radial-gradient(circle at 84% 50%, rgba(6, 182, 212, 0.68), transparent 54%),
+        conic-gradient(from 90deg at 50% 50%, rgba(139, 92, 246, 0.48), rgba(20, 184, 166, 0.44), rgba(251, 113, 133, 0.46), rgba(139, 92, 246, 0.48));
+      filter: url(#login-svg-btn-warp) blur(2px) saturate(1.4);
+      opacity: 0.56;
     }
 
     .portal-login-overlay.is-open .portal-login-top-head {
@@ -3947,25 +4025,60 @@
       }
     }
 
-    .portal-login-card {
+    .portal-login-card-wrap {
+      position: relative;
+      z-index: 2;
       width: min(390px, 95vw);
       max-height: calc(100dvh - 158px);
       margin: auto 0;
+      display: flex;
+      border-radius: 25px;
+      flex-shrink: 0;
+      isolation: isolate;
+      animation: portalLoginPopLeft 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* SVG displacement optical warp ring anchored around the rounded corners of the login card */
+    .portal-login-card-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 30px;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(236, 72, 153, 0.92) 0%, transparent 46%),
+        radial-gradient(circle at 92% 12%, rgba(6, 182, 212, 0.94) 0%, transparent 48%),
+        radial-gradient(circle at 12% 92%, rgba(124, 58, 237, 0.94) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(251, 146, 60, 0.88) 0%, transparent 48%),
+        conic-gradient(from 40deg at 50% 50%, rgba(34, 211, 238, 0.65), rgba(244, 114, 182, 0.65), rgba(167, 139, 250, 0.65), rgba(45, 212, 191, 0.65), rgba(34, 211, 238, 0.65));
+      filter: url(#login-svg-card-warp) blur(1.5px) saturate(1.45);
+      opacity: 0.82;
+    }
+
+    .portal-login-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-height: 100%;
+      margin: 0;
       overflow-y: auto;
       padding: 16px 16px;
       border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.44);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(30, 22, 62, 0.72));
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(24, 16, 56, 0.66) 58%, rgba(10, 12, 32, 0.78));
+      -webkit-backdrop-filter: blur(20px) saturate(1.75);
+      backdrop-filter: blur(20px) saturate(1.75);
       box-shadow:
         var(--pad-line-streak),
-        0 24px 60px rgba(4, 6, 18, 0.6),
-        0 0 34px rgba(139, 92, 246, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.56);
+        0 24px 60px rgba(4, 6, 18, 0.58),
+        0 0 36px rgba(139, 92, 246, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.62);
       color: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      animation: portalLoginPopLeft 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes portalLoginPopLeft {
@@ -4037,21 +4150,37 @@
 
     .portal-login-submit-btn {
       position: relative;
+      isolation: isolate;
       height: 42px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.68);
-      background: linear-gradient(125deg, #ec4899 0%, #8b5cf6 48%, #06b6d4 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.74);
+      background: transparent;
       color: #ffffff;
       font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.04em;
+      text-shadow: 0 1px 6px rgba(10, 8, 24, 0.52);
       cursor: pointer;
       overflow: hidden;
       box-shadow:
-        0 10px 24px rgba(139, 92, 246, 0.42),
-        0 0 18px rgba(34, 211, 238, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.64);
+        0 10px 26px rgba(139, 92, 246, 0.46),
+        0 0 20px rgba(34, 211, 238, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
       transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .portal-login-submit-btn::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 25%, #ec4899 0%, transparent 52%),
+        radial-gradient(circle at 86% 78%, #06b6d4 0%, transparent 54%),
+        radial-gradient(circle at 52% 10%, #fb7185 0%, transparent 48%),
+        conic-gradient(from 120deg at 50% 50%, #ec4899, #8b5cf6, #06b6d4, #14b8a6, #fb923c, #ec4899);
+      filter: url(#login-svg-btn-warp) saturate(1.32);
     }
 
     .portal-login-submit-btn:hover {
@@ -4141,10 +4270,13 @@
     }
 
     .portal-social-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       height: 38px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       font-size: 9.5px;
       font-weight: 800;
@@ -4155,6 +4287,20 @@
       gap: 1px;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .portal-social-btn::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(236, 72, 153, 0.45), transparent 58%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.45), transparent 58%),
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.35), transparent 68%);
+      filter: url(#login-svg-btn-warp) saturate(1.3);
+      opacity: 0.72;
     }
 
     .portal-social-btn:hover {
@@ -5888,7 +6034,7 @@
     }
 
     body[data-user-role="player"] .home-quick-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-content: flex-start;
     }
 
     .home-dir-admin-badge {
@@ -5940,7 +6086,7 @@
     .home-icon-page {
       display: flex;
       flex-direction: column;
-      gap: clamp(7px, 1.1dvh, 11px);
+      gap: 0;
       flex: 1 1 auto;
       min-width: 0;
       width: 100%;
@@ -5960,8 +6106,10 @@
 
     .home-stage-hero {
       position: relative;
-      border-radius: 22px;
-      padding: clamp(12px, 1.8dvh, 16px) clamp(12px, 2.8vw, 16px);
+      z-index: 2;
+      flex: 0 0 auto;
+      border-radius: 22px 22px 0 0;
+      padding: clamp(12px, 1.8dvh, 16px) clamp(12px, 2.8vw, 16px) 0;
       background:
         radial-gradient(circle at 22% 16%, rgba(248, 250, 252, 0.2) 0%, rgba(255, 255, 255, 0.04) 44%, transparent 72%),
         linear-gradient(160deg, rgba(241, 245, 249, 0.14) 0%, rgba(255, 255, 255, 0.04) 28%, rgba(12, 14, 28, 0.44) 64%, rgba(6, 8, 18, 0.6) 100%),
@@ -5969,6 +6117,7 @@
       backdrop-filter: blur(12px) saturate(150%);
       -webkit-backdrop-filter: blur(12px) saturate(150%);
       border: 1.5px solid rgba(255, 255, 255, 0.42);
+      border-bottom: none;
       box-shadow: var(--pad-line-streak), var(--card-inset), 0 10px 24px rgba(6, 8, 18, 0.34);
       display: flex;
       flex-direction: column;
@@ -6016,10 +6165,112 @@
       line-height: 1.35;
     }
 
+    .home-daily-news {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      min-width: 0;
+    }
+
+    .home-daily-news-tag {
+      flex: 0 0 auto;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.32), rgba(255, 110, 199, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+    }
+
+    .home-daily-news-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .home-daily-news-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: opacity 0.22s ease;
+    }
+
+    .home-daily-news-text.is-fading {
+      opacity: 0;
+    }
+
+    .home-daily-news-meta {
+      font-size: 9.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-daily-news-acts {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .home-daily-news-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .home-daily-news-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .home-daily-news-btn:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+
     .home-quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
       gap: 6px;
+      flex-wrap: nowrap;
+      margin-bottom: -1px;
+      position: relative;
+      z-index: 5;
+      min-width: 0;
     }
 
     /* Table-Manner Recently Added Audio & Album Picture Slideshow inside HeatsnoHit Hero */
@@ -6216,14 +6467,16 @@
     }
 
     .home-quick-btn {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 8px 4px;
-      border-radius: 14px;
+      padding: 8px 6px 11px;
+      border-radius: 14px 14px 0 0;
       border: 1px solid rgba(255, 255, 255, 0.34);
+      border-bottom: none;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
       color: var(--text-primary);
       font-size: 10px;
@@ -6235,6 +6488,60 @@
     .home-quick-btn:hover {
       transform: translateY(-1px);
       background: linear-gradient(135deg, rgba(255, 110, 199, 0.28), rgba(34, 211, 238, 0.24));
+    }
+
+    .home-quick-sort-btn {
+      position: relative;
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      padding: 8px 14px 13px;
+      margin-bottom: -2px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+    }
+
+    #home-btn-heatsnohit {
+      flex: 0 0 auto;
+      width: auto;
+      padding: 7px 12px;
+      margin-bottom: 6px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      white-space: nowrap;
+    }
+
+    .home-quick-sort-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-quick-sort-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .home-quick-sort-native option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    html[data-picker-mode="purewhite"] .home-quick-sort-native option,
+    html[data-picker-mode="snowwhite"] .home-quick-sort-native option {
+      background: #f8fafc;
+      color: #0f172a;
     }
 
     /* Full Player Container Inside Vinyl Icon Page & Flip-Up Pop-Up Window */
@@ -9971,13 +10278,15 @@
     .home-music-directory {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0;
       flex: 1 1 auto;
-      min-height: 0;
+      min-width: 0;
+      min-height: clamp(280px, 46dvh, 480px);
+      margin-bottom: 0;
     }
 
     .home-discover-card {
-      border-radius: 18px;
+      border-radius: 0;
       padding: 10px 11px;
       background:
         radial-gradient(circle at 18% 12%, rgba(248, 250, 252, 0.16) 0%, transparent 48%),
@@ -10048,6 +10357,16 @@
     .home-dir-mini-btn:hover {
       transform: translateY(-1px);
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(255, 110, 199, 0.2));
+    }
+
+    .home-dir-mini-btn.is-active {
+      border-color: rgba(34, 211, 238, 0.62);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(99, 102, 241, 0.22));
+    }
+
+    .home-dir-mini-btn.is-cloud-connected {
+      border-color: rgba(52, 211, 153, 0.65);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.24), rgba(34, 211, 238, 0.18));
     }
 
     .home-discover-form {
@@ -10192,8 +10511,8 @@
 
     .home-catalogue-card {
       position: relative;
-      border-radius: 18px 18px 0 0;
-      padding: 10px 11px calc(8px + env(safe-area-inset-bottom, 0px));
+      border-radius: 0;
+      padding: 12px 11px 10px 70px;
       background:
         radial-gradient(circle at 18% 12%, rgba(248, 250, 252, 0.16) 0%, transparent 48%),
         linear-gradient(162deg, rgba(241, 245, 249, 0.13) 0%, rgba(255, 255, 255, 0.03) 26%, rgba(12, 14, 28, 0.46) 64%, rgba(6, 8, 18, 0.62) 100%),
@@ -10201,13 +10520,16 @@
       backdrop-filter: blur(12px) saturate(150%);
       -webkit-backdrop-filter: blur(12px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.34);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
       border-bottom: none;
       box-shadow: var(--pad-line-streak), var(--card-inset), 0 10px 24px rgba(6, 8, 18, 0.32);
       display: flex;
       flex-direction: column;
       gap: 8px;
       flex: 1 1 auto;
-      min-height: 0;
+      margin-bottom: 0;
+      min-width: 0;
+      min-height: clamp(270px, 44dvh, 460px);
       overflow: hidden;
       isolation: isolate;
     }
@@ -10215,8 +10537,18 @@
     .home-catalogue-controls {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .home-catalogue-left-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
       flex-wrap: wrap;
     }
 
@@ -10224,7 +10556,10 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
+      min-width: 0;
       overflow-x: auto;
+      overflow-y: hidden;
       padding-bottom: 2px;
       scrollbar-width: none;
       touch-action: pan-x pan-y;
@@ -10235,12 +10570,13 @@
     }
 
     .home-genre-chip {
-      padding: 4px 9px;
+      flex: 0 0 auto;
+      padding: 5px 10px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-primary);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -10253,26 +10589,56 @@
     }
 
     .home-sort-select {
-      padding: 3px 8px;
-      height: 30px;
+      padding: 4px 10px;
+      min-height: 34px;
+      height: auto;
       max-width: 100%;
       border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(15, 23, 42, 0.42);
       color: var(--text-primary);
       font-size: 16px;
+      line-height: 1.25;
       font-weight: 700;
       outline: none;
       cursor: pointer;
+    }
+
+    .home-sort-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    html[data-picker-mode="purewhite"] .home-sort-select,
+    html[data-picker-mode="snowwhite"] .home-sort-select {
+      background: rgba(255, 255, 255, 0.72);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.28);
+    }
+
+    html[data-picker-mode="purewhite"] .home-sort-select option,
+    html[data-picker-mode="snowwhite"] .home-sort-select option {
+      background: #f8fafc;
+      color: #0f172a;
     }
 
     .home-directory-groups {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 140px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+      padding-bottom: 6px;
     }
 
     .home-genre-section {
+      flex-shrink: 0;
+      min-width: 0;
       border-radius: 13px;
       padding: 7px 8px;
       background: rgba(255, 255, 255, 0.06);
@@ -10287,6 +10653,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      min-width: 0;
       padding: 2px 3px 4px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
@@ -10299,21 +10666,35 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .home-genre-section-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .home-genre-year-tag {
+      flex-shrink: 0;
       font-size: 9.5px;
       font-weight: 700;
       opacity: 0.78;
+      white-space: nowrap;
     }
 
     .home-dir-track-list {
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
     }
 
     .home-dir-track-row {
+      flex-shrink: 0;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -10375,12 +10756,18 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .home-dir-track-artist {
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .home-dir-pill {
+      flex-shrink: 0;
       font-size: 8.5px;
       font-weight: 800;
       padding: 1px 5px;
@@ -10389,6 +10776,7 @@
       background: rgba(255, 255, 255, 0.1);
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .home-dir-track-acts {
@@ -10398,10 +10786,17 @@
       flex-shrink: 0;
     }
 
+    .home-dir-track-acts .home-dir-mini-btn {
+      min-width: 28px;
+      min-height: 28px;
+      justify-content: center;
+      padding: 3px 7px;
+    }
+
     .home-dir-empty {
       text-align: center;
-      padding: 16px 10px;
-      font-size: 11px;
+      padding: 18px 10px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       display: flex;
       flex-direction: column;
@@ -10728,6 +11123,331 @@
     .admin-access-note.error {
       color: #fda4af;
     }
+
+    /* Vertical Floating Left Sliding Docker: "My Heats" (Album-Art Rail when closed, Slides Open on Swipe/Tap) */
+    .vld-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      background: rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(6px) saturate(120%) brightness(0.95);
+      -webkit-backdrop-filter: blur(6px) saturate(120%) brightness(0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .vld-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .vld-edge-tab {
+      display: none !important;
+    }
+
+    .vertical-left-docker-drawer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 60px;
+      max-width: 100%;
+      z-index: 26;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.05) 55%, rgba(0, 0, 0, 0.08) 100%);
+      backdrop-filter: blur(16px) saturate(150%) brightness(0.95);
+      -webkit-backdrop-filter: blur(16px) saturate(150%) brightness(0.95);
+      border-right: 1px solid rgba(255, 255, 255, 0.36);
+      border-top-left-radius: 0;
+      box-shadow: 4px 0 18px rgba(0, 0, 0, 0.16), inset -1px 0 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
+      overflow: hidden;
+      pointer-events: auto;
+      will-change: width;
+      touch-action: pan-y;
+    }
+
+    .vertical-left-docker-drawer.is-open {
+      width: min(82%, 272px);
+      padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.05) 55%, rgba(0, 0, 0, 0.1) 100%);
+      backdrop-filter: blur(20px) saturate(155%) brightness(0.95);
+      -webkit-backdrop-filter: blur(20px) saturate(155%) brightness(0.95);
+      border-top-right-radius: 16px;
+      border-right-color: rgba(255, 255, 255, 0.44);
+      box-shadow: 12px 0 30px rgba(0, 0, 0, 0.28), inset -1px 0 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .vld-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-header {
+      justify-content: space-between;
+    }
+
+    .vld-brand-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-brand-wrap {
+      align-items: flex-start;
+    }
+
+    .vld-brand {
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      transition: font-size 0.25s ease, letter-spacing 0.25s ease;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-brand {
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    .vld-owner-sub {
+      display: none;
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-owner-sub {
+      display: block;
+    }
+
+    .vld-close-btn {
+      display: none;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-close-btn {
+      display: inline-flex;
+    }
+
+    .vld-close-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .vld-track-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+    }
+
+    .vld-track-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-track-list {
+      align-items: stretch;
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    .vld-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 0;
+      border-radius: 11px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease, border-color 0.16s ease, padding 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .vld-track-row:hover .vld-art {
+      transform: scale(1.06);
+      border-color: #ffffff;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-track-row {
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 6px 7px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-track-row:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateX(2px);
+    }
+
+    .vld-track-row.is-active .vld-art {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72), 0 6px 14px rgba(0, 0, 0, 0.52);
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-track-row.is-active {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+    }
+
+    .vld-art {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(20, 20, 28, 0.92));
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .vld-meta {
+      display: none;
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-meta {
+      display: flex;
+    }
+
+    .vld-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vld-sub {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .vld-sub-detail {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .vld-pill {
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .vld-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .vld-empty-art {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .vld-empty-text {
+      display: none;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-empty {
+      padding: 20px 10px;
+    }
+
+    .vertical-left-docker-drawer.is-open .vld-empty-text {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -10805,17 +11525,6 @@
   </div>
 
   <div class="viewport-wrapper" id="viewport-wrapper">
-    <!-- Vertical Floating Left Sliding Docker Drawer: My Heats NumberedAHits -->
-    <aside class="vertical-left-docker-drawer" id="vld-drawer" aria-label="My Heats NumberedAHits Imported Audio Drawer">
-      <div class="vld-header">
-        <span class="vld-brand">My Heats NumberedAHits</span>
-        <button type="button" class="vld-close-btn" id="vld-close-btn" aria-label="Close Drawer">✕</button>
-      </div>
-      <div class="vld-track-list" id="vld-track-list">
-        <div class="vld-empty">No imported audios yet. Upload local audio files or import CSV tracks to see them here.</div>
-      </div>
-    </aside>
-
     <main id="pastel-player-shell" class="is-vinyl-tab">
       <div class="player-water-droplets-layer" id="player-water-droplets-layer" aria-hidden="true"></div>
       <div class="panel-overlay-backdrop" id="panel-overlay-backdrop" aria-hidden="true"></div>
@@ -11076,7 +11785,17 @@
             </div>
             <span class="portal-xp-pill" id="home-xp-pill" title="Your HeatNoHit XP Coins">0 XP</span>
           </div>
-          <div class="home-hero-sub" id="home-hero-sub">Recently added audio showcase, quick deck access, and live genre directory.</div>
+          <div class="home-daily-news" id="home-daily-news" aria-label="Trending Daily Music News">
+            <span class="home-daily-news-tag" id="home-daily-news-tag">Daily News</span>
+            <div class="home-daily-news-body" id="home-daily-news-body" role="button" tabindex="0" title="Tap for next trending headline">
+              <div class="home-daily-news-text" id="home-daily-news-text">Loading trending daily music news...</div>
+              <div class="home-daily-news-meta" id="home-daily-news-meta"></div>
+            </div>
+            <div class="home-daily-news-acts">
+              <a class="home-daily-news-btn" id="home-daily-news-link" href="#" target="_blank" rel="noopener noreferrer" title="Open source article" style="display:none;">↗</a>
+              <button type="button" class="home-daily-news-btn" id="btn-refresh-daily-news" aria-label="Refresh trending daily news" title="Refresh daily news">↻</button>
+            </div>
+          </div>
 
           <!-- Table-Manner Recently Added Audio Title & Album Picture Slideshow (replaces Settings in Home Hero while keeping Dock Settings intact) -->
           <div class="home-recent-table-box" id="home-recent-slideshow-box" aria-label="Recently Added Audio Slideshow">
@@ -11108,10 +11827,21 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none"></circle></svg>
               <span>Full Deck</span>
             </button>
-            <button type="button" class="home-quick-btn" id="home-btn-library" aria-label="Open Stored Library">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
-              <span>Library</span>
-            </button>
+            <div class="home-quick-btn home-quick-sort-btn" id="home-btn-sort-slot" title="Arrange catalogue order">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h14"></path>
+                <path d="M3 12h10"></path>
+                <path d="M3 18h6"></path>
+                <path d="M18 10v8"></path>
+                <path d="m15 15 3 3 3-3"></path>
+              </svg>
+              <span class="home-quick-sort-label" id="home-quick-sort-label">Genre &amp; Release</span>
+              <select class="home-quick-sort-native" id="home-catalogue-sort" aria-label="Arrange catalogue order">
+                <option value="genre_release">Genre &amp; Release</option>
+                <option value="release_desc">Newest Releases</option>
+                <option value="title_asc">Title A–Z</option>
+              </select>
+            </div>
             <button type="button" class="home-quick-btn" id="home-btn-heatsnohit" aria-label="Open Heatsnohit disc favorites">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8.5c-1.1-1.3-3.2-1.1-3.8.6-.5 1.4.4 2.7 3.8 4.9 3.4-2.2 4.3-3.5 3.8-4.9-.6-1.7-2.7-1.9-3.8-.6z" fill="currentColor" stroke="none"></path></svg>
               <span>Heatsnohit disc</span>
@@ -11126,9 +11856,10 @@
               <div class="home-dir-title-wrap">
                 <span class="home-dir-title">Google Music &amp; Filelist Extractor</span>
                 <span class="home-dir-admin-badge" id="home-discover-admin-badge">Admin Mode</span>
-                <span class="home-dir-count-badge" id="home-dir-total-badge">0 tracks</span>
               </div>
               <div class="home-dir-header-actions">
+                <button type="button" class="home-dir-mini-btn is-active" id="btn-home-auto-transfer" title="Automatically scan links and transfer extracted releases straight into the catalogue">Auto: ON</button>
+                <button type="button" class="home-dir-mini-btn" id="btn-home-cloud-sync" title="Sign in with Google to publish releases for all users">Cloud</button>
                 <button type="button" class="home-dir-mini-btn" id="btn-home-import-csv-file" title="Upload CSV filelist or Audio files">Import CSV/Audio</button>
                 <button type="button" class="home-dir-mini-btn" id="btn-home-export-csv" title="Download organized catalogue as CSV">Export CSV</button>
                 <input type="file" id="home-csv-audio-input" accept=".csv,.txt,text/csv,audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" multiple style="display:none;" />
@@ -11162,25 +11893,27 @@
             </div>
           </section>
 
-          <section class="home-catalogue-card" aria-label="Audio Catalogue">
-            <!-- Vertical Floating Left Sliding Docker Drawer: My Heats NumberedAHits (Fitted inside filelist border) -->
-            <aside class="vertical-left-docker-drawer" id="vld-drawer" aria-label="My Heats NumberedAHits Imported Audio Drawer">
-              <div class="vld-header">
-                <span class="vld-brand">My Heats NumberedAHits</span>
+          <section class="home-catalogue-card" id="home-catalogue-card" aria-label="Audio Catalogue">
+            <!-- Backdrop for My Heats Left Sliding Docker -->
+            <div class="vld-backdrop" id="vld-backdrop" aria-hidden="true"></div>
+
+            <!-- Vertical Floating Left Sliding Docker: My Heats (Album-art rail when closed, slides open on swipe/tap) -->
+            <aside class="vertical-left-docker-drawer" id="vld-drawer" aria-label="My Heats Imported Audio Drawer">
+              <div class="vld-header" id="vld-header" role="button" tabindex="0" title="Tap or swipe right to expand My Heats" aria-label="Toggle My Heats side docker">
+                <div class="vld-brand-wrap">
+                  <span class="vld-brand">My Heats</span>
+                  <span class="vld-owner-sub" id="vld-owner-sub">My Imported Audios</span>
+                </div>
                 <button type="button" class="vld-close-btn" id="vld-close-btn" aria-label="Close Drawer">✕</button>
               </div>
               <div class="vld-track-list" id="vld-track-list">
-                <div class="vld-empty">No imported audios yet. Upload local audio files or import CSV tracks to see them here.</div>
+                <div class="vld-empty" role="button" tabindex="0" aria-label="No imported audios yet">
+                  <div class="vld-empty-art">♪</div>
+                  <div class="vld-empty-text">No imported audios yet. Upload local audio files or import CSV tracks to see them here.</div>
+                </div>
               </div>
             </aside>
 
-            <div class="home-catalogue-controls">
-              <select class="home-sort-select" id="home-catalogue-sort" aria-label="Arrange catalogue order">
-                <option value="genre_release">Genre &amp; Release</option>
-                <option value="release_desc">Newest Releases</option>
-                <option value="title_asc">Title A–Z</option>
-              </select>
-            </div>
             <div class="home-genre-chips" id="home-genre-chips" role="tablist" aria-label="Filter by Genre"></div>
             <div class="home-directory-groups" id="home-directory-groups"></div>
           </section>
@@ -11939,7 +12672,7 @@
           </div>
 
           <div class="settings-workspace">
-            <!-- Left Icon Button Rail (Mixer icon above Streaming Sync, sliding openly to the right) -->
+            <!-- Left Icon Button Rail (Mixer icon above Streaming Sync, Profile below, sliding openly to the right) -->
             <nav class="settings-left-rail" aria-label="Settings Sections">
               <button type="button" class="settings-rail-btn" id="btn-settings-nav-music" title="Mixer &amp; Music Settings (EQ &amp; Master Volume)" aria-pressed="false">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -11961,10 +12694,117 @@
                 </svg>
                 <span>Sync</span>
               </button>
+              <button type="button" class="settings-rail-btn" id="btn-settings-nav-profile" title="User Personal Information &amp; Insights" aria-pressed="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Profile</span>
+              </button>
             </nav>
 
             <!-- Right Sub-Page Container (vertically organized, right-edge breathing space) -->
             <div class="settings-right-pane" id="settings-right-pane">
+              <!-- Sub-Page 3: User Personal Information & Liquid Chart Insights -->
+              <section class="settings-subpage" id="settings-page-profile" aria-label="User Personal Information">
+                <div class="settings-subpage-head">
+                  <span class="settings-subpage-title">User’s personal information</span>
+                  <span class="stream-account-pill" id="profile-status-pill">Active Listener</span>
+                </div>
+
+                <div class="profile-liquid-backdrop-container" style="position:relative; border-radius:20px; overflow:hidden; padding:16px; margin-bottom:12px; background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(34,211,238,0.18)); border: 1px solid rgba(255,255,255,0.32); backdrop-filter: blur(16px);">
+                  <div style="position:absolute; inset:0; background: radial-gradient(circle at 75% 25%, rgba(255,220,100,0.55) 0%, transparent 60%), radial-gradient(circle at 20% 80%, rgba(34,211,238,0.45) 0%, transparent 55%), radial-gradient(circle at 50% 50%, rgba(139,92,246,0.5) 0%, transparent 70%); mix-blend-mode: screen; pointer-events:none;"></div>
+                  <div style="position:absolute; inset:0; background: linear-gradient(150deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 40%, rgba(16,12,34,0.42) 100%); backdrop-filter: blur(10px) saturate(160%); pointer-events:none;"></div>
+
+                  <div style="position:relative; z-index:2;">
+                    <div style="font-size:12px; font-weight:800; letter-spacing:0.3px; color:var(--text-primary); margin-bottom:10px; text-transform:uppercase; text-shadow:0 1px 4px rgba(0,0,0,0.4);">
+                      User’s Personal Information &amp; Insights
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+                      <div>
+                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Full Name &amp; Surname</label>
+                        <input type="text" class="pastel-input" id="profile-input-name" placeholder="e.g. Alex Morgan" style="width:100%; font-size:11.5px; padding:5px 8px;" />
+                      </div>
+                      <div>
+                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Age</label>
+                        <input type="number" class="pastel-input" id="profile-input-age" placeholder="e.g. 26" style="width:100%; font-size:11.5px; padding:5px 8px;" />
+                      </div>
+                      <div>
+                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Gender</label>
+                        <input type="text" class="pastel-input" id="profile-input-gender" placeholder="e.g. Non-binary" style="width:100%; font-size:11.5px; padding:5px 8px;" />
+                      </div>
+                      <div>
+                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Ethnic Group Type</label>
+                        <input type="text" class="pastel-input" id="profile-input-ethnic" placeholder="e.g. Global Citizen" style="width:100%; font-size:11.5px; padding:5px 8px;" />
+                      </div>
+                      <div>
+                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Communication Info</label>
+                        <input type="text" class="pastel-input" id="profile-input-comm" placeholder="e.g. alex@hnh.musi" style="width:100%; font-size:11.5px; padding:5px 8px;" />
+                      </div>
+                      <div>
+                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Favorite Genre</label>
+                        <input type="text" class="pastel-input" id="profile-input-genre" placeholder="e.g. Pastel Neon Electronic" style="width:100%; font-size:11.5px; padding:5px 8px;" />
+                      </div>
+                    </div>
+                    <div style="margin-bottom:10px;">
+                      <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Favorite Artists</label>
+                      <input type="text" class="pastel-input" id="profile-input-artists" placeholder="e.g. Daft Punk, FKA Twigs" style="width:100%; font-size:11.5px; padding:5px 8px;" />
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:8px;">
+                      <button type="button" class="stream-sync-primary-btn" id="btn-save-profile-info" style="padding:6px 14px; font-size:11px;">Save Personal Info</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Music Chart Insights with Liquid Boxplots -->
+                <div class="profile-insights-card" style="padding:12px 14px; border-radius:18px; background:var(--card-surface); border:1px solid var(--card-border); margin-bottom:10px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-size:11.5px; font-weight:800; color:var(--text-primary);">Music Chart Insights &amp; Daily Tracking</span>
+                    <span style="font-size:10px; font-weight:700; color:var(--link-color);" id="profile-stats-summary">142 plays · 18h 40m</span>
+                  </div>
+
+                  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:10px;">
+                    <div style="padding:7px; border-radius:10px; background:rgba(255,255,255,0.06); text-align:center;">
+                      <div style="font-size:9px; color:var(--text-muted);">Daily Plays</div>
+                      <div style="font-size:14px; font-weight:800; color:#38bdf8;" id="stat-daily-plays">24 tracks</div>
+                    </div>
+                    <div style="padding:7px; border-radius:10px; background:rgba(255,255,255,0.06); text-align:center;">
+                      <div style="font-size:9px; color:var(--text-muted);">Shares</div>
+                      <div style="font-size:14px; font-weight:800; color:#ff4ecd;" id="stat-daily-shares">8 shares</div>
+                    </div>
+                    <div style="padding:7px; border-radius:10px; background:rgba(255,255,255,0.06); text-align:center;">
+                      <div style="font-size:9px; color:var(--text-muted);">Time on App</div>
+                      <div style="font-size:14px; font-weight:800; color:#c084fc;" id="stat-time-spent">3h 15m</div>
+                    </div>
+                  </div>
+
+                  <div style="font-size:10.5px; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">Liquid Boxplot Distribution (Plays vs Shares)</div>
+                  <svg id="profile-liquid-boxplot-svg" viewBox="0 0 320 74" style="width:100%; height:74px; border-radius:10px; background:rgba(10,8,22,0.3); border:1px solid rgba(255,255,255,0.14);">
+                    <defs>
+                      <linearGradient id="liquidBoxGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+                        <stop offset="50%" stop-color="#c084fc" stop-opacity="0.75"/>
+                        <stop offset="100%" stop-color="#ff4ecd" stop-opacity="0.95"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Liquid Box 1 (Plays) -->
+                    <rect x="30" y="16" width="60" height="38" rx="7" fill="rgba(255,255,255,0.06)" stroke="#38bdf8" stroke-width="1.4"/>
+                    <path d="M 30 38 Q 45 30 60 38 T 90 35 L 90 50 Q 75 54 60 50 T 30 50 Z" fill="url(#liquidBoxGrad)" opacity="0.85"/>
+                    <line x1="60" y1="10" x2="60" y2="64" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="2,2"/>
+                    <!-- Liquid Box 2 (Shares) -->
+                    <rect x="130" y="14" width="60" height="42" rx="7" fill="rgba(255,255,255,0.06)" stroke="#ff4ecd" stroke-width="1.4"/>
+                    <path d="M 130 34 Q 145 26 160 34 T 190 31 L 190 52 Q 175 56 160 52 T 130 52 Z" fill="url(#liquidBoxGrad)" opacity="0.9"/>
+                    <line x1="160" y1="8" x2="160" y2="66" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="2,2"/>
+                    <!-- Liquid Box 3 (Time Spent) -->
+                    <rect x="230" y="20" width="60" height="30" rx="7" fill="rgba(255,255,255,0.06)" stroke="#c084fc" stroke-width="1.4"/>
+                    <path d="M 230 34 Q 245 28 260 34 T 290 32 L 290 46 Q 275 50 260 46 T 230 46 Z" fill="url(#liquidBoxGrad)" opacity="0.8"/>
+                    <line x1="260" y1="12" x2="260" y2="62" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="2,2"/>
+                  </svg>
+                </div>
+              </section>
+
               <!-- Sub-Page 1: Spotify & SoundCloud Account/Link Sync -->
               <section class="settings-subpage is-active" id="settings-page-streams" aria-label="Spotify and SoundCloud Sync">
                 <div class="settings-subpage-head">
@@ -12738,6 +13578,28 @@
 
   <!-- Liquid-Glass Login / Register Table / Forgot Password / Social Providers Portal -->
   <div class="portal-login-overlay" id="portal-login-overlay" role="dialog" aria-modal="true" aria-label="HeatNoHit Portal Login">
+    <!-- Login Page Only: SVG Displacement Filter Definitions for Organic Color Warping -->
+    <svg class="portal-login-svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="login-svg-mesh-warp" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0085 0.012" numOctaves="3" seed="11" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2.2" result="smoothNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="28" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="login-svg-card-warp" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.016 0.02" numOctaves="3" seed="21" result="cardNoise" />
+          <feGaussianBlur in="cardNoise" stdDeviation="2" result="cardSmooth" />
+          <feDisplacementMap in="SourceGraphic" in2="cardSmooth" scale="22" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="login-svg-btn-warp" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03 0.042" numOctaves="2" seed="7" result="btnNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="btnNoise" scale="13" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    <!-- Login Page Only: Dense Organic Color Transitions Layer -->
+    <div class="portal-login-organic-bg" aria-hidden="true"></div>
+
     <!-- Top Head Logo (Appears ONLY on Login Page): Musically Designed White CDJs Icon + Bold Neon Blinking HeatsNoHits -->
     <header class="portal-login-top-head" id="portal-login-top-head" aria-label="HeatsNoHits Login Header Logo">
       <svg class="portal-login-cdjs-logo" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -12771,6 +13633,7 @@
       <h1 class="portal-login-neon-title">HeatsNoHits</h1>
     </header>
 
+    <div class="portal-login-card-wrap">
     <div class="portal-login-card">
       <!-- Top-Middle Brand Mark with Lively Dancing/Vibing & Pointing Iconic DJ -->
       <div class="portal-login-brandmark-hero" id="portal-login-brandmark-hero">
@@ -12885,6 +13748,7 @@
       </div>
 
       <div class="portal-auth-msg" id="portal-auth-msg" role="status" aria-live="polite"></div>
+    </div>
     </div>
 
     <!-- Heat Numbered A Hit: Appears on Logging Page Only (Border + Background + Slideshow) -->
@@ -16886,9 +17750,14 @@
           if (savedId != null && playlist.includes(trackObj)) {
             trackObj.dbId = savedId;
             if (typeof ensureTrackMeta === "function") ensureTrackMeta(trackObj);
+            if (typeof window.recordUserImportedTrack === "function") {
+              window.recordUserImportedTrack(trackObj, dbRecord.kind === "file" ? "imported" : "stream");
+            }
             renderLibrary();
           }
         }).catch(() => {});
+      } else if (typeof window.recordUserImportedTrack === "function") {
+        window.recordUserImportedTrack(trackObj, "imported");
       }
       renderLibrary();
       showRecentClothBanner(addedIdx);
@@ -17121,6 +17990,7 @@
         if (typeof renderVideoLibraryTable === "function") renderVideoLibraryTable();
         if (typeof renderHeatsnohitDisc === "function") renderHeatsnohitDisc();
         if (typeof refreshCommentChatBadge === "function") refreshCommentChatBadge();
+        if (typeof renderHomeMusicDirectory === "function") renderHomeMusicDirectory();
         return;
       }
 
@@ -20507,8 +21377,58 @@
       });
     }
 
+    const btnSettingsNavProfile = document.getElementById("btn-settings-nav-profile");
+    const settingsPageProfile = document.getElementById("settings-page-profile");
+
+    const PROFILE_INFO_KEY = "glasskit_profile_info_v1";
+    const profileInputName = document.getElementById("profile-input-name");
+    const profileInputAge = document.getElementById("profile-input-age");
+    const profileInputGender = document.getElementById("profile-input-gender");
+    const profileInputEthnic = document.getElementById("profile-input-ethnic");
+    const profileInputComm = document.getElementById("profile-input-comm");
+    const profileInputGenre = document.getElementById("profile-input-genre");
+    const profileInputArtists = document.getElementById("profile-input-artists");
+    const btnSaveProfileInfo = document.getElementById("btn-save-profile-info");
+
+    try {
+      const savedInfo = JSON.parse(localStorage.getItem(PROFILE_INFO_KEY) || "{}");
+      if (profileInputName && savedInfo.name) profileInputName.value = savedInfo.name;
+      if (profileInputAge && savedInfo.age) profileInputAge.value = savedInfo.age;
+      if (profileInputGender && savedInfo.gender) profileInputGender.value = savedInfo.gender;
+      if (profileInputEthnic && savedInfo.ethnic) profileInputEthnic.value = savedInfo.ethnic;
+      if (profileInputComm && savedInfo.comm) profileInputComm.value = savedInfo.comm;
+      if (profileInputGenre && savedInfo.genre) profileInputGenre.value = savedInfo.genre;
+      if (profileInputArtists && savedInfo.artists) profileInputArtists.value = savedInfo.artists;
+      if (savedInfo.name) {
+        const nameLabel = document.getElementById("settings-profile-name-label");
+        if (nameLabel) nameLabel.textContent = savedInfo.name;
+      }
+    } catch (_) {}
+
+    if (btnSaveProfileInfo) {
+      btnSaveProfileInfo.addEventListener("click", () => {
+        const info = {
+          name: profileInputName ? profileInputName.value.trim() : "",
+          age: profileInputAge ? profileInputAge.value.trim() : "",
+          gender: profileInputGender ? profileInputGender.value.trim() : "",
+          ethnic: profileInputEthnic ? profileInputEthnic.value.trim() : "",
+          comm: profileInputComm ? profileInputComm.value.trim() : "",
+          genre: profileInputGenre ? profileInputGenre.value.trim() : "",
+          artists: profileInputArtists ? profileInputArtists.value.trim() : ""
+        };
+        try {
+          localStorage.setItem(PROFILE_INFO_KEY, JSON.stringify(info));
+          if (info.name) {
+            const nameLabel = document.getElementById("settings-profile-name-label");
+            if (nameLabel) nameLabel.textContent = info.name;
+          }
+          showToast("Saved personal information", 1600);
+        } catch (_) {}
+      });
+    }
+
     function showSettingsSubpage(pageName, allowToggle = false) {
-      const normalized = pageName === "music" ? "music" : "streams";
+      const normalized = pageName === "music" ? "music" : pageName === "profile" ? "profile" : "streams";
       if (allowToggle && activeSettingsPage === normalized && isSettingsDrawerOpen) {
         isSettingsDrawerOpen = false;
         if (settingsRightPane) settingsRightPane.classList.add("is-collapsed");
@@ -20520,30 +21440,44 @@
           btnSettingsNavMusic.classList.remove("is-active");
           btnSettingsNavMusic.setAttribute("aria-pressed", "false");
         }
+        if (btnSettingsNavProfile) {
+          btnSettingsNavProfile.classList.remove("is-active");
+          btnSettingsNavProfile.setAttribute("aria-pressed", "false");
+        }
         requestAnimationFrame(syncSettingsHeroHeight);
         return;
       }
 
       activeSettingsPage = normalized;
       isSettingsDrawerOpen = true;
+      const showStreams = normalized === "streams";
       const showMusic = normalized === "music";
+      const showProfile = normalized === "profile";
 
       if (settingsRightPane) settingsRightPane.classList.remove("is-collapsed");
       if (settingsPageStreams) {
         settingsPageStreams.classList.remove("is-active");
-        if (!showMusic) { void settingsPageStreams.offsetWidth; settingsPageStreams.classList.add("is-active"); }
+        if (showStreams) { void settingsPageStreams.offsetWidth; settingsPageStreams.classList.add("is-active"); }
       }
       if (settingsPageMusic) {
         settingsPageMusic.classList.remove("is-active");
         if (showMusic) { void settingsPageMusic.offsetWidth; settingsPageMusic.classList.add("is-active"); }
       }
+      if (settingsPageProfile) {
+        settingsPageProfile.classList.remove("is-active");
+        if (showProfile) { void settingsPageProfile.offsetWidth; settingsPageProfile.classList.add("is-active"); }
+      }
       if (btnSettingsNavStreams) {
-        btnSettingsNavStreams.classList.toggle("is-active", !showMusic);
-        btnSettingsNavStreams.setAttribute("aria-pressed", String(!showMusic));
+        btnSettingsNavStreams.classList.toggle("is-active", showStreams);
+        btnSettingsNavStreams.setAttribute("aria-pressed", String(showStreams));
       }
       if (btnSettingsNavMusic) {
         btnSettingsNavMusic.classList.toggle("is-active", showMusic);
         btnSettingsNavMusic.setAttribute("aria-pressed", String(showMusic));
+      }
+      if (btnSettingsNavProfile) {
+        btnSettingsNavProfile.classList.toggle("is-active", showProfile);
+        btnSettingsNavProfile.setAttribute("aria-pressed", String(showProfile));
       }
       requestAnimationFrame(syncSettingsHeroHeight);
       setTimeout(syncSettingsHeroHeight, 120);
@@ -20559,6 +21493,12 @@
       btnSettingsNavMusic.addEventListener("click", (e) => {
         e.stopPropagation();
         showSettingsSubpage("music", true);
+      });
+    }
+    if (btnSettingsNavProfile) {
+      btnSettingsNavProfile.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showSettingsSubpage("profile", true);
       });
     }
     window.addEventListener("resize", syncSettingsHeroHeight);
@@ -21402,6 +22342,9 @@
           } catch (_) {}
           if (settingsProfileNameEl) {
             settingsProfileNameEl.textContent = sess && sess.name ? sess.name : "Listener Profile";
+          }
+          if (typeof window.renderUserVerticalDocker === "function") {
+            window.renderUserVerticalDocker();
           }
         }
 
@@ -23050,87 +23993,445 @@
 
     const USER_IMPORT_TRACKS_KEY = "glasskit_user_imported_tracks_v1";
 
-    function getActiveUserStorageKey() {
+    function getActiveUserSessionInfo() {
       try {
         const sess = JSON.parse(localStorage.getItem("glasskit_portal_session_v1") || "null");
         if (sess && (sess.email || sess.name)) {
-          return `usr_${String(sess.email || sess.name).trim().toLowerCase()}`;
+          const id = String(sess.email || sess.name).trim().toLowerCase();
+          return { key: `usr_${id}`, label: String(sess.name || sess.email).trim() };
         }
       } catch (_) {}
-      return "usr_guest_default";
+      return { key: "usr_guest_default", label: "My Imported Audios" };
+    }
+
+    function getActiveUserStorageKey() {
+      return getActiveUserSessionInfo().key;
+    }
+
+    function loadAllUserImportedStores() {
+      try {
+        const raw = localStorage.getItem(USER_IMPORT_TRACKS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
+      }
     }
 
     function loadUserImportedTracksStore() {
-      try {
-        const raw = localStorage.getItem(USER_IMPORT_TRACKS_KEY);
-        const all = raw ? JSON.parse(raw) : {};
-        const key = getActiveUserStorageKey();
-        return Array.isArray(all[key]) ? all[key] : [];
-      } catch (_) {
-        return [];
-      }
+      const all = loadAllUserImportedStores();
+      const key = getActiveUserStorageKey();
+      return Array.isArray(all[key]) ? all[key] : [];
     }
 
     function saveUserImportedTracksStore(userTracks) {
       try {
-        const raw = localStorage.getItem(USER_IMPORT_TRACKS_KEY);
-        const all = raw ? JSON.parse(raw) : {};
+        const all = loadAllUserImportedStores();
         const key = getActiveUserStorageKey();
-        all[key] = Array.isArray(userTracks) ? userTracks : [];
+        all[key] = Array.isArray(userTracks) ? userTracks.slice(0, 120) : [];
         localStorage.setItem(USER_IMPORT_TRACKS_KEY, JSON.stringify(all));
       } catch (_) {}
     }
 
+    function toSerializableUserTrack(trackObj, origin = "imported") {
+      if (!trackObj) return null;
+      const safeUrl = (trackObj.url && /^https?:\/\//i.test(trackObj.url)) ? trackObj.url : "";
+      const safeExt = (trackObj.externalUrl && /^https?:\/\//i.test(trackObj.externalUrl)) ? trackObj.externalUrl : "";
+      let safeArt = "";
+      if (typeof trackObj.albumArtUrl === "string") {
+        if (/^https?:\/\//i.test(trackObj.albumArtUrl)) {
+          safeArt = trackObj.albumArtUrl;
+        } else if (/^data:image\//i.test(trackObj.albumArtUrl) && trackObj.albumArtUrl.length <= 45000) {
+          safeArt = trackObj.albumArtUrl;
+        }
+      }
+      return {
+        dbId: trackObj.dbId != null ? trackObj.dbId : null,
+        title: String(trackObj.title || "Untitled").trim().slice(0, 140),
+        artist: String(trackObj.artist || "Artist").trim().slice(0, 90),
+        genre: String(trackObj.genre || "General").trim(),
+        releaseYear: trackObj.releaseYear || "",
+        format: String(trackObj.format || "AUDIO").toUpperCase(),
+        url: safeUrl,
+        externalUrl: safeExt,
+        source: String(trackObj.source || "Imported").trim(),
+        albumArtUrl: safeArt,
+        addedAt: trackObj.addedAt || new Date().toISOString(),
+        origin,
+        ownerKey: getActiveUserStorageKey()
+      };
+    }
+
+    function recordUserImportedTrack(trackObj, origin = "imported") {
+      const compact = toSerializableUserTrack(trackObj, origin);
+      if (!compact) return;
+      const list = loadUserImportedTracksStore();
+      const idx = list.findIndex((ut) => {
+        if (compact.dbId != null && ut.dbId != null && String(ut.dbId) === String(compact.dbId)) return true;
+        if (compact.url && ut.url && ut.url.toLowerCase() === compact.url.toLowerCase()) return true;
+        return (ut.title || "").toLowerCase() === compact.title.toLowerCase() &&
+               (ut.artist || "").toLowerCase() === compact.artist.toLowerCase();
+      });
+      if (idx >= 0) {
+        list[idx] = { ...list[idx], ...compact };
+      } else {
+        list.unshift(compact);
+      }
+      saveUserImportedTracksStore(list);
+      if (typeof renderUserVerticalDocker === "function") {
+        renderUserVerticalDocker();
+      }
+    }
+    window.recordUserImportedTrack = recordUserImportedTrack;
+
+    function getLiveTrackForUserItem(item) {
+      if (!item) return { track: null, idx: -1 };
+      const idx = playlist.findIndex((p) => {
+        if (item.dbId != null && p.dbId != null && String(p.dbId) === String(item.dbId)) return true;
+        if (item.url && p.url && p.url.toLowerCase() === item.url.toLowerCase()) return true;
+        if (item.externalUrl && p.externalUrl && p.externalUrl.toLowerCase() === item.externalUrl.toLowerCase()) return true;
+        return (p.title || "").toLowerCase() === (item.title || "").toLowerCase() &&
+               (p.artist || "").toLowerCase() === (item.artist || "").toLowerCase();
+      });
+      return { track: idx >= 0 ? playlist[idx] : null, idx };
+    }
+
+    function setLeftDockerOpen(isOpen) {
+      const drawer = document.getElementById("vld-drawer");
+      const backdrop = document.getElementById("vld-backdrop");
+      if (!drawer) return;
+      const open = Boolean(isOpen);
+      drawer.classList.toggle("is-open", open);
+      if (backdrop) backdrop.classList.toggle("is-open", open);
+      if (open) renderUserVerticalDocker();
+    }
+    window.setLeftDockerOpen = setLeftDockerOpen;
+
     function renderUserVerticalDocker() {
       const listEl = document.getElementById("vld-track-list");
+      const ownerSub = document.getElementById("vld-owner-sub");
       if (!listEl) return;
+      const userInfo = getActiveUserSessionInfo();
       const userTracks = loadUserImportedTracksStore();
+
+      // Auto-arrange user-isolated tracks + connected admin-extracted tracks
+      const merged = userTracks.slice();
+      const adminExtracted = playlist.filter((p) => p && (p.origin === "admin_extracted" || p.source === "Google" || p.source === "CSV"));
+      adminExtracted.forEach((p) => {
+        const exists = merged.some((ut) => {
+          if (p.dbId != null && ut.dbId != null && String(ut.dbId) === String(p.dbId)) return true;
+          if (p.url && ut.url && ut.url.toLowerCase() === p.url.toLowerCase()) return true;
+          return (ut.title || "").toLowerCase() === (p.title || "").toLowerCase();
+        });
+        if (!exists) {
+          const compact = toSerializableUserTrack(p, "admin_extracted");
+          if (compact) merged.push(compact);
+        }
+      });
+
+      if (ownerSub) {
+        ownerSub.textContent = `${userInfo.label} • ${merged.length} track${merged.length === 1 ? "" : "s"}`;
+      }
+
       listEl.innerHTML = "";
-      if (!userTracks.length) {
-        listEl.innerHTML = `<div class="vld-empty">No imported audios yet. Your user-isolated imported songs will appear here with album art and titles.</div>`;
+      if (!merged.length) {
+        const emptyWrap = document.createElement("div");
+        emptyWrap.className = "vld-empty";
+        emptyWrap.setAttribute("role", "button");
+        emptyWrap.setAttribute("tabindex", "0");
+        emptyWrap.title = "Tap to open My Heats";
+        const emptyArt = document.createElement("div");
+        emptyArt.className = "vld-empty-art";
+        emptyArt.textContent = "♪";
+        const emptyText = document.createElement("div");
+        emptyText.className = "vld-empty-text";
+        emptyText.textContent = "No imported audios yet. Upload local audio files or import CSV tracks to see them here.";
+        emptyWrap.appendChild(emptyArt);
+        emptyWrap.appendChild(emptyText);
+        emptyWrap.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const drawerEl = document.getElementById("vld-drawer");
+          if (drawerEl && drawerEl.classList.contains("is-open")) {
+            openPanel("panel-import");
+            setLeftDockerOpen(false);
+          } else {
+            setLeftDockerOpen(true);
+          }
+        });
+        listEl.appendChild(emptyWrap);
         return;
       }
-      userTracks.forEach((t) => {
+
+      merged.sort((a, b) => (Date.parse(b.addedAt || "") || 0) - (Date.parse(a.addedAt || "") || 0));
+
+      merged.forEach((t) => {
+        const { track: liveTrack, idx: liveIdx } = getLiveTrackForUserItem(t);
+        const isActive = liveIdx >= 0 && liveIdx === currentIndex;
         const row = document.createElement("div");
-        row.className = "vld-track-row";
+        row.className = "vld-track-row" + (isActive ? " is-active" : "");
+        row.title = [t.title || "Untitled", t.artist || ""].filter(Boolean).join(" — ");
+
         const art = document.createElement("div");
         art.className = "vld-art";
-        if (t.albumArtUrl && /^https?:\/\/|^data:image\//i.test(t.albumArtUrl)) {
-          art.style.backgroundImage = `url("${String(t.albumArtUrl).replace(/"/g, "&quot;")}")`;
+        const artSrc = (liveTrack && liveTrack.albumArtUrl) || t.albumArtUrl || "";
+        if (artSrc && (/^https?:\/\//i.test(artSrc) || /^data:image\//i.test(artSrc))) {
+          art.style.backgroundImage = `url("${String(artSrc).replace(/"/g, "&quot;")}")`;
         } else {
-          art.textContent = "♪";
+          art.textContent = isActive && audio && !audio.paused ? "❚❚" : "♪";
         }
+
         const meta = document.createElement("div");
         meta.className = "vld-meta";
         const title = document.createElement("div");
         title.className = "vld-title";
         title.textContent = t.title || "Untitled";
+
         const sub = document.createElement("div");
         sub.className = "vld-sub";
-        sub.textContent = [t.artist || "Artist", t.genre || "General"].filter(Boolean).join(" • ");
+        const pill = document.createElement("span");
+        pill.className = "vld-pill";
+        pill.textContent = t.origin === "admin_extracted" ? "ADMIN" : (t.format || "USER");
+        const detail = document.createElement("span");
+        detail.className = "vld-sub-detail";
+        detail.textContent = [t.artist || "Artist", t.genre || "General"].filter(Boolean).join(" • ");
+        sub.appendChild(pill);
+        sub.appendChild(detail);
+
         meta.appendChild(title);
         meta.appendChild(sub);
         row.appendChild(art);
         row.appendChild(meta);
-        row.addEventListener("click", () => {
-          const liveIdx = playlist.findIndex((p) => p.url === t.url || (p.dbId && p.dbId === t.dbId));
-          if (liveIdx >= 0) {
-            loadTrack(liveIdx, true);
+
+        row.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const hit = getLiveTrackForUserItem(t);
+          if (hit.idx >= 0) {
+            if (typeof playOrExtractDirectoryTrack === "function" && hit.track) {
+              playOrExtractDirectoryTrack(hit.track);
+            } else {
+              loadTrack(hit.idx, true);
+            }
+          } else if (t.url && /^https?:\/\//i.test(t.url)) {
+            addPlaylistTrackAndPersist({
+              ...t,
+              dbId: null,
+              isRemote: true,
+              isBuiltIn: false
+            }, {
+              kind: "stream",
+              title: t.title,
+              artist: t.artist,
+              genre: t.genre,
+              releaseYear: t.releaseYear,
+              format: t.format,
+              streamUrl: t.url,
+              externalUrl: t.externalUrl || "",
+              albumArtUrl: t.albumArtUrl || null,
+              addedAt: t.addedAt
+            }, true);
           } else {
-            addPlaylistTrackAndPersist(t, { kind: "user_import", title: t.title, artist: t.artist, streamUrl: t.url }, true);
+            showToast("Re-import this local file to play it on this device", 2000);
           }
-          const drawer = document.getElementById("vld-drawer");
-          if (drawer) drawer.classList.remove("is-open");
+          const drawerEl = document.getElementById("vld-drawer");
+          if (drawerEl && drawerEl.classList.contains("is-open")) {
+            setLeftDockerOpen(false);
+          }
         });
+
         listEl.appendChild(row);
       });
     }
     window.renderUserVerticalDocker = renderUserVerticalDocker;
 
-    function addExtractedItemsToCatalogue(items, autoPlayFirst = false) {
+    const AUTO_TRANSFER_KEY = "hnh_auto_transfer_v1";
+    let autoTransferEnabled = (() => {
+      try {
+        const raw = localStorage.getItem(AUTO_TRANSFER_KEY);
+        return raw === null ? true : raw === "1";
+      } catch (_) {
+        return true;
+      }
+    })();
+
+    const cloudSyncState = {
+      authReady: false,
+      signedIn: false,
+      isAdmin: false,
+      displayName: "",
+      email: "",
+      syncedCount: 0,
+      status: ""
+    };
+
+    const btnHomeAutoTransfer = document.getElementById("btn-home-auto-transfer");
+    const btnHomeCloudSync = document.getElementById("btn-home-cloud-sync");
+
+    function postToCloudParent(payload) {
+      if (!window.parent || window.parent === window) return;
+      window.parent.postMessage(payload, window.location.origin);
+    }
+
+    function updateAutoTransferButtonUi() {
+      if (!btnHomeAutoTransfer) return;
+      btnHomeAutoTransfer.textContent = autoTransferEnabled ? "Auto: ON" : "Auto: OFF";
+      btnHomeAutoTransfer.classList.toggle("is-active", autoTransferEnabled);
+      btnHomeAutoTransfer.setAttribute("aria-pressed", autoTransferEnabled ? "true" : "false");
+    }
+
+    function updateCloudSyncButtonUi() {
+      if (!btnHomeCloudSync) return;
+      btnHomeCloudSync.classList.toggle("is-cloud-connected", Boolean(cloudSyncState.signedIn && cloudSyncState.isAdmin));
+      if (!cloudSyncState.signedIn) {
+        btnHomeCloudSync.textContent = cloudSyncState.syncedCount > 0
+          ? `Cloud (${cloudSyncState.syncedCount})`
+          : "Cloud Sign-In";
+        btnHomeCloudSync.title = "Sign in with admin Google account to publish releases for all users";
+      } else if (cloudSyncState.isAdmin) {
+        btnHomeCloudSync.textContent = `Cloud ✓ (${cloudSyncState.syncedCount})`;
+        btnHomeCloudSync.title = `Connected as ${cloudSyncState.email || "Admin"} — releases auto-publish to all users`;
+      } else {
+        btnHomeCloudSync.textContent = "Cloud (Read-Only)";
+        btnHomeCloudSync.title = `Signed in as ${cloudSyncState.email || "Listener"} (read-only shared catalogue)`;
+      }
+    }
+
+    function trackToCloudPayload(trackObj) {
+      const audioUrl = (trackObj && trackObj.url && /^https?:\/\//i.test(trackObj.url)) ? trackObj.url.trim() : "";
+      const linkUrl = (trackObj && trackObj.externalUrl && /^https?:\/\//i.test(trackObj.externalUrl))
+        ? trackObj.externalUrl.trim()
+        : (audioUrl || "");
+      if (!audioUrl && !linkUrl) return null;
+      return {
+        title: String(trackObj.title || "").trim().slice(0, 140),
+        artist: String(trackObj.artist || "Unknown Artist").trim().slice(0, 90),
+        genre: String(trackObj.genre || "General").trim().slice(0, 60),
+        releaseYear: String(trackObj.releaseYear || "").trim().slice(0, 4),
+        album: String(trackObj.album || "").trim().slice(0, 90),
+        format: String(trackObj.format || (audioUrl ? "AUDIO" : "RELEASE")).toUpperCase().slice(0, 24),
+        audioUrl,
+        linkUrl,
+        source: String(trackObj.source || "Google Search").trim().slice(0, 120),
+        albumArtUrl: (trackObj.albumArtUrl && /^https?:\/\//i.test(trackObj.albumArtUrl)) ? trackObj.albumArtUrl.trim() : "",
+        duration: String(trackObj.duration || (audioUrl ? "Stream" : "Link")).trim().slice(0, 32),
+        playable: Boolean(audioUrl && trackObj.hasAudio !== false),
+        origin: trackObj.origin === "csv" ? "csv" : "admin_extracted"
+      };
+    }
+
+    function publishTrackObjectsToCloud(trackObjs, sourceLabel = "auto") {
+      if (!cloudSyncState.isAdmin || !Array.isArray(trackObjs) || !trackObjs.length) return 0;
+      const payloads = trackObjs.map(trackToCloudPayload).filter(Boolean);
+      if (!payloads.length) return 0;
+      postToCloudParent({
+        type: "HNH_CLOUD_PUBLISH_TRACKS",
+        source: sourceLabel,
+        tracks: payloads
+      });
+      return payloads.length;
+    }
+
+    function mergeCloudCatalogueTracks(cloudTracks) {
+      if (!Array.isArray(cloudTracks)) return 0;
+      let changed = 0;
+      const addedForDocker = [];
+      cloudTracks.forEach((ct) => {
+        if (!ct || !ct.title) return;
+        const audioUrl = (ct.audioUrl && /^https?:\/\//i.test(ct.audioUrl)) ? ct.audioUrl.trim() : "";
+        const linkUrl = (ct.linkUrl && /^https?:\/\//i.test(ct.linkUrl)) ? ct.linkUrl.trim() : "";
+        if (!audioUrl && !linkUrl) return;
+
+        const normTitle = String(ct.title).trim().toLowerCase();
+        const lowerAudio = audioUrl.toLowerCase();
+        const lowerLink = linkUrl.toLowerCase();
+        const existing = playlist.find((t) => {
+          if (ct.id && t.cloudId === ct.id) return true;
+          const tu = String(t.url || "").trim().toLowerCase();
+          const te = String(t.externalUrl || "").trim().toLowerCase();
+          const tt = String(t.title || "").trim().toLowerCase();
+          if (lowerAudio && tu === lowerAudio) return true;
+          return (te === lowerLink || tu === lowerLink) && tt === normTitle;
+        });
+
+        if (existing) {
+          existing.cloudId = ct.id;
+          existing.isCloudSynced = true;
+          if (!existing.hasAudio && audioUrl) {
+            existing.url = audioUrl;
+            existing.hasAudio = true;
+            existing.format = String(ct.format || "AUDIO").toUpperCase();
+            existing.duration = ct.duration || "Stream";
+            changed += 1;
+          }
+          if (!existing.albumArtUrl && ct.albumArtUrl && /^https?:\/\//i.test(ct.albumArtUrl)) {
+            existing.albumArtUrl = ct.albumArtUrl;
+            changed += 1;
+          }
+          return;
+        }
+
+        const hasAudio = Boolean(audioUrl && ct.playable !== false);
+        const safeExternalUrl = linkUrl && linkUrl !== audioUrl ? linkUrl : (!hasAudio ? linkUrl : "");
+        const trackObj = {
+          dbId: null,
+          cloudId: ct.id,
+          isCloudSynced: true,
+          title: String(ct.title).trim().slice(0, 140),
+          artist: String(ct.artist || ct.source || "Artist").trim().slice(0, 90),
+          genre: String(ct.genre || inferTrackGenre(`${ct.title} ${ct.artist || ""}`)).trim(),
+          releaseYear: inferTrackReleaseYear(ct.releaseYear || ct.title || ct.album || ""),
+          album: String(ct.album || "").trim().slice(0, 90),
+          format: String(ct.format || (hasAudio ? "AUDIO" : "RELEASE")).toUpperCase(),
+          url: hasAudio ? audioUrl : "",
+          externalUrl: safeExternalUrl,
+          hasAudio,
+          source: String(ct.source || "Google Search").trim(),
+          albumArtUrl: (ct.albumArtUrl && /^https?:\/\//i.test(ct.albumArtUrl)) ? ct.albumArtUrl : null,
+          byteSize: 0,
+          duration: ct.duration || (hasAudio ? "Stream" : "Link"),
+          knownDuration: 0,
+          addedAt: ct.addedAt || new Date().toISOString(),
+          isRemote: true,
+          isBuiltIn: false,
+          origin: "admin_extracted"
+        };
+        playlist.unshift(trackObj);
+        addedForDocker.push(trackObj);
+        changed += 1;
+      });
+
+      if (addedForDocker.length) {
+        const list = loadUserImportedTracksStore();
+        addedForDocker.forEach((trackObj) => {
+          const compact = toSerializableUserTrack(trackObj, "admin_extracted");
+          if (!compact) return;
+          const idx = list.findIndex((ut) => {
+            if (compact.url && ut.url && ut.url.toLowerCase() === compact.url.toLowerCase()) return true;
+            return (ut.title || "").toLowerCase() === compact.title.toLowerCase() &&
+                   (ut.artist || "").toLowerCase() === compact.artist.toLowerCase();
+          });
+          if (idx >= 0) {
+            list[idx] = { ...list[idx], ...compact };
+          } else {
+            list.unshift(compact);
+          }
+        });
+        saveUserImportedTracksStore(list);
+      }
+
+      if (changed > 0) {
+        autoArrangeCatalogue({ sortMode: activeDirectorySort, notify: false });
+        if (typeof renderUserVerticalDocker === "function") {
+          renderUserVerticalDocker();
+        }
+      }
+      return changed;
+    }
+
+    function addExtractedItemsToCatalogue(items, autoPlayFirst = false, opts = {}) {
       if (!Array.isArray(items) || !items.length) return 0;
       let addedCount = 0;
       let firstPlayableTrack = null;
+      const addedTracks = [];
 
       items.forEach((item) => {
         if (!item || !item.title) return;
@@ -23141,7 +24442,7 @@
         const normTitle = String(item.title || "").trim().toLowerCase();
         const lowerAudio = audioUrl.toLowerCase();
         const lowerLink = linkUrl.toLowerCase();
-        const exists = playlist.some((t) => {
+        const existingTrack = playlist.find((t) => {
           const tu = String(t.url || "").trim().toLowerCase();
           const te = String(t.externalUrl || "").trim().toLowerCase();
           const tt = String(t.title || "").trim().toLowerCase();
@@ -23150,7 +24451,20 @@
           }
           return (te === lowerLink || tu === lowerLink) && tt === normTitle;
         });
-        if (exists) return;
+        if (existingTrack) {
+          if (!existingTrack.hasAudio && audioUrl) {
+            existingTrack.url = audioUrl;
+            existingTrack.hasAudio = true;
+            existingTrack.format = String(item.format || "AUDIO").toUpperCase();
+            existingTrack.duration = item.duration || "Stream";
+            if (!existingTrack.albumArtUrl && item.albumArtUrl && /^https?:\/\//i.test(item.albumArtUrl)) {
+              existingTrack.albumArtUrl = item.albumArtUrl;
+            }
+            addedTracks.push(existingTrack);
+            addedCount += 1;
+          }
+          return;
+        }
 
         const addedAt = new Date().toISOString();
         const genreVal = (item.genre && String(item.genre).trim()) || inferTrackGenre(`${item.title} ${item.artist || ""} ${item.album || ""}`);
@@ -23195,13 +24509,17 @@
           knownDuration: 0,
           addedAt
         };
+        trackObj.origin = opts.origin === "csv" ? "csv" : "admin_extracted";
         playlist.unshift(trackObj);
+        addedTracks.push(trackObj);
+        recordUserImportedTrack(trackObj, trackObj.origin);
         if (!firstPlayableTrack && hasAudio) {
           firstPlayableTrack = trackObj;
         }
         saveTrackToDB(dbRec).then((savedId) => {
           if (savedId != null && playlist.includes(trackObj)) {
             trackObj.dbId = savedId;
+            recordUserImportedTrack(trackObj, trackObj.origin);
             if (typeof ensureTrackMeta === "function") ensureTrackMeta(trackObj);
             renderLibrary();
           }
@@ -23211,19 +24529,15 @@
 
       if (addedCount > 0) {
         autoArrangeCatalogue({ sortMode: activeDirectorySort, notify: false });
-        const userTracks = loadUserImportedTracksStore();
-        playlist.forEach((p) => {
-          if (!userTracks.some((ut) => ut.url === p.url || (ut.dbId && ut.dbId === p.dbId))) {
-            userTracks.unshift(p);
-          }
-        });
-        saveUserImportedTracksStore(userTracks);
         if (typeof renderUserVerticalDocker === "function") {
           renderUserVerticalDocker();
         }
         if (autoPlayFirst && firstPlayableTrack) {
           const playIdx = playlist.indexOf(firstPlayableTrack);
           if (playIdx >= 0) loadTrack(playIdx, true);
+        }
+        if (!opts.skipCloudPublish && cloudSyncState.isAdmin && addedTracks.length) {
+          publishTrackObjectsToCloud(addedTracks, opts.sourceLabel || "auto");
         }
       }
       return addedCount;
@@ -23441,6 +24755,42 @@
       return data;
     }
 
+    async function scanItemsForPlayableAudio(rawItems, opts = {}) {
+      const list = Array.isArray(rawItems) ? rawItems : [];
+      const maxScan = Number.isFinite(opts.maxScan) ? opts.maxScan : list.length;
+      const expanded = [];
+      let foundAudio = 0;
+      let scannedCount = 0;
+      for (const item of list) {
+        if (item.playable && item.audioUrl) {
+          expanded.push(item);
+          continue;
+        }
+        if (scannedCount < maxScan && item.linkUrl && /^https?:\/\//i.test(item.linkUrl)) {
+          scannedCount += 1;
+          try {
+            const res = await extractFromPublicUrl(item.linkUrl, true);
+            if (res && Array.isArray(res.items) && res.items.length) {
+              const audioHits = res.items.filter((x) => x.playable && x.audioUrl);
+              if (audioHits.length) {
+                foundAudio += audioHits.length;
+                audioHits.slice(0, 5).forEach((ah) => {
+                  expanded.push({
+                    ...ah,
+                    genre: ah.genre !== "General" ? ah.genre : item.genre,
+                    releaseYear: ah.releaseYear || item.releaseYear
+                  });
+                });
+                continue;
+              }
+            }
+          } catch (_) {}
+        }
+        expanded.push(item);
+      }
+      return { expanded, foundAudio };
+    }
+
     async function runGoogleMusicDiscovery(rawQuery) {
       const q = String(rawQuery || "").trim();
       if (!q) {
@@ -23463,10 +24813,28 @@
           setHomeDiscoverStatus(data.error || "Google discovery failed.", "error");
           return;
         }
-        const items = Array.isArray(data.items) ? data.items : [];
+        let items = Array.isArray(data.items) ? data.items : [];
         const citations = Array.isArray(data.citations) ? data.citations : [];
-        renderDiscoverTray(items, citations, "Google Search");
-        setHomeDiscoverStatus(data.summary || `Found ${items.length} Google Search music items.`, "info");
+
+        if (autoTransferEnabled && items.length) {
+          setHomeDiscoverStatus(`Scanning ${items.length} discovered releases for playable streams...`, "info");
+          const scanned = await scanItemsForPlayableAudio(items, { maxScan: 4 });
+          items = scanned.expanded;
+          renderDiscoverTray(items, citations, "Google Search (Auto-Added)");
+          const addedCount = addExtractedItemsToCatalogue(items, false, { sourceLabel: "auto_google" });
+          const playableCount = items.filter((it) => it.playable && it.audioUrl).length;
+          const cloudNote = cloudSyncState.isAdmin
+            ? " • Publishing to shared cloud"
+            : " • Saved locally (click Cloud to publish for all users)";
+          setHomeDiscoverStatus(
+            `Auto-added ${addedCount} release${addedCount === 1 ? "" : "s"} (${playableCount} streamable${scanned.foundAudio ? `, +${scanned.foundAudio} uncovered` : ""})${cloudNote}`,
+            "info"
+          );
+          if (addedCount > 0) showToast(`Auto-added ${addedCount} releases`, 2200);
+        } else {
+          renderDiscoverTray(items, citations, "Google Search");
+          setHomeDiscoverStatus(data.summary || `Found ${items.length} Google Search music items.`, "info");
+        }
       } catch (err) {
         setHomeDiscoverStatus(err instanceof Error ? err.message : "Network error during Google Search.", "error");
       } finally {
@@ -23657,12 +25025,9 @@
 
     function renderHomeMusicDirectory() {
       renderHomeRecentSlideshow();
+      if (typeof renderUserVerticalDocker === "function") renderUserVerticalDocker();
       if (!homeDirectoryGroupsEl || !homeGenreChipsEl) return;
       playlist.forEach((t) => autoClassifyTrack(t));
-
-      if (homeDirTotalBadge) {
-        homeDirTotalBadge.textContent = `${playlist.length} track${playlist.length === 1 ? "" : "s"}`;
-      }
 
       const genreCounts = new Map();
       playlist.forEach((t) => {
@@ -23700,7 +25065,29 @@
       if (!filtered.length) {
         const emptyBox = document.createElement("div");
         emptyBox.className = "home-dir-empty";
-        emptyBox.textContent = "No audio tracks yet.";
+        const emptyMsg = document.createElement("div");
+        emptyMsg.textContent = "No audio tracks yet. Import local audio or open My Heats to view your uploads.";
+        const emptyActs = document.createElement("div");
+        emptyActs.style.display = "flex";
+        emptyActs.style.gap = "6px";
+        emptyActs.style.flexWrap = "wrap";
+        emptyActs.style.justifyContent = "center";
+        const impBtn = document.createElement("button");
+        impBtn.type = "button";
+        impBtn.className = "home-dir-mini-btn";
+        impBtn.textContent = "+ Import Audio";
+        impBtn.addEventListener("click", () => openPanel("panel-import"));
+        const myHeatsBtn = document.createElement("button");
+        myHeatsBtn.type = "button";
+        myHeatsBtn.className = "home-dir-mini-btn";
+        myHeatsBtn.textContent = "☰ My Heats";
+        myHeatsBtn.addEventListener("click", () => {
+          if (typeof window.setLeftDockerOpen === "function") window.setLeftDockerOpen(true);
+        });
+        emptyActs.appendChild(impBtn);
+        emptyActs.appendChild(myHeatsBtn);
+        emptyBox.appendChild(emptyMsg);
+        emptyBox.appendChild(emptyActs);
         homeDirectoryGroupsEl.appendChild(emptyBox);
         return;
       }
@@ -23727,7 +25114,14 @@
         head.className = "home-genre-section-head";
         const titleElLocal = document.createElement("div");
         titleElLocal.className = "home-genre-section-title";
-        titleElLocal.innerHTML = `<span>${genreName}</span><span class="home-genre-year-tag">${yearSpan} • ${entries.length}</span>`;
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "home-genre-section-name";
+        nameSpan.textContent = genreName;
+        const yearSpanEl = document.createElement("span");
+        yearSpanEl.className = "home-genre-year-tag";
+        yearSpanEl.textContent = `${yearSpan} • ${entries.length}`;
+        titleElLocal.appendChild(nameSpan);
+        titleElLocal.appendChild(yearSpanEl);
 
         const playGenreBtn = document.createElement("button");
         playGenreBtn.type = "button";
@@ -23769,6 +25163,7 @@
           const tSub = document.createElement("div");
           tSub.className = "home-dir-track-sub";
           const artistSpan = document.createElement("span");
+          artistSpan.className = "home-dir-track-artist";
           artistSpan.textContent = [track.artist || "Artist", track.releaseYear || ""].filter(Boolean).join(" • ");
           const pill = document.createElement("span");
           pill.className = "home-dir-pill";
@@ -23861,7 +25256,10 @@
             }).catch(() => {});
           }
           if (playableItems.length > 1) {
-            addExtractedItemsToCatalogue(playableItems.slice(1), false);
+            addExtractedItemsToCatalogue(playableItems.slice(1), false, { sourceLabel: "auto_expand" });
+          }
+          if (cloudSyncState.isAdmin) {
+            publishTrackObjectsToCloud([track], "upgrade");
           }
           setHomeDiscoverStatus(`Extracted playable ${track.format} audio for "${track.title}".`, "info");
           loadTrack(playlist.indexOf(track), true);
@@ -23915,9 +25313,19 @@
         try {
           const data = await extractFromPublicUrl(normalizedVal, false);
           if (data && Array.isArray(data.items) && data.items.length) {
-            renderDiscoverTray(data.items, [{ url: normalizedVal, title: data.pageTitle || normalizedVal }], `Extracted (${String(data.kind || "URL").toUpperCase()})`);
             const playableCount = data.items.filter((it) => it.playable && it.audioUrl).length;
-            setHomeDiscoverStatus(`Extracted ${data.items.length} item(s) (${playableCount} playable audio) from ${data.pageTitle || "URL"}.`, "info");
+            if (autoTransferEnabled) {
+              renderDiscoverTray(data.items, [{ url: normalizedVal, title: data.pageTitle || normalizedVal }], `Extracted & Auto-Added (${String(data.kind || "URL").toUpperCase()})`);
+              const addedCount = addExtractedItemsToCatalogue(data.items, false, { sourceLabel: "auto_url" });
+              const cloudNote = cloudSyncState.isAdmin
+                ? " • Publishing to shared cloud"
+                : " • Saved locally (click Cloud to publish)";
+              setHomeDiscoverStatus(`Auto-added ${addedCount} item(s) (${playableCount} streamable) from ${data.pageTitle || "URL"}${cloudNote}`, "info");
+              if (addedCount > 0) showToast(`Auto-added ${addedCount} tracks`, 2000);
+            } else {
+              renderDiscoverTray(data.items, [{ url: normalizedVal, title: data.pageTitle || normalizedVal }], `Extracted (${String(data.kind || "URL").toUpperCase()})`);
+              setHomeDiscoverStatus(`Extracted ${data.items.length} item(s) (${playableCount} playable audio) from ${data.pageTitle || "URL"}.`, "info");
+            }
           } else if (data) {
             setHomeDiscoverStatus("No direct audio files, RSS enclosures, or CSV rows found at that URL.", "error");
           }
@@ -23933,37 +25341,15 @@
         if (!lastDiscoveredItems.length) return;
         btnHomeScanLinks.disabled = true;
         setHomeDiscoverStatus("Scanning discovered links for direct MP3/WAV/OGG/CSV files...", "info");
-        const expanded = [];
-        let foundAudio = 0;
-        for (const item of lastDiscoveredItems) {
-          if (item.playable && item.audioUrl) {
-            expanded.push(item);
-            continue;
-          }
-          if (item.linkUrl && /^https?:\/\//i.test(item.linkUrl)) {
-            try {
-              const res = await extractFromPublicUrl(item.linkUrl, true);
-              if (res && Array.isArray(res.items) && res.items.length) {
-                const audioHits = res.items.filter((x) => x.playable && x.audioUrl);
-                if (audioHits.length) {
-                  foundAudio += audioHits.length;
-                  audioHits.slice(0, 5).forEach((ah) => {
-                    expanded.push({
-                      ...ah,
-                      genre: ah.genre !== "General" ? ah.genre : item.genre,
-                      releaseYear: ah.releaseYear || item.releaseYear
-                    });
-                  });
-                  continue;
-                }
-              }
-            } catch (_) {}
-          }
-          expanded.push(item);
-        }
+        const { expanded, foundAudio } = await scanItemsForPlayableAudio(lastDiscoveredItems);
         btnHomeScanLinks.disabled = false;
         renderDiscoverTray(expanded, lastDiscoveredCitations, "Scanned Results");
-        setHomeDiscoverStatus(`Scan complete — ${foundAudio} direct audio file${foundAudio === 1 ? "" : "s"} uncovered.`, "info");
+        if (autoTransferEnabled && foundAudio > 0) {
+          const addedCount = addExtractedItemsToCatalogue(expanded, false, { sourceLabel: "auto_scan" });
+          setHomeDiscoverStatus(`Scan complete — ${foundAudio} audio stream(s) uncovered, ${addedCount} added to catalogue.`, "info");
+        } else {
+          setHomeDiscoverStatus(`Scan complete — ${foundAudio} direct audio file${foundAudio === 1 ? "" : "s"} uncovered.`, "info");
+        }
       });
     }
 
@@ -23994,7 +25380,15 @@
     }
 
     if (homeCatalogueSort) {
+      const homeQuickSortLabel = document.getElementById("home-quick-sort-label");
+      const syncQuickSortLabel = () => {
+        if (!homeQuickSortLabel) return;
+        const opt = homeCatalogueSort.options[homeCatalogueSort.selectedIndex];
+        homeQuickSortLabel.textContent = opt ? opt.textContent : "Genre & Release";
+      };
+      syncQuickSortLabel();
       homeCatalogueSort.addEventListener("change", () => {
+        syncQuickSortLabel();
         autoArrangeCatalogue({ sortMode: homeCatalogueSort.value, notify: true });
       });
     }
@@ -24070,7 +25464,371 @@
       });
     }
 
+    if (btnHomeAutoTransfer) {
+      updateAutoTransferButtonUi();
+      btnHomeAutoTransfer.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        autoTransferEnabled = !autoTransferEnabled;
+        try { localStorage.setItem(AUTO_TRANSFER_KEY, autoTransferEnabled ? "1" : "0"); } catch (_) {}
+        updateAutoTransferButtonUi();
+        showToast(
+          autoTransferEnabled ? "Auto-scan & auto-add enabled" : "Manual review mode enabled",
+          1900
+        );
+      });
+    }
+
+    if (btnHomeCloudSync) {
+      updateCloudSyncButtonUi();
+      btnHomeCloudSync.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        if (!cloudSyncState.signedIn) {
+          postToCloudParent({ type: "HNH_CLOUD_SIGN_IN" });
+          return;
+        }
+        if (cloudSyncState.isAdmin) {
+          const localRemoteTracks = playlist.filter((t) => t.isRemote && (t.url || t.externalUrl) && !t.isCloudSynced);
+          if (localRemoteTracks.length) {
+            setHomeDiscoverStatus(`Publishing ${localRemoteTracks.length} local release(s) to shared cloud...`, "info");
+            publishTrackObjectsToCloud(localRemoteTracks, "manual_sync");
+          } else {
+            postToCloudParent({ type: "HNH_CLOUD_SIGN_OUT" });
+          }
+          return;
+        }
+        postToCloudParent({ type: "HNH_CLOUD_SIGN_OUT" });
+      });
+    }
+
+    window.addEventListener("message", (event) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data;
+      if (!data || typeof data !== "object" || typeof data.type !== "string") return;
+
+      if (data.type === "HNH_CLOUD_STATE") {
+        const wasAdmin = cloudSyncState.isAdmin;
+        cloudSyncState.authReady = Boolean(data.authReady);
+        cloudSyncState.signedIn = Boolean(data.signedIn);
+        cloudSyncState.isAdmin = Boolean(data.isAdmin);
+        cloudSyncState.displayName = String(data.displayName || "");
+        cloudSyncState.email = String(data.email || "");
+        cloudSyncState.syncedCount = Number(data.syncedCount || 0) || 0;
+        cloudSyncState.status = String(data.status || "");
+        updateCloudSyncButtonUi();
+        if (!wasAdmin && cloudSyncState.isAdmin) {
+          const unsynced = playlist.filter((t) => t.isRemote && (t.url || t.externalUrl) && !t.isCloudSynced);
+          if (unsynced.length) {
+            publishTrackObjectsToCloud(unsynced, "auto_on_signin");
+            setHomeDiscoverStatus(`Cloud Admin connected — syncing ${unsynced.length} local release(s) to all users...`, "info");
+          } else if (cloudSyncState.status) {
+            setHomeDiscoverStatus(cloudSyncState.status, "info");
+          }
+        }
+        return;
+      }
+
+      if (data.type === "HNH_CLOUD_CATALOGUE") {
+        const cloudTracks = Array.isArray(data.tracks) ? data.tracks : [];
+        const added = mergeCloudCatalogueTracks(cloudTracks);
+        cloudSyncState.syncedCount = cloudTracks.length;
+        updateCloudSyncButtonUi();
+        if (added > 0 && currentUserRole !== "admin") {
+          showToast(`Synced ${added} shared release${added === 1 ? "" : "s"}`, 1800);
+        }
+        return;
+      }
+
+      if (data.type === "HNH_CLOUD_PUBLISH_RESULT") {
+        if (data.ok) {
+          const pub = Number(data.published || 0) || 0;
+          const upd = Number(data.updated || 0) || 0;
+          if (pub > 0 || upd > 0) {
+            setHomeDiscoverStatus(
+              `Published to shared cloud: ${pub} new${upd ? `, ${upd} upgraded` : ""} — live for all visitors.`,
+              "info"
+            );
+            showToast(`Published ${pub + upd} release${pub + upd === 1 ? "" : "s"} to cloud`, 2000);
+          }
+        } else if (data.error) {
+          setHomeDiscoverStatus(String(data.error), "error");
+        }
+      }
+    });
+
+    postToCloudParent({ type: "HNH_IFRAME_READY" });
     renderHomeMusicDirectory();
+    renderUserVerticalDocker();
+
+    /* =========================================================================
+       Trending Daily Music News Script (AI + Google Search Grounding)
+       ========================================================================= */
+    (function initTrendingDailyNews() {
+      const box = document.getElementById("home-daily-news");
+      const bodyEl = document.getElementById("home-daily-news-body");
+      const textEl = document.getElementById("home-daily-news-text");
+      const metaEl = document.getElementById("home-daily-news-meta");
+      const linkEl = document.getElementById("home-daily-news-link");
+      const refreshBtn = document.getElementById("btn-refresh-daily-news");
+      if (!box || !textEl) return;
+
+      const CACHE_KEY = "hnh_daily_news_cache_v1";
+      const CACHE_TTL_MS = 3 * 60 * 60 * 1000;
+      let headlines = [];
+      let currentIdx = 0;
+      let rotateTimer = null;
+      let isPaused = false;
+      let isFetching = false;
+
+      function renderHeadline(idx, animate) {
+        if (!headlines.length) return;
+        currentIdx = ((idx % headlines.length) + headlines.length) % headlines.length;
+        const item = headlines[currentIdx];
+        const apply = () => {
+          textEl.textContent = item.text || "";
+          if (metaEl) {
+            const parts = [
+              item.source || "Music News",
+              headlines.length > 1 ? `${currentIdx + 1}/${headlines.length}` : ""
+            ].filter(Boolean);
+            metaEl.textContent = parts.join(" • ");
+          }
+          if (linkEl) {
+            if (item.url && /^https?:\/\//i.test(item.url)) {
+              linkEl.href = item.url;
+              linkEl.style.display = "inline-flex";
+              linkEl.title = `Read on ${item.source || "source"}`;
+            } else {
+              linkEl.style.display = "none";
+            }
+          }
+          textEl.classList.remove("is-fading");
+        };
+
+        if (animate) {
+          textEl.classList.add("is-fading");
+          setTimeout(apply, 180);
+        } else {
+          apply();
+        }
+      }
+
+      function restartTimer() {
+        if (rotateTimer) {
+          clearInterval(rotateTimer);
+          rotateTimer = null;
+        }
+        if (headlines.length <= 1) return;
+        rotateTimer = setInterval(() => {
+          if (isPaused) return;
+          const shellEl = document.getElementById("pastel-player-shell");
+          if (shellEl && shellEl.classList.contains("is-vinyl-tab")) return;
+          renderHeadline(currentIdx + 1, true);
+        }, 5500);
+      }
+
+      function loadCachedNews() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.headlines) || !parsed.headlines.length) return null;
+          return parsed;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveCachedNews(data) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            date: data.date || new Date().toISOString().slice(0, 10),
+            fetchedAt: Date.now(),
+            headlines: data.headlines.slice(0, 6)
+          }));
+        } catch (_) {}
+      }
+
+      async function fetchDailyNews(forceRefresh) {
+        if (isFetching) return;
+        isFetching = true;
+        if (refreshBtn) refreshBtn.disabled = true;
+        if (!headlines.length) {
+          textEl.textContent = "Gathering today's trending music news...";
+          if (metaEl) metaEl.textContent = "Google AI Overview";
+        }
+        try {
+          const url = forceRefresh ? "/api/music/trending-news?refresh=1" : "/api/music/trending-news";
+          const resp = await fetch(url);
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !Array.isArray(data.headlines) || !data.headlines.length) {
+            if (!headlines.length) {
+              textEl.textContent = data.error || "Tap ↻ to load today's trending music news.";
+              if (metaEl) metaEl.textContent = "";
+              if (linkEl) linkEl.style.display = "none";
+            }
+            return;
+          }
+          headlines = data.headlines;
+          saveCachedNews(data);
+          renderHeadline(0, false);
+          restartTimer();
+        } catch (_) {
+          if (!headlines.length) {
+            textEl.textContent = "Unable to load daily news right now. Tap ↻ to retry.";
+            if (metaEl) metaEl.textContent = "";
+            if (linkEl) linkEl.style.display = "none";
+          }
+        } finally {
+          isFetching = false;
+          if (refreshBtn) refreshBtn.disabled = false;
+        }
+      }
+
+      box.addEventListener("mouseenter", () => { isPaused = true; });
+      box.addEventListener("mouseleave", () => { isPaused = false; });
+      box.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
+      box.addEventListener("touchend", () => { isPaused = false; }, { passive: true });
+
+      if (bodyEl) {
+        const advance = () => {
+          if (!headlines.length) {
+            fetchDailyNews(false);
+            return;
+          }
+          renderHeadline(currentIdx + 1, true);
+          restartTimer();
+        };
+        bodyEl.addEventListener("click", advance);
+        bodyEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            advance();
+          }
+        });
+      }
+
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          fetchDailyNews(true);
+        });
+      }
+
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const cached = loadCachedNews();
+      if (cached) {
+        headlines = cached.headlines;
+        renderHeadline(0, false);
+        restartTimer();
+        const isFresh = cached.date === todayKey && (Date.now() - (cached.fetchedAt || 0) < CACHE_TTL_MS);
+        if (!isFresh) {
+          fetchDailyNews(false);
+        }
+      } else {
+        fetchDailyNews(false);
+      }
+    })();
+
+    /* =========================================================================
+       Left Sliding Docker Swipe & Tap Controller ("My Heats")
+       ========================================================================= */
+    (function initLeftDockerSwipeDrawer() {
+      const card = document.getElementById("home-catalogue-card");
+      const drawer = document.getElementById("vld-drawer");
+      const header = document.getElementById("vld-header");
+      const backdrop = document.getElementById("vld-backdrop");
+      const closeBtn = document.getElementById("vld-close-btn");
+      if (!drawer || !card) return;
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          setLeftDockerOpen(false);
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          setLeftDockerOpen(false);
+        });
+      }
+      if (header) {
+        header.addEventListener("click", (ev) => {
+          if (closeBtn && closeBtn.contains(ev.target)) return;
+          ev.stopPropagation();
+          setLeftDockerOpen(!drawer.classList.contains("is-open"));
+        });
+        header.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            setLeftDockerOpen(!drawer.classList.contains("is-open"));
+          }
+        });
+      }
+      drawer.addEventListener("click", (ev) => {
+        if (!drawer.classList.contains("is-open") && ev.target === drawer) {
+          setLeftDockerOpen(true);
+        }
+      });
+
+      let startX = 0;
+      let startY = 0;
+      let trackingOpen = false;
+      let trackingClose = false;
+
+      card.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        if (drawer.classList.contains("is-open")) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        const rect = card.getBoundingClientRect();
+        // Allow swipe from left edge of screen OR left half of the filelist border
+        trackingOpen = startX <= Math.max(48, rect.left + rect.width * 0.45);
+      }, { passive: true });
+
+      card.addEventListener("touchmove", (e) => {
+        if (!trackingOpen || !e.touches || !e.touches[0]) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = Math.abs(e.touches[0].clientY - startY);
+        if (dy > 48 && dy > Math.abs(dx)) {
+          trackingOpen = false;
+          return;
+        }
+        if (dx > 48) {
+          trackingOpen = false;
+          setLeftDockerOpen(true);
+        }
+      }, { passive: true });
+
+      card.addEventListener("touchend", () => {
+        trackingOpen = false;
+      }, { passive: true });
+
+      drawer.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        trackingClose = true;
+      }, { passive: true });
+
+      drawer.addEventListener("touchmove", (e) => {
+        if (!trackingClose || !e.touches || !e.touches[0]) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = Math.abs(e.touches[0].clientY - startY);
+        if (dy > 48 && dy > Math.abs(dx)) {
+          trackingClose = false;
+          return;
+        }
+        if (dx < -48) {
+          trackingClose = false;
+          setLeftDockerOpen(false);
+        }
+      }, { passive: true });
+
+      drawer.addEventListener("touchend", () => {
+        trackingClose = false;
+      }, { passive: true });
+    })();
 
     /* =========================================================================
        Admin Mode Access Control (PIN-protected, locked by default)
