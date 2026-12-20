@@ -4091,7 +4091,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 0;
+      padding: 0 10px 0;
       background: #070616;
       overflow-y: auto;
       overflow-x: hidden;
@@ -4152,6 +4152,115 @@
 
     .portal-login-overlay.is-open .portal-login-organic-bg {
       display: block;
+    }
+
+    .portal-login-galaxy,
+    .portal-login-music-notes {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .portal-login-galaxy {
+      background:
+        radial-gradient(ellipse at 50% 44%, rgba(12, 16, 42, 0.22), rgba(5, 7, 24, 0.38) 82%),
+        linear-gradient(180deg, rgba(6, 8, 28, 0.18), rgba(4, 6, 22, 0.28));
+    }
+
+    .portal-login-galaxy::before {
+      content: "";
+      position: absolute;
+      inset: -34% -18%;
+      background:
+        radial-gradient(ellipse 68% 17% at 50% 42%, rgba(255, 255, 255, 0.34), rgba(193, 205, 255, 0.2) 28%, rgba(122, 139, 255, 0.12) 49%, transparent 76%),
+        radial-gradient(ellipse 58% 13% at 46% 46%, rgba(255, 255, 255, 0.22), rgba(142, 183, 255, 0.12) 36%, transparent 75%),
+        linear-gradient(166deg, transparent 36%, rgba(255, 255, 255, 0.08) 40%, rgba(218, 228, 255, 0.2) 43%, rgba(255, 255, 255, 0.08) 47%, transparent 52%);
+      filter: blur(20px);
+      opacity: 0.82;
+      transform: rotate(-12deg);
+      animation: portalGalaxyDrift 28s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .portal-login-galaxy::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.4px 1.4px at 8% 16%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+        radial-gradient(1px 1px at 22% 36%, rgba(255, 255, 255, 0.72) 50%, transparent 100%),
+        radial-gradient(1.6px 1.6px at 37% 13%, rgba(255, 255, 255, 0.84) 50%, transparent 100%),
+        radial-gradient(1px 1px at 54% 28%, rgba(255, 255, 255, 0.72) 50%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 69% 12%, rgba(255, 255, 255, 0.88) 50%, transparent 100%),
+        radial-gradient(1px 1px at 84% 31%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 93% 17%, rgba(255, 255, 255, 0.84) 50%, transparent 100%);
+      background-size: 460px 360px;
+      opacity: 0.6;
+      animation: portalGalaxyTwinkle 5.5s ease-in-out infinite alternate;
+    }
+
+    .portal-login-overlay.is-open .portal-login-galaxy,
+    .portal-login-overlay.is-open .portal-login-music-notes {
+      display: block;
+    }
+
+    .portal-login-music-notes {
+      display: none;
+      translate: 0 clamp(0px, 5vh, 40px);
+      --note-start: clamp(-218px, -16vw, -72px);
+      --note-mid-start: clamp(-109px, -8vw, -36px);
+      --note-mid-end: clamp(36px, 8vw, 109px);
+      --note-end: clamp(72px, 16vw, 218px);
+    }
+
+    .portal-login-music-note {
+      position: absolute;
+      top: var(--note-top);
+      left: 50%;
+      color: #fff;
+      font-family: "Segoe UI Symbol", "Noto Music", sans-serif;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1;
+      opacity: 0;
+      text-shadow:
+        0 0 7px rgba(255, 255, 255, 0.96),
+        0 0 18px rgba(231, 240, 255, 0.82),
+        0 0 32px rgba(181, 203, 255, 0.55);
+      animation: portalMusicNoteWave var(--note-duration) linear var(--note-delay) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes portalGalaxyDrift {
+      from { transform: rotate(-12deg) translate3d(-1.5%, -1%, 0) scale(1.02); }
+      to { transform: rotate(-8deg) translate3d(1.5%, 1%, 0) scale(1.08); }
+    }
+
+    @keyframes portalGalaxyTwinkle {
+      from { opacity: 0.34; }
+      to { opacity: 0.72; }
+    }
+
+    @keyframes portalMusicNoteWave {
+      0% { opacity: 0; transform: translate3d(var(--note-start), 12px, 0) rotate(-14deg) scale(0.82); }
+      10% { opacity: 0.96; }
+      25% { transform: translate3d(var(--note-mid-start), -16px, 0) rotate(7deg) scale(1); }
+      50% { transform: translate3d(0, 14px, 0) rotate(-5deg) scale(1.04); }
+      75% { transform: translate3d(var(--note-mid-end), -12px, 0) rotate(9deg) scale(0.96); }
+      92% { opacity: 0.88; }
+      100% { opacity: 0; transform: translate3d(var(--note-end), 10px, 0) rotate(-8deg) scale(0.86); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portal-login-galaxy::before,
+      .portal-login-galaxy::after {
+        animation: none;
+      }
+
+      .portal-login-music-notes {
+        display: none !important;
+      }
     }
 
     @keyframes portalOrganicFlow {
@@ -4321,7 +4430,7 @@
       max-height: 100%;
       margin: 0;
       overflow-y: auto;
-      padding: 16px 16px;
+      padding: 16px 16px 12px;
       border-radius: 24px;
       border: 1.5px solid rgba(255, 255, 255, 0.5);
       background:
@@ -4342,11 +4451,11 @@
     @keyframes portalLoginPopLeft {
       from {
         opacity: 0;
-        transform: translateX(-56vw) scale(0.88) rotate(-4deg);
+        transform: translate3d(-56vw, clamp(0px, 5vh, 40px), 0) scale(0.88) rotate(-4deg);
       }
       to {
         opacity: 1;
-        transform: translateX(0) scale(1) rotate(0deg);
+        transform: translate3d(0, clamp(0px, 5vh, 40px), 0) scale(1) rotate(0deg);
       }
     }
 
@@ -4944,14 +5053,14 @@
       display: flex !important;
       align-items: stretch;
       gap: 0;
-      padding: calc(clamp(5px, 0.7dvh, 7px) + 10px) clamp(6px, 1.8vw, 10px) calc(12px + env(safe-area-inset-bottom, 0px));
-      margin-top: 10px;
+      padding: calc(clamp(6px, 0.8dvh, 8px) + 10px) clamp(6px, 1.8vw, 10px) calc(16px + env(safe-area-inset-bottom, 0px));
+      margin-top: 6px;
       margin-bottom: 0;
       border-radius: 18px 18px 0 0;
       background:
         linear-gradient(175deg, rgba(255, 255, 255, 0.14) 0%, rgba(20, 16, 42, 0.72) 48%, rgba(8, 6, 20, 0.94) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.46);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.28);
       box-shadow:
         var(--pad-line-streak),
         0 -6px 20px rgba(0, 0, 0, 0.28),
@@ -4969,8 +5078,8 @@
       justify-content: flex-start;
       gap: 4px;
       padding: 0 6px 0 6px;
-      height: clamp(32px, 4.2dvh, 38px);
-      min-height: 32px;
+      height: clamp(38px, 5dvh, 46px);
+      min-height: 38px;
       border-radius: 13px 0 0 13px;
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%),
@@ -5039,7 +5148,7 @@
     .heat-hit-stage-body {
       flex: 1 1 0;
       min-width: 0;
-      height: clamp(32px, 4.2dvh, 38px);
+      height: clamp(38px, 5dvh, 46px);
       display: flex;
       align-items: center;
       gap: 3px;
@@ -5084,7 +5193,7 @@
     .heat-hit-track-viewport {
       flex: 1 1 0;
       min-width: 0;
-      height: calc(100% - 4px);
+      height: calc(100% - 6px);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -5179,7 +5288,7 @@
       align-items: center;
       gap: 6px;
       padding: 2px 7px 2px 3px;
-      height: 30px;
+      height: 36px;
       border-radius: 7px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -5223,8 +5332,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
@@ -5242,8 +5351,8 @@
     }
 
     .heat-hit-thumb-img {
-      width: 24px;
-      height: 24px;
+      width: 30px;
+      height: 30px;
       border-radius: 5px;
       object-fit: cover;
       flex-shrink: 0;
@@ -5257,7 +5366,7 @@
     }
 
     .heat-hit-slide-title {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: #ffffff;
       max-width: 95px;
@@ -5266,7 +5375,7 @@
     }
 
     .heat-hit-slide-sub {
-      font-size: 7.5px;
+      font-size: 8px;
       font-weight: 800;
       color: #facc15;
       letter-spacing: 0.02em;
@@ -14022,6 +14131,17 @@
     </svg>
     <!-- Login Page Only: Dense Organic Color Transitions Layer -->
     <div class="portal-login-organic-bg" aria-hidden="true"></div>
+    <div class="portal-login-galaxy" aria-hidden="true"></div>
+    <div class="portal-login-music-notes" aria-hidden="true">
+      <span class="portal-login-music-note" style="--note-top: 11%; --note-duration: 17s; --note-delay: -12s;">♫</span>
+      <span class="portal-login-music-note" style="--note-top: 14%; --note-duration: 21s; --note-delay: -4s;">♪</span>
+      <span class="portal-login-music-note" style="--note-top: 17%; --note-duration: 19s; --note-delay: -16s;">♬</span>
+      <span class="portal-login-music-note" style="--note-top: 20%; --note-duration: 23s; --note-delay: -8s;">♩</span>
+      <span class="portal-login-music-note" style="--note-top: 12%; --note-duration: 20s; --note-delay: -18s;">♪</span>
+      <span class="portal-login-music-note" style="--note-top: 18%; --note-duration: 18s; --note-delay: -2s;">♫</span>
+      <span class="portal-login-music-note" style="--note-top: 15%; --note-duration: 22s; --note-delay: -10s;">♬</span>
+      <span class="portal-login-music-note" style="--note-top: 21%; --note-duration: 24s; --note-delay: -20s;">♪</span>
+    </div>
 
     <!-- Top Head Logo (Appears ONLY on Login Page): Musically Designed White CDJs Icon + Bold Neon Blinking HeatsNoHits -->
     <header class="portal-login-top-head" id="portal-login-top-head" aria-label="HeatsNoHits Login Header Logo">
