@@ -4,7 +4,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#f3e8ff" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="GlassKit Player" />
@@ -900,7 +900,10 @@
     }
 
     html {
+      position: fixed;
+      inset: 0;
       width: 100%;
+      max-width: 100%;
       height: 100vh;
       height: 100dvh;
       height: var(--app-height);
@@ -910,10 +913,16 @@
       padding: 0;
       overflow: hidden;
       overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
+      position: fixed;
+      inset: 0;
       width: 100%;
+      max-width: 100%;
       height: 100vh;
       height: 100dvh;
       height: var(--app-height);
@@ -923,14 +932,33 @@
       padding: 0;
       overflow: hidden;
       overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       background: var(--pastel-canvas);
-      background-attachment: fixed;
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
       text-shadow: 0 1px 3px rgba(4, 6, 18, 0.56), 0 0 8px rgba(4, 6, 18, 0.22);
       transition: background 0.45s ease, color 0.3s ease;
+    }
+
+    button,
+    a,
+    label,
+    summary,
+    input,
+    select,
+    textarea {
+      touch-action: manipulation;
+    }
+
+    /* Prevent iOS/mobile browsers from auto-zooming in and out when focusing inputs or selects */
+    input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 16px;
     }
 
     html[data-picker-mode="purewhite"] body,
@@ -1394,6 +1422,8 @@
       position: relative;
       z-index: 2;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       height: 100%;
       min-height: 0;
       max-height: 100%;
@@ -1420,7 +1450,8 @@
 
     #pastel-player-shell {
       width: 100%;
-      max-width: none;
+      max-width: 100%;
+      min-width: 0;
       height: 100%;
       min-height: 0;
       max-height: 100%;
@@ -1434,18 +1465,17 @@
       -webkit-backdrop-filter: blur(6px) saturate(165%) brightness(1.03);
       border: none;
       box-shadow: none;
-      padding: 0 clamp(5px, calc(2.6vw - 5px), 13px) env(safe-area-inset-bottom, 0px);
+      padding: clamp(4px, 0.7dvh, 8px) clamp(5px, calc(2.6vw - 5px), 13px) env(safe-area-inset-bottom, 0px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: clamp(5px, 0.9dvh, 9px);
       position: relative;
-      overflow-x: clip;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow: hidden;
       overscroll-behavior: contain;
+      touch-action: pan-y;
       animation: liveGlassAuraPulse 6.5s ease-in-out infinite alternate;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.45s ease;
+      transition: box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.45s ease;
     }
 
     html[data-weather-effect] #pastel-player-shell {
@@ -1689,6 +1719,38 @@
       border: none !important;
       background: transparent !important;
       box-shadow: none !important;
+    }
+
+    #pastel-player-shell.is-home-tab:not(.is-vinyl-tab),
+    #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) {
+      gap: 0;
+    }
+
+    #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) > .top-bar,
+    #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) > .top-bar {
+      display: none;
+    }
+
+    #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) > .horizontal-glass-dock,
+    #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) > .horizontal-glass-dock {
+      margin-bottom: -1px;
+      padding-bottom: clamp(6px, 0.9dvh, 9px);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) .home-icon-page,
+    #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) .home-icon-page {
+      margin-top: 0;
+      padding-top: 0;
+      padding-bottom: clamp(5px, 0.9dvh, 9px);
+    }
+
+    #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) .home-stage-hero,
+    #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) .home-stage-hero {
+      margin-top: 0;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
     }
 
     /* Anchor transport controls cleanly at the very end of the player footer */
@@ -2734,6 +2796,28 @@
       flex-shrink: 0;
     }
 
+    #btn-mute .mute-slash-line {
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    #btn-mute.is-muted .mute-slash-line,
+    #btn-mute.active .mute-slash-line {
+      opacity: 1;
+    }
+
+    #btn-mute.is-muted .mute-wave-path,
+    #btn-mute.active .mute-wave-path {
+      opacity: 0.22;
+    }
+
+    #btn-mute.is-muted,
+    #btn-mute.active {
+      border-color: rgba(251, 113, 133, 0.78);
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.24);
+    }
+
     .eq-vol-btn.active,
     .eq-vol-btn[aria-pressed="true"] {
       border-color: rgba(34, 211, 238, 0.72);
@@ -2859,12 +2943,14 @@
     /* Library Table (Audios + Videos), Import Source Cards, HnH.musi Share Link & Chat Invites */
     .lib-table-wrap {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       border-radius: 14px;
       border: 1px solid var(--card-border);
       background: var(--card-surface);
       box-shadow: var(--pad-line-streak);
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       flex-shrink: 0;
     }
 
@@ -5799,6 +5885,15 @@
       transform: rotate(19deg);
     }
 
+    .vinyl-turntable-stage.is-spinning .vinyl-platter-btn {
+      border-color: rgba(103, 232, 249, 0.82);
+      box-shadow:
+        0 12px 28px rgba(8, 5, 22, 0.48),
+        0 0 calc(20px + var(--kick-pulse, 0) * 24px) rgba(34, 211, 238, 0.56),
+        0 0 calc(26px + var(--kick-pulse, 0) * 28px) rgba(255, 78, 205, 0.34),
+        inset 0 0 20px rgba(255, 255, 255, 0.28);
+    }
+
     .vinyl-rpm-badge {
       position: absolute;
       left: 6px;
@@ -5826,12 +5921,27 @@
     }
 
     /* Admin vs Player Role Visibility */
-    body[data-user-role="player"] #home-btn-full-player {
+    body[data-user-role="player"] #home-btn-full-player,
+    body[data-user-role="player"] #home-discover-card,
+    body[data-user-role="player"] .home-discover-card {
       display: none !important;
     }
 
     body[data-user-role="player"] .home-quick-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-dir-admin-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(255, 78, 205, 0.28), rgba(139, 92, 246, 0.34));
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      color: #ffffff;
+      white-space: nowrap;
     }
 
     .role-toggle-chip {
@@ -5872,9 +5982,15 @@
       flex-direction: column;
       gap: clamp(7px, 1.1dvh, 11px);
       flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
       min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
       z-index: 15;
     }
 
@@ -6365,14 +6481,16 @@
     .vinyl-popup-window {
       position: relative;
       width: 100%;
-      max-width: none;
+      max-width: 100%;
+      min-width: 0;
       height: 100%;
       max-height: 100%;
       margin: 0;
       overflow-y: auto;
-      overflow-x: clip;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
+      touch-action: pan-y;
       border-radius: 0;
       background:
         linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.06) 100%),
@@ -7124,6 +7242,43 @@
         0 26px 52px -12px color-mix(in srgb, var(--wave-b, #22d3ee) 44%, transparent);
     }
 
+    @keyframes vinylPlayBtnPulse {
+      0%, 100% {
+        box-shadow:
+          var(--play-hover-shadow),
+          0 0 0 2px rgba(255, 255, 255, 0.46),
+          0 0 22px color-mix(in srgb, var(--wave-b, #22d3ee) 64%, transparent),
+          0 0 34px color-mix(in srgb, var(--wave-a, #ff4ecd) 48%, transparent);
+      }
+      50% {
+        box-shadow:
+          var(--play-hover-shadow),
+          0 0 0 5px rgba(34, 211, 238, 0.38),
+          0 0 30px color-mix(in srgb, var(--wave-b, #22d3ee) 86%, transparent),
+          0 0 46px color-mix(in srgb, var(--wave-a, #ff4ecd) 66%, transparent);
+      }
+    }
+
+    .play-btn.is-playing,
+    .mini-play-btn.is-playing {
+      border-color: #ffffff;
+      animation: vinylPlayBtnPulse 1.8s ease-in-out infinite;
+    }
+
+    .controls-row.is-playing {
+      border-color: rgba(165, 243, 252, 0.62) !important;
+      box-shadow:
+        var(--card-inset),
+        inset 0 1px 0 rgba(255, 255, 255, 0.52),
+        0 10px 28px -8px rgba(9, 4, 24, 0.34),
+        0 0 26px -6px color-mix(in srgb, var(--wave-b, #22d3ee) 42%, transparent),
+        0 0 34px -10px color-mix(in srgb, var(--wave-a, #ff4ecd) 28%, transparent);
+    }
+
+    .main-screen-album-art.is-playing {
+      border-color: rgba(165, 243, 252, 0.88) !important;
+    }
+
     .overlay-panel {
       position: absolute;
       top: clamp(54px, 8dvh, 72px);
@@ -7147,6 +7302,7 @@
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
+      touch-action: pan-y;
       color: var(--text-primary);
       opacity: 0;
       visibility: hidden;
@@ -7699,13 +7855,14 @@
     .pastel-input {
       flex: 1;
       min-width: 0;
-      height: 34px;
+      height: 36px;
       padding: 0 11px;
       border-radius: 12px;
       border: 1px solid var(--card-border);
       background: var(--input-bg);
       color: var(--text-primary);
-      font-size: 12px;
+      font-size: 16px;
+      line-height: 1.2;
       outline: none;
       user-select: text;
     }
@@ -8624,13 +8781,14 @@
     .gemini-chat-input {
       flex: 1;
       min-width: 0;
-      height: 30px;
+      height: 34px;
       padding: 0 9px;
       border-radius: 10px;
       border: 1px solid var(--card-border);
       background: var(--input-bg);
       color: var(--text-primary);
-      font-size: 11.5px;
+      font-size: 16px;
+      line-height: 1.2;
       outline: none;
       user-select: text;
     }
@@ -9673,11 +9831,15 @@
       width: calc(100% - clamp(20px, 4.8vw, 30px));
     }
 
-    #pastel-player-shell.is-vinyl-tab > #bottom-header-icons-footer {
+    #pastel-player-shell.is-vinyl-tab #bottom-header-icons-footer {
       position: relative;
       z-index: 35;
       margin: 0 clamp(10px, 2.4vw, 15px) calc(10px + env(safe-area-inset-bottom, 0px));
       width: calc(100% - clamp(20px, 4.8vw, 30px));
+    }
+
+    #pastel-player-shell.is-vinyl-tab .overlay-panel {
+      top: clamp(72px, 10.2dvh, 88px);
     }
 
     #pastel-player-shell.is-vinyl-tab .vinyl-player-page,
@@ -9726,7 +9888,7 @@
     }
 
     #pastel-player-shell.is-vinyl-tab .main-screen-album-art {
-      padding: clamp(94px, 13.8dvh, 118px) clamp(12px, 2.6vw, 18px) calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: clamp(98px, 14.5dvh, 120px) clamp(12px, 2.6vw, 18px) calc(8px + env(safe-area-inset-bottom, 0px));
     }
 
     .vinyl-popup-window .main-screen-album-art {
@@ -9741,7 +9903,7 @@
 
     #pastel-player-shell.is-vinyl-tab .main-screen-album-art .floating-disc-btn,
     #pastel-player-shell.is-vinyl-tab .main-screen-album-art .stage-mode-chip-btn {
-      top: clamp(94px, 13.8dvh, 114px);
+      top: clamp(98px, 14.5dvh, 118px);
     }
 
     #pastel-player-shell.is-vinyl-tab .main-screen-album-art .floating-disc-btn {
@@ -9757,12 +9919,20 @@
       top: 52px;
     }
 
+    #pastel-player-shell.is-vinyl-tab .concert-stage-wrap {
+      margin-bottom: clamp(228px, 31dvh, 260px);
+    }
+
+    .vinyl-popup-window .concert-stage-wrap {
+      margin-bottom: clamp(174px, 24dvh, 198px);
+    }
+
     #pastel-player-shell.is-vinyl-tab .vinyl-turntable-stage {
-      inset: clamp(138px, 19dvh, 166px) 14px clamp(216px, 29dvh, 246px);
+      inset: clamp(138px, 19dvh, 166px) 14px clamp(232px, 31.5dvh, 266px);
     }
 
     .vinyl-popup-window .vinyl-turntable-stage {
-      inset: 92px 14px clamp(174px, 24dvh, 198px);
+      inset: 92px 14px clamp(176px, 24.5dvh, 202px);
     }
 
     #pastel-player-shell.is-vinyl-tab .unified-deck-cluster {
@@ -9802,7 +9972,7 @@
       }
       #pastel-player-shell.is-vinyl-tab > .horizontal-glass-dock,
       #pastel-player-shell.is-vinyl-tab > .top-bar,
-      #pastel-player-shell.is-vinyl-tab > #bottom-header-icons-footer {
+      #pastel-player-shell.is-vinyl-tab #bottom-header-icons-footer {
         margin-left: 0;
         margin-right: 0;
         width: 100%;
@@ -9820,6 +9990,9 @@
         padding: 10px 10px 8px;
         border-width: 6px;
         border-radius: 22px;
+      }
+      #pastel-player-shell.is-vinyl-tab .concert-stage-wrap {
+        margin-bottom: 0;
       }
       #pastel-player-shell.is-vinyl-tab .main-screen-album-art .floating-disc-btn,
       #pastel-player-shell.is-vinyl-tab .main-screen-album-art .stage-mode-chip-btn {
@@ -9932,8 +10105,8 @@
     .home-discover-input-row .pastel-input {
       flex: 1 1 auto;
       min-width: 0;
-      padding: 7px 10px;
-      font-size: 11.5px;
+      padding: 6px 10px;
+      font-size: 16px;
       border-radius: 11px;
     }
 
@@ -9941,22 +10114,26 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 5px;
+      min-width: 0;
     }
 
     .home-discover-btn {
-      padding: 6px 6px;
+      min-width: 0;
+      padding: 6px 4px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.34);
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
       color: var(--text-primary);
-      font-size: 10px;
+      font-size: clamp(9px, 2.5vw, 10px);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: transform 0.16s ease, background 0.16s ease;
     }
 
@@ -10084,6 +10261,7 @@
       overflow-x: auto;
       padding-bottom: 2px;
       scrollbar-width: none;
+      touch-action: pan-x pan-y;
     }
 
     .home-genre-chips::-webkit-scrollbar {
@@ -10109,12 +10287,14 @@
     }
 
     .home-sort-select {
-      padding: 4px 8px;
+      padding: 3px 8px;
+      height: 30px;
+      max-width: 100%;
       border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.3);
       background: rgba(15, 23, 42, 0.28);
       color: var(--text-primary);
-      font-size: 10px;
+      font-size: 16px;
       font-weight: 700;
       outline: none;
       cursor: pointer;
@@ -10262,9 +10442,258 @@
       align-items: center;
       gap: 8px;
     }
+
+    /* System EQ Status-Bar Permission Banner */
+    .syseq-statusbar-banner {
+      position: fixed;
+      top: calc(6px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      width: min(calc(100% - 16px), 420px);
+      transform: translateX(-50%) translateY(-130%);
+      z-index: 98;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(103, 232, 249, 0.56);
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, rgba(16, 20, 42, 0.84) 55%, rgba(8, 10, 22, 0.92) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .syseq-statusbar-banner.is-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .syseq-sb-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.34), rgba(168, 85, 247, 0.38));
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+    }
+
+    .syseq-sb-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .syseq-sb-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .syseq-sb-sub {
+      font-size: 9.5px;
+      color: rgba(226, 232, 240, 0.88);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .syseq-sb-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .syseq-sb-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .syseq-sb-btn.is-primary {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.78), rgba(168, 85, 247, 0.82));
+      border-color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* System EQ Control Card inside Music Settings (#settings-page-music) */
+    .syseq-panel-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 15px;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--pad-line-streak);
+    }
+
+    .syseq-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .syseq-panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .syseq-activate-btn {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.34), rgba(168, 85, 247, 0.34));
+      color: var(--text-primary);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .syseq-activate-btn.is-active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.68), rgba(34, 211, 238, 0.68));
+      border-color: rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+    }
+
+    .syseq-mode-row,
+    .syseq-preset-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .syseq-chip-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 4px 6px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .syseq-chip-btn.is-active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.36), rgba(255, 78, 205, 0.3));
+      border-color: rgba(103, 232, 249, 0.72);
+    }
+
+    .syseq-meter-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .syseq-meter-track {
+      flex: 1 1 auto;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .syseq-meter-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22d3ee 0%, #c084fc 60%, #ff4ecd 100%);
+      transition: width 0.08s linear;
+    }
+
+    .syseq-output-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .syseq-output-select {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.34);
+      color: var(--text-primary);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .syseq-status-note {
+      font-size: 9.5px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .syseq-status-note.error {
+      color: #fda4af;
+    }
+
+    .syseq-status-note.info {
+      color: #67e8f9;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Status-Bar System EQ Sync & Permission Prompt -->
+  <div class="syseq-statusbar-banner" id="syseq-statusbar-banner" role="dialog" aria-label="System EQ Permission">
+    <div class="syseq-sb-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="6" y1="4" x2="6" y2="20"></line>
+        <line x1="12" y1="4" x2="12" y2="20"></line>
+        <line x1="18" y1="4" x2="18" y2="20"></line>
+        <circle cx="6" cy="9" r="2.2" fill="currentColor"></circle>
+        <circle cx="12" cy="15" r="2.2" fill="currentColor"></circle>
+        <circle cx="18" cy="10" r="2.2" fill="currentColor"></circle>
+      </svg>
+    </div>
+    <div class="syseq-sb-meta">
+      <div class="syseq-sb-title" id="syseq-sb-title">Activate System EQ &amp; Audio Sync</div>
+      <div class="syseq-sb-sub" id="syseq-sb-sub">Allow status-bar controls &amp; route playing audio through EQ</div>
+    </div>
+    <div class="syseq-sb-actions">
+      <button type="button" class="syseq-sb-btn is-primary" id="btn-syseq-sb-allow">Allow</button>
+      <button type="button" class="syseq-sb-btn" id="btn-syseq-sb-dismiss" aria-label="Dismiss">Later</button>
+    </div>
+  </div>
 
   <!-- Ambient Pastel / Neon Aurora Backdrop + Vivid Foundation & Weather Forecast Images -->
   <div class="pastel-backdrop" aria-hidden="true">
@@ -10400,7 +10829,7 @@
         </button>
       </nav>
 
-      <!-- Top Bar (Brandmark & Role Switcher) -->
+      <!-- Top Bar (Brandmark) -->
       <div class="top-bar">
         <div class="hitsnobeats-brandmark" aria-label="HitsNoBets Brandmark">
           <svg class="hitsnobeats-cassette-bg" viewBox="0 0 48 32" fill="none" aria-hidden="true" style="width:30px;height:20px;opacity:0.32;pointer-events:none;filter:drop-shadow(0 0 6px rgba(34,211,238,0.35));">
@@ -10411,22 +10840,6 @@
             <path d="M14 27h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
           </svg>
         </div>
-
-        <button type="button" class="home-empty-page-btn" id="btn-home-empty-page" title="Open new page (hides this button for users after click)" aria-label="Open New Page">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-            <line x1="12" y1="8" x2="12" y2="16"></line>
-            <line x1="8" y1="12" x2="16" y2="12"></line>
-          </svg>
-          <span>New Page</span>
-        </button>
-
-        <button type="button" class="role-toggle-chip" id="btn-role-toggle" title="Switch Player / Admin Access" aria-label="Switch Role between Player and Admin" aria-pressed="false">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-          <span id="role-toggle-label">Player</span>
-        </button>
 
         <!-- Liquid-Glass Theme Color & Weather Effects Picker (Anchored Above Footer Color Picker Button) -->
         <div class="theme-dropdown-window" id="theme-dropdown-window" role="region" aria-label="Theme Color Picker &amp; Weather Effects">
@@ -10636,12 +11049,13 @@
           </div>
         </div>
 
-        <!-- Live Musical Directory, Google Search & Working CSV/Audio Extractor on Homepage -->
+        <!-- Live Musical Directory, Google Search & Working CSV/Audio Extractor on Homepage (Admin Mode) -->
         <div class="home-music-directory" id="home-music-directory" aria-label="Homepage Musical Directory">
-          <section class="home-discover-card" aria-label="Google Music Search and Working Filelist Extractor">
+          <section class="home-discover-card" id="home-discover-card" aria-label="Google Music Search and Working Filelist Extractor (Admin Mode)">
             <div class="home-dir-head">
               <div class="home-dir-title-wrap">
                 <span class="home-dir-title">Google Music &amp; Filelist Extractor</span>
+                <span class="home-dir-admin-badge" id="home-discover-admin-badge">Admin Mode</span>
                 <span class="home-dir-count-badge" id="home-dir-total-badge">0 tracks</span>
               </div>
               <div class="home-dir-header-actions">
@@ -11126,8 +11540,9 @@
               <button type="button" class="neu-glass-btn vol-btn" id="btn-mute" title="Mute / Unmute" aria-label="Mute or Unmute" aria-pressed="false">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  <path class="mute-wave-path" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path class="mute-wave-path" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  <line class="mute-slash-line" x1="2" y1="2" x2="22" y2="22"></line>
                 </svg>
               </button>
               <button type="button" class="neu-glass-btn vol-btn eq-vol-btn" id="btn-eq" title="10-Band Equalizer" aria-label="10-Band Equalizer">
@@ -11530,6 +11945,43 @@
                       <circle cx="18" cy="10" r="2.2" fill="currentColor"></circle>
                     </svg>
                   </button>
+                </div>
+
+                <div class="syseq-panel-card" id="syseq-panel-card" aria-label="Device System EQ Sync">
+                  <div class="syseq-panel-head">
+                    <span class="syseq-panel-title">System EQ &amp; Audio Sync</span>
+                    <button type="button" class="syseq-activate-btn" id="btn-syseq-activate" aria-pressed="false">Allow &amp; Activate</button>
+                  </div>
+
+                  <div class="syseq-mode-row" role="group" aria-label="EQ Audio Source">
+                    <button type="button" class="syseq-chip-btn is-active" id="btn-syseq-mode-internal" data-syseq-mode="internal">Internal Player</button>
+                    <button type="button" class="syseq-chip-btn" id="btn-syseq-mode-system" data-syseq-mode="system">System / App Audio</button>
+                    <button type="button" class="syseq-chip-btn" id="btn-syseq-mode-mic" data-syseq-mode="mic">Mic / Line-In</button>
+                  </div>
+
+                  <div class="syseq-meter-row">
+                    <span style="font-size:9.5px;font-weight:700;color:var(--text-secondary);white-space:nowrap;">Live Signal</span>
+                    <div class="syseq-meter-track"><div class="syseq-meter-fill" id="syseq-meter-fill"></div></div>
+                    <button type="button" class="syseq-chip-btn" id="btn-syseq-monitor" style="flex:0 0 auto;display:none;" aria-pressed="false" title="Hear Mic/Line-In through EQ (use headphones to avoid feedback)">Monitor: Off</button>
+                  </div>
+
+                  <div class="syseq-preset-row" role="group" aria-label="EQ Presets">
+                    <button type="button" class="syseq-chip-btn" data-eq-preset="flat">Flat</button>
+                    <button type="button" class="syseq-chip-btn" data-eq-preset="bass">Bass</button>
+                    <button type="button" class="syseq-chip-btn" data-eq-preset="vocal">Vocal</button>
+                    <button type="button" class="syseq-chip-btn" data-eq-preset="electronic">Electro</button>
+                    <button type="button" class="syseq-chip-btn" data-eq-preset="club">Club</button>
+                    <button type="button" class="syseq-chip-btn" data-eq-preset="warm">Warm</button>
+                  </div>
+
+                  <div class="syseq-output-row">
+                    <select class="syseq-output-select" id="syseq-output-select" aria-label="Audio Output Device">
+                      <option value="default">Default System Output</option>
+                    </select>
+                    <button type="button" class="syseq-chip-btn" id="btn-syseq-notify-pop" style="flex:0 0 auto;" title="Pop activation prompt in device status bar">Status Prompt</button>
+                  </div>
+
+                  <div class="syseq-status-note" id="syseq-status-note">Tap Allow &amp; Activate to sync Media Session controls, request status-bar notification permission, and route device/tab audio through this 10-band EQ.</div>
                 </div>
 
                 <div class="eq-bands" id="eq-bands">
@@ -12133,7 +12585,7 @@
     <form class="chat-compose-bar" id="chat-compose-form">
       <div class="chat-target-pill" id="chat-compose-target">Commenting on: No track selected</div>
       <div class="asm-inline-row">
-        <input type="text" class="pastel-input" id="chat-author-input" placeholder="Name" value="You" style="max-width:74px;" aria-label="Your name" />
+        <input type="text" class="pastel-input" id="chat-author-input" placeholder="Name" value="You" style="max-width:86px;" aria-label="Your name" />
         <input type="text" class="pastel-input" id="chat-message-input" placeholder="Type a comment..." aria-label="Type a comment" required />
         <button type="submit" class="asm-btn" id="chat-send-btn">Send</button>
       </div>
@@ -12872,6 +13324,7 @@
     const themeDropdownWindow = document.getElementById("theme-dropdown-window");
 
     const playBtn = document.getElementById("btn-play");
+    const controlsRowEl = document.getElementById("controls-row");
     const iconPlay = document.getElementById("icon-play");
     const iconPause = document.getElementById("icon-pause");
     const btnPrevEl = document.getElementById("btn-prev");
@@ -12984,7 +13437,7 @@
     const vinylPlatterBtn = document.getElementById("vinyl-platter-btn");
     const vinylCenterTitleEl = document.getElementById("vinyl-center-title");
     const vinylRpmBadge = document.getElementById("vinyl-rpm-badge");
-    let currentUserRole = "player";
+    let currentUserRole = "admin";
     let isVinylTabOpen = true;
     let isVinylPopupOpen = false;
     let isVinylStageActive = false;
@@ -13970,6 +14423,7 @@
       };
       volumeLineWrap.addEventListener("pointerdown", (e) => {
         if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        e.stopPropagation();
         scrubbingVol = true;
         volumeLineWrap.classList.add("is-dragging");
         try { volumeLineWrap.setPointerCapture(e.pointerId); } catch (_) {}
@@ -14078,12 +14532,54 @@
 
     function syncAppViewportHeight() {
       const vv = window.visualViewport;
-      const height = Math.round(vv && vv.height ? vv.height : window.innerHeight);
+      const isUnzoomed = !vv || !vv.scale || Math.abs(vv.scale - 1) < 0.05;
+      const height = Math.round(isUnzoomed && vv && vv.height ? vv.height : window.innerHeight);
       if (height > 0) {
         document.documentElement.style.setProperty("--app-height", `${height}px`);
       }
+      if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0;
+      if (document.documentElement.scrollTop !== 0) document.documentElement.scrollTop = 0;
+      if (document.body) {
+        if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0;
+        if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
+      }
       resizeWaveformCanvas();
     }
+
+    (function installZoomLockGuards() {
+      const preventZoomEvent = (e) => {
+        if (e && e.cancelable) e.preventDefault();
+      };
+      document.addEventListener("gesturestart", preventZoomEvent, { passive: false });
+      document.addEventListener("gesturechange", preventZoomEvent, { passive: false });
+      document.addEventListener("gestureend", preventZoomEvent, { passive: false });
+      document.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 1 && e.cancelable) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      let lastTapAt = 0;
+      document.addEventListener("touchend", (e) => {
+        const now = Date.now();
+        if (now - lastTapAt <= 280) {
+          const targetTag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+          if (targetTag !== "INPUT" && targetTag !== "TEXTAREA" && targetTag !== "SELECT" && e.cancelable) {
+            e.preventDefault();
+          }
+        }
+        lastTapAt = now;
+      }, { passive: false });
+      window.addEventListener("wheel", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.cancelable) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      window.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && ["+", "=", "-", "_", "0"].includes(e.key)) {
+          e.preventDefault();
+        }
+      });
+    })();
 
     window.addEventListener("resize", syncAppViewportHeight);
     window.addEventListener("orientationchange", () => setTimeout(syncAppViewportHeight, 120));
@@ -14434,6 +14930,9 @@
           audio.muted = Boolean(isMuted || effectiveVol <= 0.001);
         } catch (_) {}
       }
+      if (typeof window.syncSysEqVolume === "function") {
+        window.syncSysEqVolume(effectiveVol, isMuted);
+      }
       const pct = Math.round(effectiveVol * 100);
       if (volumeLineWrap) volumeLineWrap.style.setProperty("--vol-pct", `${pct}%`);
       if (volumeFill) {
@@ -14760,7 +15259,66 @@
       if (btnMute) {
         const mutedState = Boolean(isMuted || currentVol <= 0.001);
         btnMute.classList.toggle("active", mutedState);
+        btnMute.classList.toggle("is-muted", mutedState);
         btnMute.setAttribute("aria-pressed", String(mutedState));
+      }
+      if (btnEq) {
+        const eqOpen = Boolean(panelEq && panelEq.classList.contains("open"));
+        btnEq.classList.toggle("active", eqOpen);
+        btnEq.setAttribute("aria-pressed", String(eqOpen));
+      }
+    }
+
+    function syncPlaybackVisualState(isPlaying) {
+      const playing = Boolean(isPlaying);
+      if (iconPlay) iconPlay.style.display = playing ? "none" : "block";
+      if (iconPause) iconPause.style.display = playing ? "block" : "none";
+      if (miniIconPlay) miniIconPlay.style.display = playing ? "none" : "block";
+      if (miniIconPause) miniIconPause.style.display = playing ? "block" : "none";
+      if (playBtn) {
+        playBtn.classList.toggle("is-playing", playing);
+        playBtn.setAttribute("aria-pressed", String(playing));
+      }
+      if (miniBtnPlay) {
+        miniBtnPlay.classList.toggle("is-playing", playing);
+        miniBtnPlay.setAttribute("aria-pressed", String(playing));
+      }
+      if (controlsRowEl) {
+        controlsRowEl.classList.toggle("is-playing", playing);
+      }
+      if (mainAlbumArtStageEl) {
+        mainAlbumArtStageEl.classList.toggle("is-playing", playing);
+      }
+      if (vinylPlayerPageEl) {
+        vinylPlayerPageEl.classList.toggle("is-playing", playing);
+      }
+      if (btnFloatingDisc) {
+        btnFloatingDisc.classList.toggle("is-playing", playing);
+        btnFloatingDisc.setAttribute("aria-pressed", String(playing));
+      }
+      if (vinylPlatterBtn) {
+        vinylPlatterBtn.classList.toggle("is-playing", playing);
+        vinylPlatterBtn.setAttribute("aria-pressed", String(playing));
+      }
+      if (vinylStageEl) {
+        vinylStageEl.classList.toggle("is-spinning", playing);
+      }
+    }
+
+    function ensureAudioPlayingOutput() {
+      const hasActivePlayback = () => Boolean((audio && !audio.paused && !audio.ended) || window.__sysEqCapturing);
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().then(() => {
+          if (hasActivePlayback()) {
+            rampMasterGain(0.96, 0.04);
+          }
+        }).catch(() => {});
+      }
+      if (hasActivePlayback()) {
+        rampMasterGain(0.96, 0.045);
+      }
+      if (typeof window.syncMediaSessionState === "function") {
+        window.syncMediaSessionState();
       }
     }
 
@@ -14990,6 +15548,17 @@
 
     function initAudioGraph(useCors) {
       if (isGraphConnected) return;
+      const activeTrack = playlist[currentIndex];
+      const isCrossOriginDirect = Boolean(
+        activeTrack &&
+        activeTrack.isRemote &&
+        audio &&
+        audio.crossOrigin !== "anonymous" &&
+        !(audio.src && audio.src.includes("/api/music/proxy"))
+      );
+      if (isCrossOriginDirect) {
+        return;
+      }
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
@@ -15137,48 +15706,46 @@
 
       el.addEventListener("play", () => {
         const track = playlist[currentIndex];
-        if (!isGraphConnected) {
+        const canConnectGraph = !track || !track.isRemote || el.crossOrigin === "anonymous" || (el.src && el.src.includes("/api/music/proxy"));
+        if (!isGraphConnected && canConnectGraph) {
           initAudioGraph(Boolean(track && track.isRemote));
         }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
+        ensureAudioPlayingOutput();
         if (track && typeof recordTrackPlay === "function") {
           recordTrackPlay(track);
         }
-        iconPlay.style.display = "none";
-        iconPause.style.display = "block";
-        if (miniIconPlay) miniIconPlay.style.display = "none";
-        if (miniIconPause) miniIconPause.style.display = "block";
-        if (btnFloatingDisc) {
-          btnFloatingDisc.classList.add("is-playing");
-          btnFloatingDisc.setAttribute("aria-pressed", "true");
+        syncPlaybackVisualState(true);
+        if (typeof window.syncMediaSessionState === "function") {
+          window.syncMediaSessionState();
         }
       });
 
       el.addEventListener("playing", () => {
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
+        ensureAudioPlayingOutput();
+        syncPlaybackVisualState(true);
+        if (typeof window.syncMediaSessionState === "function") {
+          window.syncMediaSessionState();
         }
-        rampMasterGain(0.96, 0.055);
       });
 
       el.addEventListener("pause", () => {
-        rampMasterGain(0, 0.025);
-        iconPlay.style.display = "block";
-        iconPause.style.display = "none";
-        if (miniIconPlay) miniIconPlay.style.display = "block";
-        if (miniIconPause) miniIconPause.style.display = "none";
-        if (btnFloatingDisc) {
-          btnFloatingDisc.classList.remove("is-playing");
-          btnFloatingDisc.setAttribute("aria-pressed", "false");
+        if (!window.__sysEqCapturing) {
+          rampMasterGain(0, 0.025);
+        }
+        syncPlaybackVisualState(false);
+        if (typeof window.syncMediaSessionState === "function") {
+          window.syncMediaSessionState();
         }
       });
 
       el.addEventListener("ended", () => {
         if (isRepeat) {
           el.currentTime = 0;
-          el.play().catch(() => {});
+          el.play().then(() => {
+            ensureAudioPlayingOutput();
+          }).catch(() => {
+            syncPlaybackVisualState(false);
+          });
         } else {
           stepTrack(1);
         }
@@ -15186,30 +15753,35 @@
 
       el.addEventListener("error", () => {
         const track = playlist[currentIndex];
-        if (!track) return;
+        if (!track) {
+          syncPlaybackVisualState(false);
+          return;
+        }
 
-        if (track.isRemote && el.crossOrigin === "anonymous") {
-          showToast("Stream blocked CORS; switching to direct audio mode...", 2500);
+        const wasProxiedOrCors = Boolean(
+          track.isRemote &&
+          track.url &&
+          /^https?:\/\//i.test(track.url) &&
+          (el.crossOrigin === "anonymous" || (el.src && el.src.includes("/api/music/proxy")))
+        );
+        if (wasProxiedOrCors) {
+          showToast("Stream blocked CORS; switching to direct audio mode...", 2200);
           teardownAudioElement();
           audio = new Audio();
           audio.preload = "auto";
           applyVolumeToUIAndAudio();
           bindAudioElementEvents(audio);
           audio.src = track.url;
-          audio.play().catch(() => {
+          audio.play().then(() => {
+            syncPlaybackVisualState(true);
+          }).catch(() => {
+            syncPlaybackVisualState(false);
             showToast("Unable to play stream URL. Check link format or permissions.");
           });
           return;
         }
 
-        iconPlay.style.display = "block";
-        iconPause.style.display = "none";
-        if (miniIconPlay) miniIconPlay.style.display = "block";
-        if (miniIconPause) miniIconPause.style.display = "none";
-        if (btnFloatingDisc) {
-          btnFloatingDisc.classList.remove("is-playing");
-          btnFloatingDisc.setAttribute("aria-pressed", "false");
-        }
+        syncPlaybackVisualState(false);
         showToast("Stream unavailable or unsupported audio format.");
       });
     }
@@ -15269,12 +15841,7 @@
         if (miniProgressThumb) miniProgressThumb.style.left = "0%";
         if (durationFill) durationFill.style.width = "0%";
         if (durationThumb) durationThumb.style.left = "0%";
-        iconPlay.style.display = "block";
-        iconPause.style.display = "none";
-        if (btnFloatingDisc) {
-          btnFloatingDisc.classList.remove("is-playing");
-          btnFloatingDisc.setAttribute("aria-pressed", "false");
-        }
+        syncPlaybackVisualState(false);
         syncMiniFooterPlayer();
         renderLibrary();
         return;
@@ -15332,23 +15899,35 @@
       applyVolumeToUIAndAudio();
       smoothedPitchRate = computeBaselinePlaybackRate();
       applyPlaybackRateForAudio(smoothedPitchRate);
+      if (!autoplay) {
+        syncPlaybackVisualState(false);
+      }
       syncMiniFooterPlayer();
       renderLibrary();
 
       if (autoplay) {
-        if (!isGraphConnected) {
+        if (!audio.src) {
+          syncPlaybackVisualState(false);
+          if (linkOnly && typeof playOrExtractDirectoryTrack === "function") {
+            playOrExtractDirectoryTrack(track);
+          } else {
+            showToast("Track has no direct audio stream yet.", 1800);
+          }
+          return;
+        }
+        const canConnectGraph = !track.isRemote || audio.crossOrigin === "anonymous" || audio.src.includes("/api/music/proxy");
+        if (!isGraphConnected && canConnectGraph) {
           initAudioGraph(Boolean(track.isRemote));
         }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
+        ensureAudioPlayingOutput();
         audio.play().then(() => {
-          rampMasterGain(0.96, 0.06);
+          syncPlaybackVisualState(true);
+          ensureAudioPlayingOutput();
           if (typeof window.recordHeatHitPlay === "function" && track) {
             window.recordHeatHitPlay(track.dbId ? `db-${track.dbId}` : track.title);
           }
         }).catch(() => {
-          rampMasterGain(0.96, 0.04);
+          syncPlaybackVisualState(false);
           showToast("Tap Play to start audio stream.");
         });
       }
@@ -15356,8 +15935,19 @@
 
     function togglePlay() {
       if (playlist.length === 0) {
+        if (typeof window.playBuiltInStarterTrack === "function" && window.playBuiltInStarterTrack(0)) {
+          return;
+        }
         showToast("Import an audio file or add a stream URL first.");
         return;
+      }
+
+      const currentTrack = playlist[currentIndex];
+      if (currentTrack && isTrackLinkOnly(currentTrack)) {
+        if (typeof playOrExtractDirectoryTrack === "function") {
+          playOrExtractDirectoryTrack(currentTrack);
+          return;
+        }
       }
 
       if (!audio.src) {
@@ -15365,16 +15955,18 @@
         return;
       }
 
-      if (!isGraphConnected) {
-        const track = playlist[currentIndex];
-        initAudioGraph(Boolean(track && track.isRemote));
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
+      const canConnectGraph = !currentTrack || !currentTrack.isRemote || audio.crossOrigin === "anonymous" || audio.src.includes("/api/music/proxy");
+      if (!isGraphConnected && canConnectGraph) {
+        initAudioGraph(Boolean(currentTrack && currentTrack.isRemote));
       }
 
       if (audio.paused) {
-        audio.play().catch(() => {
+        ensureAudioPlayingOutput();
+        audio.play().then(() => {
+          syncPlaybackVisualState(true);
+          ensureAudioPlayingOutput();
+        }).catch(() => {
+          syncPlaybackVisualState(false);
           showToast("Playback blocked. Tap Play again.");
         });
       } else {
@@ -15383,17 +15975,49 @@
     }
 
     function stepTrack(direction) {
-      if (playlist.length === 0) return;
+      const step = direction === -1 ? -1 : 1;
+      if (playlist.length === 0) {
+        if (typeof window.playBuiltInStarterTrack === "function" && window.playBuiltInStarterTrack(step)) {
+          return;
+        }
+        showToast("Import an audio file or add a stream URL first.");
+        return;
+      }
+      if (playlist.every((t) => t.isBuiltIn) && typeof window.playBuiltInStarterTrack === "function") {
+        window.playBuiltInStarterTrack(step);
+        return;
+      }
+      const playableIndices = [];
+      for (let i = 0; i < playlist.length; i++) {
+        if (!isTrackLinkOnly(playlist[i])) playableIndices.push(i);
+      }
       if (isShuffle && playlist.length > 1) {
+        const pool = playableIndices.length > 1 ? playableIndices : playlist.map((_, i) => i);
         let next = currentIndex;
-        while (next === currentIndex) {
-          next = Math.floor(Math.random() * playlist.length);
+        let guard = 0;
+        while (next === currentIndex && guard < 12) {
+          next = pool[Math.floor(Math.random() * pool.length)];
+          guard++;
         }
         loadTrack(next, true);
         return;
       }
-      const step = direction === -1 ? -1 : 1;
-      loadTrack(currentIndex + step, true);
+      if (playableIndices.length > 0) {
+        for (let offset = 1; offset <= playlist.length; offset++) {
+          const cand = (currentIndex + step * offset + playlist.length) % playlist.length;
+          if (!isTrackLinkOnly(playlist[cand])) {
+            loadTrack(cand, true);
+            return;
+          }
+        }
+      }
+      const nextIdx = (currentIndex + step + playlist.length) % playlist.length;
+      const nextTrack = playlist[nextIdx];
+      if (nextTrack && isTrackLinkOnly(nextTrack) && typeof playOrExtractDirectoryTrack === "function") {
+        playOrExtractDirectoryTrack(nextTrack);
+        return;
+      }
+      loadTrack(nextIdx, true);
     }
 
     if (playBtn) {
@@ -15531,7 +16155,7 @@
     }
 
     function updateLiveVisuals() {
-      const isPlaying = Boolean(audio && !audio.paused && !audio.ended);
+      const isPlaying = Boolean((audio && !audio.paused && !audio.ended) || window.__sysEqCapturing);
       const dur = getEffectiveDuration();
       const cur = audio && isFinite(audio.currentTime) ? audio.currentTime : 0;
       const progress = dur > 0 ? Math.min(1, Math.max(0, cur / dur)) : 0;
@@ -15556,8 +16180,9 @@
       let midHighEnergy = 0;
       let allInstrumentsEnergy = 0;
       let highEnergy = 0;
-      if (isGraphConnected && analyser && dataArray) {
-        analyser.getByteFrequencyData(dataArray);
+      const activeAnalyser = (window.__sysEqCapturing && window.__sysEqMicAnalyser) ? window.__sysEqMicAnalyser : analyser;
+      if (isGraphConnected && activeAnalyser && dataArray) {
+        activeAnalyser.getByteFrequencyData(dataArray);
         const binCount = dataArray.length || 512;
         const nyquist = (audioCtx ? audioCtx.sampleRate : 48000) / 2;
         const hzToBin = (hz) => Math.max(0, Math.min(binCount - 1, Math.round((hz / nyquist) * binCount)));
@@ -15590,6 +16215,9 @@
         highEnergy /= Math.max(1, highEnd - midEnd + 1) * 255;
 
         allInstrumentsEnergy = kickEnergy * 0.25 + bassEnergy * 0.25 + midHighEnergy * 0.32 + highEnergy * 0.18;
+        if (typeof window.updateSysEqMeter === "function") {
+          window.updateSysEqMeter(allInstrumentsEnergy);
+        }
       } else if (isPlaying) {
         const t = performance.now() / 245;
         const kickWave = Math.max(0, Math.sin(t * 2.1));
@@ -16917,10 +17545,6 @@
       if (save) {
         try { localStorage.setItem(ROLE_STORAGE_KEY, normalized); } catch (_) {}
       }
-      if (normalized === "player" && isVinylTabOpen) {
-        setVinylTabOpen(false);
-        updateFooterActiveTab("home");
-      }
       if (typeof syncEmptyPageButtonVisibility === "function") {
         syncEmptyPageButtonVisibility();
       }
@@ -17034,8 +17658,12 @@
       }
       if (isVinylTabOpen) {
         setTimeout(resizeWaveformCanvas, 30);
+        setTimeout(resizeWaveformCanvas, 160);
+        requestAnimationFrame(() => resizeWaveformCanvas());
         resizeWaveformCanvas();
       }
+      syncPlaybackVisualState(Boolean(audio && !audio.paused && !audio.ended));
+      syncTransportButtons();
     }
 
     function openVinylPopup() {
@@ -17052,7 +17680,10 @@
       vinylPopupBackdropEl.classList.add("open");
       setTimeout(resizeWaveformCanvas, 60);
       setTimeout(resizeWaveformCanvas, 260);
+      requestAnimationFrame(() => resizeWaveformCanvas());
       resizeWaveformCanvas();
+      syncPlaybackVisualState(Boolean(audio && !audio.paused && !audio.ended));
+      syncTransportButtons();
     }
 
     function closeVinylPopup(recheckPanels = true) {
@@ -17097,6 +17728,7 @@
       setImportButtonActiveState(false, false, false);
       syncMixerButtons(false);
       setThemeDropdownOpen(false);
+      syncTransportButtons();
       updateFooterActiveTab(isVinylTabOpen ? "vinyl" : "home");
     }
 
@@ -17148,6 +17780,7 @@
         }
         if (playerShellEl) playerShellEl.classList.remove("is-home-tab");
         document.body.classList.remove("is-home-tab");
+        syncTransportButtons();
       }
     }
 
@@ -17172,7 +17805,6 @@
     if (dockBtnVinyl) {
       dockBtnVinyl.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (typeof ensurePortalFeatureUnlocked === "function" && !ensurePortalFeatureUnlocked("cdj_hifi")) return;
         closeVinylPopup(false);
         closeAllPanels();
         setVinylTabOpen(true);
@@ -17183,8 +17815,8 @@
     if (btnStageVinylToggle) {
       btnStageVinylToggle.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (typeof ensurePortalFeatureUnlocked === "function" && !ensurePortalFeatureUnlocked("cdj_hifi")) return;
         setVinylStageActive(!isVinylStageActive);
+        showToast(isVinylStageActive ? "Vinyl Turntable Deck Active" : "Dancers Stage Active", 1200);
       });
     }
 
@@ -17256,7 +17888,6 @@
     if (homeBtnFullPlayer) {
       homeBtnFullPlayer.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (typeof ensurePortalFeatureUnlocked === "function" && !ensurePortalFeatureUnlocked("cdj_hifi")) return;
         openVinylPopup();
       });
     }
@@ -17264,8 +17895,7 @@
     if (vinylPlatterBtn) {
       vinylPlatterBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const playBtnEl = document.getElementById("btn-play");
-        if (playBtnEl) playBtnEl.click();
+        togglePlay();
       });
     }
 
@@ -17368,7 +17998,6 @@
         "dock-btn-storage",
         "dock-btn-search",
         "dock-btn-settings",
-        "btn-role-toggle",
         "home-icon-page",
         "vinyl-player-page",
         "mini-footer-player",
@@ -20419,17 +21048,14 @@
             }
           });
 
-        let initialRole = "player";
+        let initialRole = "admin";
         try {
           const urlRole = new URLSearchParams(window.location.search).get("role");
-          const storedRole = localStorage.getItem(ROLE_STORAGE_KEY);
           if (urlRole === "admin" || urlRole === "player") {
             initialRole = urlRole;
-          } else if (storedRole === "admin" || storedRole === "player") {
-            initialRole = storedRole;
           }
         } catch (_) {}
-        applyUserRole(initialRole, false);
+        applyUserRole(initialRole, true);
         setVinylTabOpen(false);
         updateFooterActiveTab("home");
 
@@ -21454,6 +22080,25 @@
           } catch (_) {}
           return -1;
         }
+
+        let starterHitCursor = 0;
+        window.playBuiltInStarterTrack = function playBuiltInStarterTrack(direction = 0) {
+          try {
+            if (!Array.isArray(BUILTIN_HEAT_HITS) || BUILTIN_HEAT_HITS.length === 0) return false;
+            if (direction === 1) {
+              starterHitCursor = (starterHitCursor + 1) % BUILTIN_HEAT_HITS.length;
+            } else if (direction === -1) {
+              starterHitCursor = (starterHitCursor - 1 + BUILTIN_HEAT_HITS.length) % BUILTIN_HEAT_HITS.length;
+            } else if (playlist[currentIndex] && playlist[currentIndex].hitId) {
+              const found = BUILTIN_HEAT_HITS.findIndex((h) => h.id === playlist[currentIndex].hitId);
+              if (found >= 0) starterHitCursor = found;
+            }
+            const hit = BUILTIN_HEAT_HITS[starterHitCursor] || BUILTIN_HEAT_HITS[0];
+            return playSyntheticHeatHit(hit) >= 0;
+          } catch (_) {
+            return false;
+          }
+        };
 
         // Render & manage the footer 'heat numbered a hit' carousel
         const heatHitFooterBar = document.getElementById("heat-hit-footer-bar");
@@ -22918,9 +23563,18 @@
       return /^([a-z0-9-]+\.)+[a-z]{2,}([/:?#]|$)/i.test(s) && !/\s/.test(s);
     }
 
+    function ensureExtractorAdminMode() {
+      if (currentUserRole !== "admin") {
+        setHomeDiscoverStatus("Google & Filelist Extractor is only available in Admin Mode.", "error");
+        return false;
+      }
+      return true;
+    }
+
     if (homeDiscoverForm) {
       homeDiscoverForm.addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!ensureExtractorAdminMode()) return;
         const val = homeDiscoverInput ? homeDiscoverInput.value.trim() : "";
         if (isLikelyPublicUrlInput(val)) {
           btnHomeExtractUrl?.click();
@@ -22932,6 +23586,7 @@
 
     if (btnHomeExtractUrl) {
       btnHomeExtractUrl.addEventListener("click", async () => {
+        if (!ensureExtractorAdminMode()) return;
         const rawVal = homeDiscoverInput ? homeDiscoverInput.value.trim() : "";
         if (!isLikelyPublicUrlInput(rawVal)) {
           setHomeDiscoverStatus("Paste an audio, webpage, RSS feed, M3U, or .csv URL to extract.", "error");
@@ -23024,7 +23679,10 @@
     }
 
     if (btnHomeImportCsvFile && homeCsvAudioInput) {
-      btnHomeImportCsvFile.addEventListener("click", () => homeCsvAudioInput.click());
+      btnHomeImportCsvFile.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        homeCsvAudioInput.click();
+      });
       homeCsvAudioInput.addEventListener("change", async (e) => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
@@ -23064,6 +23722,593 @@
     }
 
     renderHomeMusicDirectory();
+
+    /* =========================================================================
+       System EQ Software Bridge, External Audio Capture & Status-Bar Sync
+       ========================================================================= */
+    (function initSystemEqBridge() {
+      const SYSEQ_PREFS_KEY = "glasskit_syseq_prefs_v1";
+      const EQ_PRESETS = {
+        flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        bass: [7, 6, 4, 2, 0, 0, 1, 2, 3, 2],
+        vocal: [-2, -1, 0, 2, 4, 5, 4, 2, 1, 0],
+        electronic: [6, 5, 2, 0, -2, 1, 3, 5, 6, 5],
+        club: [8, 6, 3, 0, -1, 2, 4, 3, 5, 6],
+        warm: [3, 4, 3, 2, 1, 0, -1, -2, -2, -3]
+      };
+
+      const sbBanner = document.getElementById("syseq-statusbar-banner");
+      const sbTitle = document.getElementById("syseq-sb-title");
+      const sbSub = document.getElementById("syseq-sb-sub");
+      const btnSbAllow = document.getElementById("btn-syseq-sb-allow");
+      const btnSbDismiss = document.getElementById("btn-syseq-sb-dismiss");
+      const btnActivate = document.getElementById("btn-syseq-activate");
+      const btnModeInternal = document.getElementById("btn-syseq-mode-internal");
+      const btnModeSystem = document.getElementById("btn-syseq-mode-system");
+      const btnModeMic = document.getElementById("btn-syseq-mode-mic");
+      const btnMonitor = document.getElementById("btn-syseq-monitor");
+      const meterFill = document.getElementById("syseq-meter-fill");
+      const outputSelect = document.getElementById("syseq-output-select");
+      const btnNotifyPop = document.getElementById("btn-syseq-notify-pop");
+      const statusNote = document.getElementById("syseq-status-note");
+
+      let sysMode = "internal";
+      let sysStream = null;
+      let sysSourceNode = null;
+      let sysInputGain = null;
+      let sysMonitorEnabled = false;
+      let activePresetName = "flat";
+      let activeNotif = null;
+      let isBridgeActivated = false;
+
+      window.__sysEqCapturing = false;
+
+      function loadPrefs() {
+        try {
+          return JSON.parse(localStorage.getItem(SYSEQ_PREFS_KEY) || "{}") || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function savePrefs(patch) {
+        try {
+          const next = Object.assign(loadPrefs(), patch || {});
+          localStorage.setItem(SYSEQ_PREFS_KEY, JSON.stringify(next));
+        } catch (_) {}
+      }
+
+      function setStatus(msg, type = "") {
+        if (!statusNote) return;
+        statusNote.textContent = msg;
+        statusNote.className = "syseq-status-note" + (type ? ` ${type}` : "");
+      }
+
+      function syncModeChips() {
+        [
+          { btn: btnModeInternal, id: "internal" },
+          { btn: btnModeSystem, id: "system" },
+          { btn: btnModeMic, id: "mic" }
+        ].forEach(({ btn, id }) => {
+          if (btn) btn.classList.toggle("is-active", sysMode === id);
+        });
+        if (btnMonitor) {
+          btnMonitor.style.display = sysMode === "mic" ? "inline-flex" : "none";
+          btnMonitor.textContent = sysMonitorEnabled ? "Monitor: On" : "Monitor: Off";
+          btnMonitor.classList.toggle("is-active", sysMonitorEnabled);
+          btnMonitor.setAttribute("aria-pressed", String(sysMonitorEnabled));
+        }
+        if (btnActivate) {
+          const active = isBridgeActivated || window.__sysEqCapturing;
+          btnActivate.classList.toggle("is-active", active);
+          btnActivate.setAttribute("aria-pressed", String(active));
+          btnActivate.textContent = window.__sysEqCapturing ? "Stop Sync" : active ? "Active" : "Allow & Activate";
+        }
+      }
+
+      function ensureEqDspReadyForExternal() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        if (!isGraphConnected) {
+          initAudioGraph(false);
+        }
+        if (!audioCtx || audioCtx.state === "closed") {
+          audioCtx = new AudioContextClass({ latencyHint: "interactive" });
+        }
+        if (!filters || !filters.length || !analyser) {
+          try {
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 1024;
+            analyser.smoothingTimeConstant = 0.68;
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+            timeDomainArray = new Uint8Array(analyser.fftSize);
+            dcBlockerFilter = audioCtx.createBiquadFilter();
+            dcBlockerFilter.type = "highpass";
+            dcBlockerFilter.frequency.value = 24;
+            dcBlockerFilter.Q.value = 0.707;
+            preampGainNode = audioCtx.createGain();
+            preampGainNode.gain.value = 0.85;
+            filters = EQ_FREQS.map((freq, idx) => {
+              const biquad = audioCtx.createBiquadFilter();
+              biquad.type = idx === 0 ? "lowshelf" : idx === EQ_FREQS.length - 1 ? "highshelf" : "peaking";
+              biquad.frequency.value = freq;
+              biquad.Q.value = 0.95;
+              biquad.gain.value = eqGains[idx] || 0;
+              return biquad;
+            });
+            sonyLowShelf = audioCtx.createBiquadFilter();
+            sonyLowShelf.type = "lowshelf";
+            sonyLowShelf.frequency.value = 78;
+            sonyPresencePeak = audioCtx.createBiquadFilter();
+            sonyPresencePeak.type = "peaking";
+            sonyPresencePeak.frequency.value = 3400;
+            sonyPresencePeak.Q.value = 0.82;
+            sonyAirShelf = audioCtx.createBiquadFilter();
+            sonyAirShelf.type = "highshelf";
+            sonyAirShelf.frequency.value = 14500;
+            hooverSubBoost = audioCtx.createBiquadFilter();
+            hooverSubBoost.type = "lowshelf";
+            hooverSubBoost.frequency.value = 58;
+            hooverSweepFilter = audioCtx.createBiquadFilter();
+            hooverSweepFilter.type = "peaking";
+            hooverSweepFilter.frequency.value = 96;
+            hooverSweepFilter.Q.value = 0.92;
+            hifiCompressor = audioCtx.createDynamicsCompressor();
+            hifiCompressor.knee.value = 28;
+            hifiCompressor.attack.value = 0.03;
+            hifiCompressor.release.value = 0.28;
+            safetyLimiterNode = audioCtx.createDynamicsCompressor();
+            safetyLimiterNode.threshold.value = -1.2;
+            safetyLimiterNode.knee.value = 0;
+            safetyLimiterNode.ratio.value = 20;
+            safetyLimiterNode.attack.value = 0.002;
+            safetyLimiterNode.release.value = 0.12;
+            masterOutGain = audioCtx.createGain();
+            masterOutGain.gain.value = 0.96;
+            applyHiFiAndHooverDSP();
+            let prev = dcBlockerFilter;
+            prev.connect(preampGainNode);
+            prev = preampGainNode;
+            filters.forEach((f) => { prev.connect(f); prev = f; });
+            prev.connect(hooverSubBoost);
+            hooverSubBoost.connect(hooverSweepFilter);
+            hooverSweepFilter.connect(sonyLowShelf);
+            sonyLowShelf.connect(sonyPresencePeak);
+            sonyPresencePeak.connect(sonyAirShelf);
+            sonyAirShelf.connect(hifiCompressor);
+            hifiCompressor.connect(safetyLimiterNode);
+            safetyLimiterNode.connect(masterOutGain);
+            masterOutGain.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            isGraphConnected = true;
+          } catch (err) {
+            setStatus("Web Audio EQ initialization failed: " + (err && err.message ? err.message : "unknown"), "error");
+            return false;
+          }
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return true;
+      }
+
+      function stopExternalCapture(silent = false) {
+        if (sysSourceNode) {
+          try { sysSourceNode.disconnect(); } catch (_) {}
+          sysSourceNode = null;
+        }
+        if (sysInputGain) {
+          try { sysInputGain.disconnect(); } catch (_) {}
+          sysInputGain = null;
+        }
+        if (sysStream) {
+          try { sysStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+          sysStream = null;
+        }
+        if (window.__sysEqMicAnalyser) {
+          try { window.__sysEqMicAnalyser.disconnect(); } catch (_) {}
+          window.__sysEqMicAnalyser = null;
+        }
+        window.__sysEqCapturing = false;
+        if (meterFill) meterFill.style.width = "0%";
+        if (!silent) {
+          setStatus("External audio sync stopped. Internal Player EQ stays active.", "info");
+        }
+        syncModeChips();
+        syncMediaSessionState();
+        pushSystemNotification();
+      }
+
+      window.syncSysEqVolume = function syncSysEqVolume(effectiveVol, muted) {
+        if (!sysInputGain || !audioCtx) return;
+        const shouldMonitor = sysMode === "system" || (sysMode === "mic" && sysMonitorEnabled);
+        const target = shouldMonitor && !muted ? Math.min(1, Math.max(0, effectiveVol)) : 0;
+        try {
+          sysInputGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.04);
+        } catch (_) {
+          sysInputGain.gain.value = target;
+        }
+      };
+
+      window.updateSysEqMeter = function updateSysEqMeter(level) {
+        if (!meterFill) return;
+        const pct = Math.min(100, Math.max(0, Math.round(Number(level || 0) * 145)));
+        meterFill.style.width = `${pct}%`;
+      };
+
+      async function startSystemAudioCapture() {
+        stopExternalCapture(true);
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== "function") {
+          setStatus("System/Tab audio capture is not supported in this browser. Try Mic / Line-In or desktop Chrome/Edge.", "error");
+          sysMode = "internal";
+          syncModeChips();
+          return false;
+        }
+        if (!ensureEqDspReadyForExternal()) return false;
+        try {
+          const stream = await navigator.mediaDevices.getDisplayMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            },
+            video: true
+          });
+          const audioTracks = stream.getAudioTracks();
+          if (!audioTracks.length) {
+            stream.getTracks().forEach((t) => t.stop());
+            setStatus("No audio track was shared. Re-try and check 'Share tab audio' or 'Share system audio'.", "error");
+            sysMode = "internal";
+            syncModeChips();
+            return false;
+          }
+          // Stop video track immediately so only audio flows through the 10-band EQ
+          stream.getVideoTracks().forEach((vt) => vt.stop());
+          sysStream = stream;
+          sysMode = "system";
+          sysSourceNode = audioCtx.createMediaStreamSource(stream);
+          sysInputGain = audioCtx.createGain();
+          sysInputGain.gain.value = isMuted ? 0 : Math.min(1, Math.max(0, currentVol));
+          sysSourceNode.connect(sysInputGain);
+          sysInputGain.connect(dcBlockerFilter);
+          window.__sysEqCapturing = true;
+          audioTracks[0].addEventListener("ended", () => {
+            stopExternalCapture(false);
+          });
+          rampMasterGain(0.96, 0.04);
+          setStatus("System / App Audio is live through the 10-band EQ & sensory visualizer.", "info");
+          showToast("System Audio EQ Sync Active", 2200);
+          syncModeChips();
+          syncMediaSessionState();
+          pushSystemNotification();
+          return true;
+        } catch (err) {
+          setStatus("System audio capture cancelled or blocked by browser permissions.", "error");
+          sysMode = "internal";
+          syncModeChips();
+          return false;
+        }
+      }
+
+      async function startMicLineInCapture() {
+        stopExternalCapture(true);
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+          setStatus("Mic / Line-In capture is unavailable on this browser.", "error");
+          sysMode = "internal";
+          syncModeChips();
+          return false;
+        }
+        if (!ensureEqDspReadyForExternal()) return false;
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+          sysStream = stream;
+          sysMode = "mic";
+          sysMonitorEnabled = false;
+          sysSourceNode = audioCtx.createMediaStreamSource(stream);
+          sysInputGain = audioCtx.createGain();
+          // Start muted for feedback safety; dedicated mic analyser feeds visuals without routing raw mic to speakers
+          sysInputGain.gain.value = 0;
+          const micAnalyser = audioCtx.createAnalyser();
+          micAnalyser.fftSize = 1024;
+          micAnalyser.smoothingTimeConstant = 0.68;
+          window.__sysEqMicAnalyser = micAnalyser;
+          sysSourceNode.connect(micAnalyser);
+          sysSourceNode.connect(sysInputGain);
+          sysInputGain.connect(dcBlockerFilter);
+          window.__sysEqCapturing = true;
+          stream.getAudioTracks()[0]?.addEventListener("ended", () => {
+            stopExternalCapture(false);
+          });
+          setStatus("Mic / Line-In sensory sync active. Toggle Monitor: On only with headphones/line-in.", "info");
+          showToast("Mic / Line-In EQ Sync Active", 2200);
+          syncModeChips();
+          syncMediaSessionState();
+          pushSystemNotification();
+          return true;
+        } catch (err) {
+          setStatus("Microphone / Line-In permission denied.", "error");
+          sysMode = "internal";
+          syncModeChips();
+          return false;
+        }
+      }
+
+      function syncMediaSessionState() {
+        if (!("mediaSession" in navigator)) return;
+        try {
+          const track = playlist[currentIndex];
+          const playing = Boolean((audio && !audio.paused && !audio.ended) || window.__sysEqCapturing);
+          if (window.MediaMetadata) {
+            const title = window.__sysEqCapturing
+              ? `EQ Sync (${sysMode === "system" ? "System Audio" : "Mic / Line-In"})`
+              : (track && track.title) ? track.title : "GlassKit Audio Player";
+            const artist = (track && track.artist) ? track.artist : `10-Band EQ • ${activePresetName.toUpperCase()}`;
+            const art = (track && track.albumArtUrl && /^https?:\/\//i.test(track.albumArtUrl))
+              ? [{ src: track.albumArtUrl, sizes: "512x512" }]
+              : [];
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title,
+              artist,
+              album: "GlassKit EQ",
+              artwork: art
+            });
+          }
+          navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+        } catch (_) {}
+      }
+      window.syncMediaSessionState = syncMediaSessionState;
+
+      if ("mediaSession" in navigator) {
+        const bindAction = (action, fn) => {
+          try { navigator.mediaSession.setActionHandler(action, fn); } catch (_) {}
+        };
+        bindAction("play", () => { if (typeof togglePlay === "function") togglePlay(); });
+        bindAction("pause", () => { if (audio && !audio.paused) audio.pause(); });
+        bindAction("previoustrack", () => { if (typeof stepTrack === "function") stepTrack(-1); });
+        bindAction("nexttrack", () => { if (typeof stepTrack === "function") stepTrack(1); });
+        bindAction("seekto", (details) => {
+          if (audio && details && isFinite(details.seekTime)) {
+            audio.currentTime = Math.max(0, details.seekTime);
+          }
+        });
+        bindAction("seekbackward", (details) => {
+          if (audio) audio.currentTime = Math.max(0, audio.currentTime - (details.seekOffset || 10));
+        });
+        bindAction("seekforward", (details) => {
+          if (audio) audio.currentTime = audio.currentTime + (details.seekOffset || 10);
+        });
+      }
+
+      function pushSystemNotification(forceAskText = false) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return false;
+        try {
+          if (activeNotif && typeof activeNotif.close === "function") {
+            activeNotif.close();
+          }
+          const track = playlist[currentIndex];
+          const sourceLabel = window.__sysEqCapturing
+            ? (sysMode === "system" ? "System / App Audio" : "Mic / Line-In")
+            : "Internal Player";
+          const body = forceAskText
+            ? "System EQ is ready. Tap to open the 10-band EQ & audio sync controls."
+            : `${sourceLabel} • Preset: ${activePresetName.toUpperCase()}${track && track.title ? " • " + track.title : ""}`;
+          activeNotif = new Notification("GlassKit System EQ Active", {
+            body,
+            tag: "glasskit-syseq-sync",
+            silent: true
+          });
+          activeNotif.onclick = () => {
+            try { window.focus(); } catch (_) {}
+            openPanel("panel-eq");
+            const musicBtn = document.getElementById("btn-settings-nav-music");
+            if (musicBtn) musicBtn.click();
+          };
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function showStatusBanner(titleText, subText) {
+        if (sbTitle && titleText) sbTitle.textContent = titleText;
+        if (sbSub && subText) sbSub.textContent = subText;
+        if (sbBanner) sbBanner.classList.add("is-visible");
+      }
+
+      function hideStatusBanner() {
+        if (sbBanner) sbBanner.classList.remove("is-visible");
+      }
+
+      async function requestPermissionAndActivate() {
+        isBridgeActivated = true;
+        savePrefs({ activated: true, bannerDismissed: false });
+        ensureEqDspReadyForExternal();
+        let notifState = "unsupported";
+        if ("Notification" in window) {
+          if (Notification.permission === "granted") {
+            notifState = "granted";
+          } else if (Notification.permission === "default") {
+            try {
+              notifState = await Notification.requestPermission();
+            } catch (_) {
+              notifState = "denied";
+            }
+          } else {
+            notifState = Notification.permission;
+          }
+        }
+        syncMediaSessionState();
+        refreshOutputDevices();
+        hideStatusBanner();
+        if (notifState === "granted") {
+          pushSystemNotification(true);
+          setStatus("Activated! Status-bar notification & Media Session synced. Pick System / App Audio or Mic to route external apps through this EQ.", "info");
+          showToast("System EQ & Status-Bar Sync Active", 2200);
+        } else if (notifState === "denied") {
+          setStatus("EQ & Media Session active (browser notifications blocked). Use System / App Audio or Mic / Line-In below.", "info");
+          showToast("System EQ Active (Notifications Blocked)", 2200);
+        } else {
+          setStatus("EQ & Media Session active. Browser does not allow OS notifications here; use System / App Audio or Mic below.", "info");
+          showToast("System EQ Active", 2000);
+        }
+        syncModeChips();
+      }
+
+      async function refreshOutputDevices() {
+        if (!outputSelect || !navigator.mediaDevices || typeof navigator.mediaDevices.enumerateDevices !== "function") return;
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const outputs = devices.filter((d) => d.kind === "audiooutput");
+          if (!outputs.length) return;
+          const prevVal = outputSelect.value || "default";
+          outputSelect.innerHTML = "";
+          outputs.forEach((dev, i) => {
+            const opt = document.createElement("option");
+            opt.value = dev.deviceId;
+            opt.textContent = dev.label || `Audio Output ${i + 1}`;
+            outputSelect.appendChild(opt);
+          });
+          if (outputs.some((d) => d.deviceId === prevVal)) {
+            outputSelect.value = prevVal;
+          }
+        } catch (_) {}
+      }
+
+      if (outputSelect) {
+        outputSelect.addEventListener("change", async () => {
+          const sinkId = outputSelect.value;
+          try {
+            let routed = false;
+            if (audio && typeof audio.setSinkId === "function") {
+              await audio.setSinkId(sinkId);
+              routed = true;
+            }
+            if (audioCtx && typeof audioCtx.setSinkId === "function") {
+              await audioCtx.setSinkId(sinkId);
+              routed = true;
+            }
+            setStatus(
+              routed ? `Audio output routed to: ${outputSelect.options[outputSelect.selectedIndex]?.text || "selected device"}.` : "Device output selection isn't supported in this browser.",
+              routed ? "info" : "error"
+            );
+          } catch (_) {
+            setStatus("Unable to switch system output device (browser permission required).", "error");
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-eq-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-eq-preset") || "flat";
+          const gains = EQ_PRESETS[key];
+          if (!gains) return;
+          activePresetName = key;
+          gains.forEach((g, idx) => {
+            const slider = document.querySelector(`.eq-band input[data-band="${idx}"]`);
+            if (slider) slider.value = String(g);
+            applyEqGain(idx, g, false);
+          });
+          document.querySelectorAll("[data-eq-preset]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          savePlayerPrefs();
+          savePrefs({ preset: key });
+          pushSystemNotification();
+          syncMediaSessionState();
+          setStatus(`Applied EQ preset: ${key.toUpperCase()}`, "info");
+        });
+      });
+
+      if (btnActivate) {
+        btnActivate.addEventListener("click", async () => {
+          if (window.__sysEqCapturing) {
+            stopExternalCapture(false);
+            return;
+          }
+          await requestPermissionAndActivate();
+          if (sysMode === "system") {
+            await startSystemAudioCapture();
+          } else if (sysMode === "mic") {
+            await startMicLineInCapture();
+          }
+        });
+      }
+      if (btnModeInternal) {
+        btnModeInternal.addEventListener("click", () => {
+          sysMode = "internal";
+          stopExternalCapture(true);
+          setStatus("Routing Internal Player through the 10-band EQ & Media Session.", "info");
+          syncModeChips();
+          syncMediaSessionState();
+          pushSystemNotification();
+        });
+      }
+      if (btnModeSystem) {
+        btnModeSystem.addEventListener("click", () => {
+          isBridgeActivated = true;
+          startSystemAudioCapture();
+        });
+      }
+      if (btnModeMic) {
+        btnModeMic.addEventListener("click", () => {
+          isBridgeActivated = true;
+          startMicLineInCapture();
+        });
+      }
+      if (btnMonitor) {
+        btnMonitor.addEventListener("click", () => {
+          sysMonitorEnabled = !sysMonitorEnabled;
+          window.syncSysEqVolume(currentVol, isMuted);
+          syncModeChips();
+          setStatus(sysMonitorEnabled ? "Mic/Line-In Monitor ON — use headphones to prevent speaker feedback." : "Mic/Line-In Monitor OFF (sensory EQ analysis only).", "info");
+        });
+      }
+      if (btnSbAllow) {
+        btnSbAllow.addEventListener("click", async () => {
+          await requestPermissionAndActivate();
+          openPanel("panel-eq");
+          const musicBtn = document.getElementById("btn-settings-nav-music");
+          if (musicBtn) musicBtn.click();
+        });
+      }
+      if (btnSbDismiss) {
+        btnSbDismiss.addEventListener("click", () => {
+          hideStatusBanner();
+          savePrefs({ bannerDismissed: true });
+        });
+      }
+      if (btnNotifyPop) {
+        btnNotifyPop.addEventListener("click", () => {
+          showStatusBanner("Activate System EQ & Audio Sync", "Allow status-bar controls & route playing audio through EQ");
+        });
+      }
+
+      const prefs = loadPrefs();
+      if (prefs.preset && EQ_PRESETS[prefs.preset]) {
+        activePresetName = prefs.preset;
+        document.querySelectorAll("[data-eq-preset]").forEach((b) => {
+          b.classList.toggle("is-active", b.getAttribute("data-eq-preset") === activePresetName);
+        });
+      }
+      if (prefs.activated) {
+        isBridgeActivated = true;
+      }
+      syncModeChips();
+      syncMediaSessionState();
+      refreshOutputDevices();
+
+      // Pop status-bar activation prompt on startup if not previously permitted or dismissed
+      const notifNeedsPrompt = ("Notification" in window) && Notification.permission === "default";
+      if (!prefs.bannerDismissed && (!prefs.activated || notifNeedsPrompt)) {
+        setTimeout(() => {
+          showStatusBanner("Activate System EQ & Audio Sync", "Allow status-bar controls & sync playing audio with EQ");
+        }, 1400);
+      }
+    })();
   </script>
 </body>
 </html>
