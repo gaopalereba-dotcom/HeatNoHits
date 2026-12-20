@@ -3547,6 +3547,264 @@
       color: rgba(226, 232, 240, 0.78);
     }
 
+    /* Multi-Layered Liquid-Glass Profile Backdrop & Personal Info Architecture (-50% background color & opacity) */
+    .settings-profile-section {
+      position: relative;
+      margin-top: 14px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px) saturate(120%);
+      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      box-shadow: 0 8px 24px rgba(5, 7, 18, 0.22);
+    }
+
+    .settings-profile-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .settings-profile-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .settings-profile-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+    }
+
+    .settings-profile-section-sub {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .profile-master-stage {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 3px;
+      margin-bottom: 12px;
+      isolation: isolate;
+    }
+
+    /* 1st Layer: Liquidized gradient light tint background with low-blur user photo (-50% color & opacity) */
+    .profile-layer-1-light-tint {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.25;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(255, 255, 255, 0.11) 0%, rgba(224, 242, 254, 0.06) 40%, rgba(139, 92, 246, 0.045) 75%, transparent 100%),
+        linear-gradient(135deg, rgba(255, 182, 193, 0.06) 0%, rgba(186, 230, 253, 0.07) 50%, rgba(167, 243, 208, 0.06) 100%);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+    }
+
+    .profile-info-user-bg {
+      position: absolute;
+      inset: -12px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px) saturate(120%) brightness(1.02);
+      -webkit-filter: blur(8px) saturate(120%) brightness(1.02);
+      opacity: 0.16;
+      transition: background-image 0.4s ease, opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 2nd Layer: Pastel neon clear smoothened glassliquid layer (-50% color & opacity) */
+    .profile-layer-2-neon-liquid {
+      position: absolute;
+      inset: -15px;
+      border-radius: 26px;
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.23;
+      background:
+        /* Soft shining sun effect */
+        radial-gradient(circle at 74% 22%, rgba(255, 255, 220, 0.25) 0%, rgba(254, 240, 138, 0.2) 15%, rgba(251, 146, 60, 0.11) 34%, transparent 66%),
+        /* Neon splash */
+        radial-gradient(circle at 24% 28%, rgba(255, 30, 220, 0.21) 0%, rgba(244, 63, 94, 0.14) 32%, transparent 68%),
+        /* Sea blue splash */
+        radial-gradient(circle at 82% 72%, rgba(0, 240, 255, 0.22) 0%, rgba(14, 165, 233, 0.15) 36%, transparent 70%),
+        /* Green forest splash */
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.21) 0%, rgba(5, 150, 105, 0.15) 32%, rgba(4, 120, 87, 0.1) 52%, transparent 72%),
+        /* Smoothened glassliquid transitional gradient */
+        linear-gradient(142deg, rgba(255, 78, 205, 0.08) 0%, rgba(34, 211, 238, 0.075) 48%, rgba(16, 185, 129, 0.08) 100%);
+      filter: blur(14px) saturate(140%);
+      -webkit-filter: blur(14px) saturate(140%);
+      animation: profileNeonSunPulse 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes profileNeonSunPulse {
+      0% { transform: scale(1) rotate(0deg); opacity: 0.22; }
+      50% { transform: scale(1.03) rotate(1.2deg); opacity: 0.25; }
+      100% { transform: scale(1.05) rotate(-1deg); opacity: 0.23; }
+    }
+
+    /* 3rd Layer: Starter frosted liquid glass with dishwashed tint glow (-50% color & opacity) */
+    .profile-layer-3-frosted-starter {
+      position: relative;
+      z-index: 3;
+      border-radius: 20px;
+      padding: 15px 16px 13px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(224, 242, 254, 0.035) 38%, rgba(255, 255, 255, 0.012) 72%, rgba(168, 85, 247, 0.04) 100%);
+      backdrop-filter: blur(14px) saturate(135%) brightness(1.02);
+      -webkit-backdrop-filter: blur(14px) saturate(135%) brightness(1.02);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.25),
+        inset 0 -1.5px 2px rgba(224, 242, 254, 0.08),
+        0 0 10px rgba(224, 242, 254, 0.11),
+        0 6px 14px rgba(8, 12, 30, 0.11);
+    }
+
+    .profile-layer-3-header-border {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 1px 0 rgba(224, 242, 254, 0.1);
+    }
+
+    .profile-layer-3-header-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(8, 12, 26, 0.35);
+    }
+
+    /* 4th Layer: Solid frosted liquid glass layer reflectingly sidewardly allsides (-50% color & opacity) */
+    .profile-layer-4-solid-glass {
+      position: relative;
+      border-radius: 17px;
+      padding: 13px 13px 11px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(224, 242, 254, 0.02) 32%, rgba(15, 20, 42, 0.11) 72%, rgba(7, 10, 24, 0.14) 100%);
+      backdrop-filter: blur(16px) saturate(130%);
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      /* Sideward reflection on all sides reduced by 50% */
+      box-shadow:
+        -4px 0 10px -2px rgba(34, 211, 238, 0.12),
+        4px 0 10px -2px rgba(255, 78, 205, 0.12),
+        0 -3px 8px -1px rgba(168, 85, 247, 0.1),
+        0 4px 9px -1px rgba(16, 185, 129, 0.1),
+        inset 1px 0 3px rgba(255, 255, 255, 0.2),
+        inset -1px 0 3px rgba(255, 255, 255, 0.2),
+        inset 0 1px 3px rgba(255, 255, 255, 0.22),
+        inset 0 -1px 3px rgba(34, 211, 238, 0.1);
+    }
+
+    .profile-avatar-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-avatar-circle {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+      background-color: #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar-upload-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .profile-mini-action-btn {
+      padding: 5px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.18s ease, transform 0.16s ease, border-color 0.18s ease;
+    }
+
+    .profile-mini-action-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.65);
+      transform: translateY(-1px);
+    }
+
+    /* Liquid Boxplot Animation */
+    @keyframes liquidWaveSlosh {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-18px); }
+      100% { transform: translateX(0); }
+    }
+
+    .liquid-wave-flow {
+      animation: liquidWaveSlosh 4s ease-in-out infinite;
+    }
+
+    .profile-insights-chart-card {
+      padding: 13px;
+      border-radius: 18px;
+      margin-top: 10px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.03) 0%, rgba(15, 20, 42, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 10px rgba(6, 8, 20, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
     .settings-subpage {
       display: none;
       flex-direction: column;
@@ -12685,7 +12943,7 @@
                 </svg>
                 <span>Mixer</span>
               </button>
-              <button type="button" class="settings-rail-btn is-active" id="btn-settings-nav-streams" title="Streaming Sync (Spotify &amp; SoundCloud)" aria-pressed="true">
+              <button type="button" class="settings-rail-btn" id="btn-settings-nav-streams" title="Streaming Sync (Spotify &amp; SoundCloud)" aria-pressed="false">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-7.4-3.9"></path>
                   <path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 7.4 3.9"></path>
@@ -12694,119 +12952,12 @@
                 </svg>
                 <span>Sync</span>
               </button>
-              <button type="button" class="settings-rail-btn" id="btn-settings-nav-profile" title="User Personal Information &amp; Insights" aria-pressed="false">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-                <span>Profile</span>
-              </button>
             </nav>
 
-            <!-- Right Sub-Page Container (vertically organized, right-edge breathing space) -->
-            <div class="settings-right-pane" id="settings-right-pane">
-              <!-- Sub-Page 3: User Personal Information & Liquid Chart Insights -->
-              <section class="settings-subpage" id="settings-page-profile" aria-label="User Personal Information">
-                <div class="settings-subpage-head">
-                  <span class="settings-subpage-title">User’s personal information</span>
-                  <span class="stream-account-pill" id="profile-status-pill">Active Listener</span>
-                </div>
-
-                <div class="profile-liquid-backdrop-container" style="position:relative; border-radius:20px; overflow:hidden; padding:16px; margin-bottom:12px; background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(34,211,238,0.18)); border: 1px solid rgba(255,255,255,0.32); backdrop-filter: blur(16px);">
-                  <div style="position:absolute; inset:0; background: radial-gradient(circle at 75% 25%, rgba(255,220,100,0.55) 0%, transparent 60%), radial-gradient(circle at 20% 80%, rgba(34,211,238,0.45) 0%, transparent 55%), radial-gradient(circle at 50% 50%, rgba(139,92,246,0.5) 0%, transparent 70%); mix-blend-mode: screen; pointer-events:none;"></div>
-                  <div style="position:absolute; inset:0; background: linear-gradient(150deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 40%, rgba(16,12,34,0.42) 100%); backdrop-filter: blur(10px) saturate(160%); pointer-events:none;"></div>
-
-                  <div style="position:relative; z-index:2;">
-                    <div style="font-size:12px; font-weight:800; letter-spacing:0.3px; color:var(--text-primary); margin-bottom:10px; text-transform:uppercase; text-shadow:0 1px 4px rgba(0,0,0,0.4);">
-                      User’s Personal Information &amp; Insights
-                    </div>
-
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-                      <div>
-                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Full Name &amp; Surname</label>
-                        <input type="text" class="pastel-input" id="profile-input-name" placeholder="e.g. Alex Morgan" style="width:100%; font-size:11.5px; padding:5px 8px;" />
-                      </div>
-                      <div>
-                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Age</label>
-                        <input type="number" class="pastel-input" id="profile-input-age" placeholder="e.g. 26" style="width:100%; font-size:11.5px; padding:5px 8px;" />
-                      </div>
-                      <div>
-                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Gender</label>
-                        <input type="text" class="pastel-input" id="profile-input-gender" placeholder="e.g. Non-binary" style="width:100%; font-size:11.5px; padding:5px 8px;" />
-                      </div>
-                      <div>
-                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Ethnic Group Type</label>
-                        <input type="text" class="pastel-input" id="profile-input-ethnic" placeholder="e.g. Global Citizen" style="width:100%; font-size:11.5px; padding:5px 8px;" />
-                      </div>
-                      <div>
-                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Communication Info</label>
-                        <input type="text" class="pastel-input" id="profile-input-comm" placeholder="e.g. alex@hnh.musi" style="width:100%; font-size:11.5px; padding:5px 8px;" />
-                      </div>
-                      <div>
-                        <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Favorite Genre</label>
-                        <input type="text" class="pastel-input" id="profile-input-genre" placeholder="e.g. Pastel Neon Electronic" style="width:100%; font-size:11.5px; padding:5px 8px;" />
-                      </div>
-                    </div>
-                    <div style="margin-bottom:10px;">
-                      <label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">Favorite Artists</label>
-                      <input type="text" class="pastel-input" id="profile-input-artists" placeholder="e.g. Daft Punk, FKA Twigs" style="width:100%; font-size:11.5px; padding:5px 8px;" />
-                    </div>
-
-                    <div style="display:flex; justify-content:flex-end; gap:8px;">
-                      <button type="button" class="stream-sync-primary-btn" id="btn-save-profile-info" style="padding:6px 14px; font-size:11px;">Save Personal Info</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Music Chart Insights with Liquid Boxplots -->
-                <div class="profile-insights-card" style="padding:12px 14px; border-radius:18px; background:var(--card-surface); border:1px solid var(--card-border); margin-bottom:10px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <span style="font-size:11.5px; font-weight:800; color:var(--text-primary);">Music Chart Insights &amp; Daily Tracking</span>
-                    <span style="font-size:10px; font-weight:700; color:var(--link-color);" id="profile-stats-summary">142 plays · 18h 40m</span>
-                  </div>
-
-                  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:10px;">
-                    <div style="padding:7px; border-radius:10px; background:rgba(255,255,255,0.06); text-align:center;">
-                      <div style="font-size:9px; color:var(--text-muted);">Daily Plays</div>
-                      <div style="font-size:14px; font-weight:800; color:#38bdf8;" id="stat-daily-plays">24 tracks</div>
-                    </div>
-                    <div style="padding:7px; border-radius:10px; background:rgba(255,255,255,0.06); text-align:center;">
-                      <div style="font-size:9px; color:var(--text-muted);">Shares</div>
-                      <div style="font-size:14px; font-weight:800; color:#ff4ecd;" id="stat-daily-shares">8 shares</div>
-                    </div>
-                    <div style="padding:7px; border-radius:10px; background:rgba(255,255,255,0.06); text-align:center;">
-                      <div style="font-size:9px; color:var(--text-muted);">Time on App</div>
-                      <div style="font-size:14px; font-weight:800; color:#c084fc;" id="stat-time-spent">3h 15m</div>
-                    </div>
-                  </div>
-
-                  <div style="font-size:10.5px; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">Liquid Boxplot Distribution (Plays vs Shares)</div>
-                  <svg id="profile-liquid-boxplot-svg" viewBox="0 0 320 74" style="width:100%; height:74px; border-radius:10px; background:rgba(10,8,22,0.3); border:1px solid rgba(255,255,255,0.14);">
-                    <defs>
-                      <linearGradient id="liquidBoxGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
-                        <stop offset="50%" stop-color="#c084fc" stop-opacity="0.75"/>
-                        <stop offset="100%" stop-color="#ff4ecd" stop-opacity="0.95"/>
-                      </linearGradient>
-                    </defs>
-                    <!-- Liquid Box 1 (Plays) -->
-                    <rect x="30" y="16" width="60" height="38" rx="7" fill="rgba(255,255,255,0.06)" stroke="#38bdf8" stroke-width="1.4"/>
-                    <path d="M 30 38 Q 45 30 60 38 T 90 35 L 90 50 Q 75 54 60 50 T 30 50 Z" fill="url(#liquidBoxGrad)" opacity="0.85"/>
-                    <line x1="60" y1="10" x2="60" y2="64" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="2,2"/>
-                    <!-- Liquid Box 2 (Shares) -->
-                    <rect x="130" y="14" width="60" height="42" rx="7" fill="rgba(255,255,255,0.06)" stroke="#ff4ecd" stroke-width="1.4"/>
-                    <path d="M 130 34 Q 145 26 160 34 T 190 31 L 190 52 Q 175 56 160 52 T 130 52 Z" fill="url(#liquidBoxGrad)" opacity="0.9"/>
-                    <line x1="160" y1="8" x2="160" y2="66" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="2,2"/>
-                    <!-- Liquid Box 3 (Time Spent) -->
-                    <rect x="230" y="20" width="60" height="30" rx="7" fill="rgba(255,255,255,0.06)" stroke="#c084fc" stroke-width="1.4"/>
-                    <path d="M 230 34 Q 245 28 260 34 T 290 32 L 290 46 Q 275 50 260 46 T 230 46 Z" fill="url(#liquidBoxGrad)" opacity="0.8"/>
-                    <line x1="260" y1="12" x2="260" y2="62" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="2,2"/>
-                  </svg>
-                </div>
-              </section>
-
-              <!-- Sub-Page 1: Spotify & SoundCloud Account/Link Sync -->
-              <section class="settings-subpage is-active" id="settings-page-streams" aria-label="Spotify and SoundCloud Sync">
+            <!-- Right Sub-Page Container (vertically organized, right-edge breathing space, stays collapsed until button clicked) -->
+            <div class="settings-right-pane is-collapsed" id="settings-right-pane">
+              <!-- Sub-Page 1: Spotify & SoundCloud Account/Link Sync (tucked inside button unless clicked) -->
+              <section class="settings-subpage" id="settings-page-streams" aria-label="Spotify and SoundCloud Sync">
                 <div class="settings-subpage-head">
                   <span class="settings-subpage-title">Streaming Sync</span>
                   <span class="stream-account-pill" id="settings-sync-badge">Spotify &amp; SoundCloud</span>
@@ -12976,6 +13127,278 @@
               </section>
             </div>
           </div>
+
+          <!-- User Profile & Insights Section (Placed directly on the Settings Page, outside the left rail) -->
+          <section class="settings-profile-section" id="settings-profile-section" aria-label="User Personal Information and Insights">
+            <div class="settings-profile-section-head">
+              <div class="settings-profile-head-left">
+                <span class="settings-profile-section-title">User Profile &amp; Insights</span>
+                <span class="settings-profile-section-sub">Personal identity, verified preferences &amp; listening rhythm</span>
+              </div>
+              <span class="stream-account-pill" id="profile-status-pill">Active Listener</span>
+            </div>
+
+            <!-- Multi-Layered Liquid-Glass Profile Stage Shell -->
+            <div class="profile-master-stage" id="profile-master-stage">
+              <!-- 1st Layer: Liquidized gradiently colored but blurrily visible light in tint background -->
+              <div class="profile-layer-1-light-tint" aria-hidden="true">
+                <!-- Low-blur vivid natural user uploaded backdrop / profile pic background -->
+                <div class="profile-info-user-bg" id="profile-info-user-bg"></div>
+              </div>
+
+              <!-- 2nd Layer: Pastel neon clear smoothened glassliquid layer with neon, seablue and greenforest splash + shiny sun glow -->
+              <div class="profile-layer-2-neon-liquid" aria-hidden="true"></div>
+
+              <!-- 3rd Layer: Starter frosted liquid glass with dishwashed tint glow and header border written "User’ personal information" -->
+              <div class="profile-layer-3-frosted-starter">
+                <div class="profile-layer-3-header-border">
+                  <span class="profile-layer-3-header-title">User’ personal information</span>
+                  <span style="font-size:10px; font-weight:700; color:var(--link-color); text-shadow:0 0 8px rgba(34,211,238,0.5);" id="profile-verified-chip">Verified Listener</span>
+                </div>
+
+                <!-- 4th Layer: Solid frosted liquid glass layer reflectingly sidewardly allsides -->
+                <div class="profile-layer-4-solid-glass">
+                  <!-- User Avatar & Responsive Upload Actions -->
+                  <div class="profile-avatar-action-bar">
+                    <div class="profile-avatar-badge-wrap">
+                      <div class="profile-avatar-circle" id="profile-avatar-circle" title="Tap to upload profile photo" role="button" tabindex="0" aria-label="Upload profile photo">
+                        <svg id="profile-avatar-default-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="8.5" r="3.6"></circle>
+                          <path d="M5.2 19.2c1.2-3.3 3.9-5 6.8-5s5.6 1.7 6.8 5"></path>
+                        </svg>
+                      </div>
+                      <div>
+                        <div style="font-size:12px; font-weight:800; color:#fff;" id="profile-avatar-name">Listener Profile</div>
+                        <div style="font-size:10px; font-weight:700; color:var(--link-color);" id="profile-avatar-status">Online</div>
+                      </div>
+                    </div>
+
+                    <div class="profile-avatar-upload-btn-row">
+                      <button type="button" class="profile-mini-action-btn" id="btn-profile-pick-photo" title="Upload new profile picture">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Photo</span>
+                      </button>
+                      <button type="button" class="profile-mini-action-btn" id="btn-profile-pick-backdrop" title="Upload custom background image">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                          <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                          <path d="m21 15-4.5-4.5L7 20"></path>
+                        </svg>
+                        <span>Backdrop</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Matchingly User Personal Info Fields (Editable & Stored) -->
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:10px;">
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.85); display:block; margin-bottom:2px; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Name &amp; Surname</label>
+                      <input type="text" class="pastel-input" id="profile-input-name" placeholder="Alex Morgan" style="width:100%; font-size:11px; padding:6px 9px;" />
+                    </div>
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.85); display:block; margin-bottom:2px; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Age</label>
+                      <input type="number" class="pastel-input" id="profile-input-age" placeholder="26" style="width:100%; font-size:11px; padding:6px 9px;" />
+                    </div>
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.85); display:block; margin-bottom:2px; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Gender</label>
+                      <input type="text" class="pastel-input" id="profile-input-gender" placeholder="Non-binary" style="width:100%; font-size:11px; padding:6px 9px;" />
+                    </div>
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.85); display:block; margin-bottom:2px; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Ethnic group type</label>
+                      <input type="text" class="pastel-input" id="profile-input-ethnic" placeholder="Global Explorer" style="width:100%; font-size:11px; padding:6px 9px;" />
+                    </div>
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.85); display:block; margin-bottom:2px; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Communication info</label>
+                      <input type="text" class="pastel-input" id="profile-input-comm" placeholder="alex@hnh.musi" style="width:100%; font-size:11px; padding:6px 9px;" />
+                    </div>
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.85); display:block; margin-bottom:2px; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Favorite genre</label>
+                      <input type="text" class="pastel-input" id="profile-input-genre" placeholder="Pastel Neon Electronic" style="width:100%; font-size:11px; padding:6px 9px;" />
+                    </div>
+                  </div>
+
+                  <div style="margin-bottom:12px;">
+                    <label style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.85); display:block; margin-bottom:2px; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Favorite Artists</label>
+                    <input type="text" class="pastel-input" id="profile-input-artists" placeholder="Daft Punk, FKA Twigs, Deadmau5" style="width:100%; font-size:11px; padding:6px 9px;" />
+                  </div>
+
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="stream-sync-primary-btn" id="btn-save-profile-info" style="padding:7px 18px; font-size:11px; border-radius:12px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                      </svg>
+                      <span>Save Personal Info</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Music Chart Insights Tracking Daily Plays, Shares, Time Spent & Liquid Boxplots -->
+            <div class="profile-insights-chart-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+                <div>
+                  <div style="font-size:12px; font-weight:800; color:#ffffff; letter-spacing:0.02em;">Music Chart Insights</div>
+                  <div style="font-size:9.5px; color:rgba(255,255,255,0.7);">Tracking your daily plays, shares &amp; time spent on the app</div>
+                </div>
+                <span style="font-size:10px; font-weight:700; color:var(--link-color);" id="profile-stats-summary">Active Tracking</span>
+              </div>
+
+              <!-- 3 Metric Tiles -->
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
+                <div style="padding:8px 6px; border-radius:12px; background:rgba(34,211,238,0.12); border:1px solid rgba(34,211,238,0.32); text-align:center;">
+                  <div style="font-size:8.5px; font-weight:700; color:rgba(255,255,255,0.85); text-transform:uppercase;">Daily Plays</div>
+                  <div style="font-size:15px; font-weight:800; color:#38bdf8; text-shadow:0 0 10px rgba(56,189,248,0.5);" id="stat-daily-plays">28 plays</div>
+                </div>
+                <div style="padding:8px 6px; border-radius:12px; background:rgba(255,78,205,0.12); border:1px solid rgba(255,78,205,0.32); text-align:center;">
+                  <div style="font-size:8.5px; font-weight:700; color:rgba(255,255,255,0.85); text-transform:uppercase;">Track Shares</div>
+                  <div style="font-size:15px; font-weight:800; color:#ff4ecd; text-shadow:0 0 10px rgba(255,78,205,0.5);" id="stat-daily-shares">12 shares</div>
+                </div>
+                <div style="padding:8px 6px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.32); text-align:center;">
+                  <div style="font-size:8.5px; font-weight:700; color:rgba(255,255,255,0.85); text-transform:uppercase;">Time Spent</div>
+                  <div style="font-size:15px; font-weight:800; color:#34d399; text-shadow:0 0 10px rgba(52,211,153,0.5);" id="stat-time-spent">1h 45m</div>
+                </div>
+              </div>
+
+              <!-- Colorful 7-Day Activity Trend Chart in Clear Tints & Lines -->
+              <div style="margin-bottom:12px;">
+                <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.9); margin-bottom:4px; display:flex; justify-content:space-between; align-items:center;">
+                  <span>Weekly Listening Rhythm (Clear Tints &amp; Lines)</span>
+                  <span style="font-size:8.5px; color:rgba(255,255,255,0.6);">Mon - Sun</span>
+                </div>
+                <svg viewBox="0 0 320 80" style="width:100%; height:80px; border-radius:10px; background:rgba(8,10,24,0.38); border:1px solid rgba(255,255,255,0.16); overflow:hidden;">
+                  <defs>
+                    <linearGradient id="chartTintCyan" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02"/>
+                    </linearGradient>
+                    <linearGradient id="chartTintPink" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff4ecd" stop-opacity="0.4"/>
+                      <stop offset="100%" stop-color="#ff4ecd" stop-opacity="0.02"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle Tint Grid Lines -->
+                  <line x1="20" y1="20" x2="300" y2="20" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <line x1="20" y1="45" x2="300" y2="45" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <line x1="20" y1="70" x2="300" y2="70" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                  <!-- Area 1: Plays (Cyan Tint) -->
+                  <polygon points="20,70 20,48 65,34 110,52 155,22 200,38 245,18 290,26 290,70" fill="url(#chartTintCyan)"/>
+                  <polyline points="20,48 65,34 110,52 155,22 200,38 245,18 290,26" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Area 2: Shares (Pink Tint) -->
+                  <polygon points="20,70 20,62 65,55 110,42 155,50 200,32 245,40 290,30 290,70" fill="url(#chartTintPink)"/>
+                  <polyline points="20,62 65,55 110,42 155,50 200,32 245,40 290,30" fill="none" stroke="#ff4ecd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Glow Points -->
+                  <circle cx="155" cy="22" r="3.5" fill="#ffffff" stroke="#22d3ee" stroke-width="2"/>
+                  <circle cx="245" cy="18" r="4" fill="#ffffff" stroke="#22d3ee" stroke-width="2"/>
+                  <circle cx="200" cy="32" r="3" fill="#ffffff" stroke="#ff4ecd" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <!-- Liquid-Filled Boxplots -->
+              <div>
+                <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.9); margin-bottom:4px; display:flex; justify-content:space-between; align-items:center;">
+                  <span>Statistical Boxplots (Liquid Waves Inside)</span>
+                  <span style="font-size:8.5px; color:rgba(255,255,255,0.6);">Min · Q1 · Median · Q3 · Max</span>
+                </div>
+                <svg id="profile-liquid-boxplot-svg" viewBox="0 0 320 86" style="width:100%; height:86px; border-radius:10px; background:rgba(6,8,20,0.48); border:1px solid rgba(255,255,255,0.18); overflow:hidden;">
+                  <defs>
+                    <!-- Liquid Gradients -->
+                    <linearGradient id="liquidCyanGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.95"/>
+                      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="liquidPinkGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff4ecd" stop-opacity="0.95"/>
+                      <stop offset="60%" stop-color="#c084fc" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#9333ea" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="liquidGreenGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#34d399" stop-opacity="0.95"/>
+                      <stop offset="60%" stop-color="#10b981" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#047857" stop-opacity="0.95"/>
+                    </linearGradient>
+
+                    <!-- Boxplot 1 Clip (Plays) -->
+                    <clipPath id="boxClipPlays">
+                      <rect x="25" y="16" width="66" height="48" rx="8"/>
+                    </clipPath>
+                    <!-- Boxplot 2 Clip (Shares) -->
+                    <clipPath id="boxClipShares">
+                      <rect x="127" y="14" width="66" height="52" rx="8"/>
+                    </clipPath>
+                    <!-- Boxplot 3 Clip (Time) -->
+                    <clipPath id="boxClipTime">
+                      <rect x="229" y="18" width="66" height="44" rx="8"/>
+                    </clipPath>
+                  </defs>
+
+                  <!-- === Boxplot 1: Daily Plays === -->
+                  <!-- Whisker line (min to max) -->
+                  <line x1="58" y1="6" x2="58" y2="76" stroke="rgba(34,211,238,0.7)" stroke-width="1.6" stroke-dasharray="2,2"/>
+                  <line x1="48" y1="6" x2="68" y2="6" stroke="#22d3ee" stroke-width="1.8"/>
+                  <line x1="48" y1="76" x2="68" y2="76" stroke="#22d3ee" stroke-width="1.8"/>
+                  <!-- Liquid Inside Box 1 -->
+                  <g clip-path="url(#boxClipPlays)">
+                    <rect x="25" y="16" width="66" height="48" fill="rgba(34,211,238,0.12)"/>
+                    <path class="liquid-wave-flow" d="M 10 38 Q 28 30 46 38 T 82 38 T 118 38 L 118 70 L 10 70 Z" fill="url(#liquidCyanGrad)"/>
+                    <circle cx="45" cy="48" r="1.8" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="68" cy="54" r="1.4" fill="rgba(255,255,255,0.6)"/>
+                  </g>
+                  <!-- Frosted Box Glass Rim -->
+                  <rect x="25" y="16" width="66" height="48" rx="8" fill="none" stroke="#22d3ee" stroke-width="1.6"/>
+                  <!-- Median Line & Bead -->
+                  <line x1="25" y1="40" x2="91" y2="40" stroke="#ffffff" stroke-width="2"/>
+                  <circle cx="58" cy="40" r="2.8" fill="#ffffff" stroke="#22d3ee" stroke-width="1.5"/>
+                  <text x="58" y="82" fill="rgba(255,255,255,0.85)" font-size="7.5" font-weight="700" text-anchor="middle">Plays</text>
+
+                  <!-- === Boxplot 2: Shares === -->
+                  <!-- Whisker line -->
+                  <line x1="160" y1="4" x2="160" y2="78" stroke="rgba(255,78,205,0.7)" stroke-width="1.6" stroke-dasharray="2,2"/>
+                  <line x1="150" y1="4" x2="170" y2="4" stroke="#ff4ecd" stroke-width="1.8"/>
+                  <line x1="150" y1="78" x2="170" y2="78" stroke="#ff4ecd" stroke-width="1.8"/>
+                  <!-- Liquid Inside Box 2 -->
+                  <g clip-path="url(#boxClipShares)">
+                    <rect x="127" y="14" width="66" height="52" fill="rgba(255,78,205,0.12)"/>
+                    <path class="liquid-wave-flow" d="M 112 34 Q 130 26 148 34 T 184 34 T 220 34 L 220 72 L 112 72 Z" fill="url(#liquidPinkGrad)"/>
+                    <circle cx="145" cy="46" r="1.8" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="172" cy="50" r="1.5" fill="rgba(255,255,255,0.6)"/>
+                  </g>
+                  <!-- Frosted Box Glass Rim -->
+                  <rect x="127" y="14" width="66" height="52" rx="8" fill="none" stroke="#ff4ecd" stroke-width="1.6"/>
+                  <!-- Median Line & Bead -->
+                  <line x1="127" y1="38" x2="193" y2="38" stroke="#ffffff" stroke-width="2"/>
+                  <circle cx="160" cy="38" r="2.8" fill="#ffffff" stroke="#ff4ecd" stroke-width="1.5"/>
+                  <text x="160" y="82" fill="rgba(255,255,255,0.85)" font-size="7.5" font-weight="700" text-anchor="middle">Shares</text>
+
+                  <!-- === Boxplot 3: Time Spent === -->
+                  <!-- Whisker line -->
+                  <line x1="262" y1="8" x2="262" y2="74" stroke="rgba(52,211,153,0.7)" stroke-width="1.6" stroke-dasharray="2,2"/>
+                  <line x1="252" y1="8" x2="272" y2="8" stroke="#34d399" stroke-width="1.8"/>
+                  <line x1="252" y1="74" x2="272" y2="74" stroke="#34d399" stroke-width="1.8"/>
+                  <!-- Liquid Inside Box 3 -->
+                  <g clip-path="url(#boxClipTime)">
+                    <rect x="229" y="18" width="66" height="44" fill="rgba(52,211,153,0.12)"/>
+                    <path class="liquid-wave-flow" d="M 214 36 Q 232 28 250 36 T 286 36 T 322 36 L 322 68 L 214 68 Z" fill="url(#liquidGreenGrad)"/>
+                    <circle cx="248" cy="46" r="1.8" fill="rgba(255,255,255,0.7)"/>
+                    <circle cx="275" cy="52" r="1.4" fill="rgba(255,255,255,0.6)"/>
+                  </g>
+                  <!-- Frosted Box Glass Rim -->
+                  <rect x="229" y="18" width="66" height="44" rx="8" fill="none" stroke="#34d399" stroke-width="1.6"/>
+                  <!-- Median Line & Bead -->
+                  <line x1="229" y1="42" x2="295" y2="42" stroke="#ffffff" stroke-width="2"/>
+                  <circle cx="262" cy="42" r="2.8" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+                  <text x="262" y="82" fill="rgba(255,255,255,0.85)" font-size="7.5" font-weight="700" text-anchor="middle">Time</text>
+                </svg>
+              </div>
+            </div>
+          </section>
 
           <!-- Bottom-Left Footer Border: Backup, Restore & Log Out (Opened Door Icon) -->
           <div class="settings-footer-bar" role="group" aria-label="Settings Backup and Session">
@@ -16674,6 +17097,9 @@
         ensureAudioPlayingOutput();
         if (track && typeof recordTrackPlay === "function") {
           recordTrackPlay(track);
+        }
+        if (typeof window.__recordInsightPlay === "function") {
+          window.__recordInsightPlay();
         }
         syncPlaybackVisualState(true);
         if (typeof window.syncMediaSessionState === "function") {
@@ -21068,6 +21494,9 @@
     }
 
     function setHnhShareStatus(msg, type = "") {
+      if (typeof window.__recordInsightShare === "function") {
+        window.__recordInsightShare();
+      }
       if (!hnhShareStatus) return;
       hnhShareStatus.textContent = msg || "";
       hnhShareStatus.className = "stream-status" + (type ? ` ${type}` : "");
@@ -21175,8 +21604,8 @@
     const SETTINGS_PROFILE_PHOTO_KEY = "glasskit_profile_photo_v1";
     const SETTINGS_PROFILE_STATUS_KEY = "glasskit_profile_status_v1";
 
-    let activeSettingsPage = "streams";
-    let isSettingsDrawerOpen = true;
+    let activeSettingsPage = null;
+    let isSettingsDrawerOpen = false;
     let isProfileOnline = true;
 
     const settingsDockDragHandle = document.getElementById("settings-dock-drag-handle");
@@ -21273,23 +21702,64 @@
       }
     }
 
+    const profileAvatarCircle = document.getElementById("profile-avatar-circle");
+    const profileAvatarDefaultSvg = document.getElementById("profile-avatar-default-svg");
+    const profileInfoUserBg = document.getElementById("profile-info-user-bg");
+    const btnProfilePickPhoto = document.getElementById("btn-profile-pick-photo");
+    const btnProfilePickBackdrop = document.getElementById("btn-profile-pick-backdrop");
+    const profileAvatarName = document.getElementById("profile-avatar-name");
+    const profileAvatarStatus = document.getElementById("profile-avatar-status");
+
     function applySettingsBackdropImage(dataUrl) {
-      if (!settingsUserBackdrop) return;
-      if (dataUrl && /^data:image\//i.test(dataUrl)) {
-        settingsUserBackdrop.style.backgroundImage = `linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(34, 211, 238, 0.18)), url("${dataUrl}")`;
-      } else {
-        settingsUserBackdrop.style.backgroundImage = `linear-gradient(135deg, rgba(139, 92, 246, 0.34), rgba(34, 211, 238, 0.28)), url("/assets/settings_user_backdrop.jpg")`;
+      if (settingsUserBackdrop) {
+        if (dataUrl && /^data:image\//i.test(dataUrl)) {
+          settingsUserBackdrop.style.backgroundImage = `linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(34, 211, 238, 0.18)), url("${dataUrl}")`;
+        } else {
+          settingsUserBackdrop.style.backgroundImage = `linear-gradient(135deg, rgba(139, 92, 246, 0.34), rgba(34, 211, 238, 0.28)), url("/assets/settings_user_backdrop.jpg")`;
+        }
+      }
+      const photo = localStorage.getItem(SETTINGS_PROFILE_PHOTO_KEY);
+      if (!photo && profileInfoUserBg) {
+        if (dataUrl && /^data:image\//i.test(dataUrl)) {
+          profileInfoUserBg.style.backgroundImage = `url("${dataUrl}")`;
+          profileInfoUserBg.style.opacity = "0.6";
+        }
       }
     }
 
     function applySettingsProfilePhoto(dataUrl) {
-      if (!settingsProfileImgInner) return;
-      if (dataUrl && /^data:image\//i.test(dataUrl)) {
-        settingsProfileImgInner.style.backgroundImage = `url("${dataUrl}")`;
-        if (settingsProfileDefaultSvg) settingsProfileDefaultSvg.style.display = "none";
-      } else {
-        settingsProfileImgInner.style.backgroundImage = "";
-        if (settingsProfileDefaultSvg) settingsProfileDefaultSvg.style.display = "";
+      if (settingsProfileImgInner) {
+        if (dataUrl && /^data:image\//i.test(dataUrl)) {
+          settingsProfileImgInner.style.backgroundImage = `url("${dataUrl}")`;
+          if (settingsProfileDefaultSvg) settingsProfileDefaultSvg.style.display = "none";
+        } else {
+          settingsProfileImgInner.style.backgroundImage = "";
+          if (settingsProfileDefaultSvg) settingsProfileDefaultSvg.style.display = "";
+        }
+      }
+      if (profileAvatarCircle) {
+        if (dataUrl && /^data:image\//i.test(dataUrl)) {
+          profileAvatarCircle.style.backgroundImage = `url("${dataUrl}")`;
+          if (profileAvatarDefaultSvg) profileAvatarDefaultSvg.style.display = "none";
+        } else {
+          profileAvatarCircle.style.backgroundImage = "";
+          if (profileAvatarDefaultSvg) profileAvatarDefaultSvg.style.display = "";
+        }
+      }
+      if (profileInfoUserBg) {
+        if (dataUrl && /^data:image\//i.test(dataUrl)) {
+          profileInfoUserBg.style.backgroundImage = `url("${dataUrl}")`;
+          profileInfoUserBg.style.opacity = "0.72";
+        } else {
+          const backdrop = localStorage.getItem(SETTINGS_BACKDROP_KEY);
+          if (backdrop && /^data:image\//i.test(backdrop)) {
+            profileInfoUserBg.style.backgroundImage = `url("${backdrop}")`;
+            profileInfoUserBg.style.opacity = "0.55";
+          } else {
+            profileInfoUserBg.style.backgroundImage = `url("/assets/settings_user_backdrop.jpg")`;
+            profileInfoUserBg.style.opacity = "0.45";
+          }
+        }
       }
     }
 
@@ -21303,6 +21773,10 @@
       if (settingsProfileStatusLabel) {
         settingsProfileStatusLabel.textContent = isProfileOnline ? "Online" : "Offline";
         settingsProfileStatusLabel.classList.toggle("is-offline", !isProfileOnline);
+      }
+      if (profileAvatarStatus) {
+        profileAvatarStatus.textContent = isProfileOnline ? "Online" : "Offline";
+        profileAvatarStatus.style.color = isProfileOnline ? "var(--link-color)" : "rgba(226, 232, 240, 0.78)";
       }
       if (persist) {
         try { localStorage.setItem(SETTINGS_PROFILE_STATUS_KEY, isProfileOnline ? "1" : "0"); } catch (_) {}
@@ -21340,6 +21814,13 @@
       });
     }
 
+    if (btnProfilePickBackdrop && settingsBackdropPhotoInput) {
+      btnProfilePickBackdrop.addEventListener("click", (e) => {
+        e.stopPropagation();
+        settingsBackdropPhotoInput.click();
+      });
+    }
+
     if (settingsProfileFrame && settingsProfilePhotoInput) {
       settingsProfileFrame.addEventListener("click", (e) => {
         if (e.target.closest("#btn-settings-profile-status")) return;
@@ -21369,6 +21850,19 @@
       });
     }
 
+    if (btnProfilePickPhoto && settingsProfilePhotoInput) {
+      btnProfilePickPhoto.addEventListener("click", (e) => {
+        e.stopPropagation();
+        settingsProfilePhotoInput.click();
+      });
+    }
+    if (profileAvatarCircle && settingsProfilePhotoInput) {
+      profileAvatarCircle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        settingsProfilePhotoInput.click();
+      });
+    }
+
     if (btnSettingsProfileStatus) {
       btnSettingsProfileStatus.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -21376,9 +21870,6 @@
         showToast(isProfileOnline ? "Status: Online" : "Status: Offline", 1300);
       });
     }
-
-    const btnSettingsNavProfile = document.getElementById("btn-settings-nav-profile");
-    const settingsPageProfile = document.getElementById("settings-page-profile");
 
     const PROFILE_INFO_KEY = "glasskit_profile_info_v1";
     const profileInputName = document.getElementById("profile-input-name");
@@ -21402,6 +21893,7 @@
       if (savedInfo.name) {
         const nameLabel = document.getElementById("settings-profile-name-label");
         if (nameLabel) nameLabel.textContent = savedInfo.name;
+        if (profileAvatarName) profileAvatarName.textContent = savedInfo.name;
       }
     } catch (_) {}
 
@@ -21421,14 +21913,66 @@
           if (info.name) {
             const nameLabel = document.getElementById("settings-profile-name-label");
             if (nameLabel) nameLabel.textContent = info.name;
+            if (profileAvatarName) profileAvatarName.textContent = info.name;
           }
           showToast("Saved personal information", 1600);
         } catch (_) {}
       });
     }
 
+    // Music Chart Insights tracking Daily Plays, Shares, and Time spent
+    const INSIGHTS_PLAYS_KEY = "glasskit_insights_plays_v1";
+    const INSIGHTS_SHARES_KEY = "glasskit_insights_shares_v1";
+    const INSIGHTS_TIME_KEY = "glasskit_insights_time_v1";
+
+    let userDailyPlays = parseInt(localStorage.getItem(INSIGHTS_PLAYS_KEY) || "28", 10);
+    let userDailyShares = parseInt(localStorage.getItem(INSIGHTS_SHARES_KEY) || "12", 10);
+    let userTimeSpentSeconds = parseInt(localStorage.getItem(INSIGHTS_TIME_KEY) || "6300", 10);
+
+    function formatTimeSpent(totalSec) {
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      if (h > 0) return `${h}h ${m}m`;
+      return `${m}m ${totalSec % 60}s`;
+    }
+
+    function renderInsightsStats() {
+      const elPlays = document.getElementById("stat-daily-plays");
+      const elShares = document.getElementById("stat-daily-shares");
+      const elTime = document.getElementById("stat-time-spent");
+      const elSummary = document.getElementById("profile-stats-summary");
+      if (elPlays) elPlays.textContent = `${userDailyPlays} plays`;
+      if (elShares) elShares.textContent = `${userDailyShares} shares`;
+      if (elTime) elTime.textContent = formatTimeSpent(userTimeSpentSeconds);
+      if (elSummary) elSummary.textContent = `${userDailyPlays} plays · ${formatTimeSpent(userTimeSpentSeconds)}`;
+    }
+
+    setInterval(() => {
+      userTimeSpentSeconds += 1;
+      if (userTimeSpentSeconds % 10 === 0) {
+        try { localStorage.setItem(INSIGHTS_TIME_KEY, String(userTimeSpentSeconds)); } catch (_) {}
+      }
+      renderInsightsStats();
+    }, 1000);
+
+    function recordInsightPlay() {
+      userDailyPlays += 1;
+      try { localStorage.setItem(INSIGHTS_PLAYS_KEY, String(userDailyPlays)); } catch (_) {}
+      renderInsightsStats();
+    }
+
+    function recordInsightShare() {
+      userDailyShares += 1;
+      try { localStorage.setItem(INSIGHTS_SHARES_KEY, String(userDailyShares)); } catch (_) {}
+      renderInsightsStats();
+    }
+
+    window.__recordInsightPlay = recordInsightPlay;
+    window.__recordInsightShare = recordInsightShare;
+    renderInsightsStats();
+
     function showSettingsSubpage(pageName, allowToggle = false) {
-      const normalized = pageName === "music" ? "music" : pageName === "profile" ? "profile" : "streams";
+      const normalized = pageName === "music" ? "music" : "streams";
       if (allowToggle && activeSettingsPage === normalized && isSettingsDrawerOpen) {
         isSettingsDrawerOpen = false;
         if (settingsRightPane) settingsRightPane.classList.add("is-collapsed");
@@ -21440,10 +21984,6 @@
           btnSettingsNavMusic.classList.remove("is-active");
           btnSettingsNavMusic.setAttribute("aria-pressed", "false");
         }
-        if (btnSettingsNavProfile) {
-          btnSettingsNavProfile.classList.remove("is-active");
-          btnSettingsNavProfile.setAttribute("aria-pressed", "false");
-        }
         requestAnimationFrame(syncSettingsHeroHeight);
         return;
       }
@@ -21452,7 +21992,6 @@
       isSettingsDrawerOpen = true;
       const showStreams = normalized === "streams";
       const showMusic = normalized === "music";
-      const showProfile = normalized === "profile";
 
       if (settingsRightPane) settingsRightPane.classList.remove("is-collapsed");
       if (settingsPageStreams) {
@@ -21463,10 +22002,6 @@
         settingsPageMusic.classList.remove("is-active");
         if (showMusic) { void settingsPageMusic.offsetWidth; settingsPageMusic.classList.add("is-active"); }
       }
-      if (settingsPageProfile) {
-        settingsPageProfile.classList.remove("is-active");
-        if (showProfile) { void settingsPageProfile.offsetWidth; settingsPageProfile.classList.add("is-active"); }
-      }
       if (btnSettingsNavStreams) {
         btnSettingsNavStreams.classList.toggle("is-active", showStreams);
         btnSettingsNavStreams.setAttribute("aria-pressed", String(showStreams));
@@ -21474,10 +22009,6 @@
       if (btnSettingsNavMusic) {
         btnSettingsNavMusic.classList.toggle("is-active", showMusic);
         btnSettingsNavMusic.setAttribute("aria-pressed", String(showMusic));
-      }
-      if (btnSettingsNavProfile) {
-        btnSettingsNavProfile.classList.toggle("is-active", showProfile);
-        btnSettingsNavProfile.setAttribute("aria-pressed", String(showProfile));
       }
       requestAnimationFrame(syncSettingsHeroHeight);
       setTimeout(syncSettingsHeroHeight, 120);
@@ -21493,12 +22024,6 @@
       btnSettingsNavMusic.addEventListener("click", (e) => {
         e.stopPropagation();
         showSettingsSubpage("music", true);
-      });
-    }
-    if (btnSettingsNavProfile) {
-      btnSettingsNavProfile.addEventListener("click", (e) => {
-        e.stopPropagation();
-        showSettingsSubpage("profile", true);
       });
     }
     window.addEventListener("resize", syncSettingsHeroHeight);
