@@ -1734,7 +1734,8 @@
     #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) > .horizontal-glass-dock,
     #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) > .horizontal-glass-dock {
       margin-bottom: -1px;
-      padding-bottom: clamp(6px, 0.9dvh, 9px);
+      padding-top: clamp(9px, 1.2dvh, 12px);
+      padding-bottom: clamp(12px, 1.7dvh, 16px);
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
     }
@@ -1755,14 +1756,20 @@
 
     /* Anchor transport controls cleanly at the very end of the player footer */
     #pastel-player-shell:not(.is-vinyl-tab) .footer-transport-gadget {
-      margin-top: 0;
-      margin-bottom: calc(2px + env(safe-area-inset-bottom, 0px));
+      margin-top: auto;
+      margin-bottom: calc(env(safe-area-inset-bottom, 0px));
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom: none;
     }
 
     #pastel-player-shell.is-home-tab:not(.is-vinyl-tab) .footer-transport-gadget,
     #pastel-player-shell:not(.is-vinyl-tab):not(:has(.overlay-panel.open)) .footer-transport-gadget {
       margin-top: auto;
-      margin-bottom: calc(2px + env(safe-area-inset-bottom, 0px));
+      margin-bottom: calc(env(safe-area-inset-bottom, 0px));
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom: none;
     }
 
     .bottom-header-icons-footer .icon-btn-sm {
@@ -2584,8 +2591,8 @@
 
     @media (max-width: 360px) {
       .horizontal-glass-dock {
-        gap: 2px;
-        padding: 5px 6px;
+        gap: 4px;
+        padding: 8px 7px 11px;
       }
       .bottom-header-icons-footer {
         gap: 2px;
@@ -2827,7 +2834,7 @@
         0 0 12px color-mix(in srgb, var(--wave-b, #22d3ee) 45%, transparent);
     }
 
-    /* Horizontal Glassmorphism Dock — Live Mist, Sunlit Liquid Drops & Fading Rainbow Fantasy Planet */
+    /* Horizontal Glassmorphism Dock — Pure White & Black-Tinted Matching Theme */
     .horizontal-glass-dock {
       position: relative;
       z-index: 40;
@@ -2836,46 +2843,39 @@
       flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(3px, 1.2vw, 7px);
+      gap: clamp(5px, 1.5vw, 9px);
       width: 100%;
-      padding: clamp(5px, 0.7dvh, 7px) clamp(7px, 2.2vw, 13px);
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      border-top-color: rgba(255, 255, 255, 0.82);
-      border-bottom-color: rgba(203, 213, 225, 0.56);
+      min-height: clamp(64px, 8.4dvh, 76px);
+      padding: clamp(8px, 1.15dvh, 11px) clamp(8px, 2.2vw, 12px) clamp(11px, 1.5dvh, 15px);
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-top-color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.72);
       background:
-        linear-gradient(120deg, rgba(255, 255, 255, 0.38) 0%, rgba(226, 232, 240, 0.24) 26%, rgba(241, 245, 249, 0.14) 38%, rgba(226, 232, 240, 0.22) 64%, rgba(203, 213, 225, 0.16) 78%, rgba(248, 250, 252, 0.24) 100%),
-        linear-gradient(180deg, rgba(241, 245, 249, 0.36) 0%, rgba(226, 232, 240, 0.28) 54%, rgba(203, 213, 225, 0.24) 100%);
-      backdrop-filter: blur(18px) saturate(165%) brightness(1.06);
-      -webkit-backdrop-filter: blur(18px) saturate(165%) brightness(1.06);
+        linear-gradient(180deg, rgba(16, 16, 20, 0.9) 0%, rgba(8, 8, 10, 0.86) 56%, rgba(4, 4, 6, 0.92) 100%);
+      backdrop-filter: blur(20px) saturate(110%);
+      -webkit-backdrop-filter: blur(20px) saturate(110%);
       box-shadow:
-        var(--pad-line-streak),
-        0 0 0 1px rgba(226, 232, 240, 0.14),
-        0 0 0 1.8px rgba(255, 255, 255, 0.28),
-        0 10px 28px -8px rgba(15, 23, 42, 0.26),
-        0 14px 34px -14px rgba(148, 163, 184, 0.34),
+        0 0 0 1px rgba(0, 0, 0, 0.55),
+        0 10px 26px -8px rgba(0, 0, 0, 0.62),
         inset 0 1px 0 rgba(255, 255, 255, 0.72),
-        inset 0 -1px 0 rgba(203, 213, 225, 0.32);
+        inset 0 -1px 0 rgba(255, 255, 255, 0.16);
       overflow: hidden;
       isolation: isolate;
       flex-shrink: 0;
     }
 
-    /* Fading rainbow fantasy planet shadow viewed through clear luminous light-gray glass */
+    /* Subtle pure white & black glass sheen across the dock */
     .horizontal-glass-dock::before {
       content: "";
       position: absolute;
-      inset: -18px -12px -20px -12px;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 34% 120% at 24% 128%, rgba(255, 110, 199, 0.24) 0%, rgba(168, 85, 247, 0.16) 34%, rgba(34, 211, 238, 0.14) 58%, transparent 78%),
-        radial-gradient(ellipse 26% 115% at 74% 132%, rgba(253, 224, 71, 0.2) 0%, rgba(251, 146, 60, 0.14) 32%, rgba(52, 211, 153, 0.14) 55%, rgba(56, 189, 248, 0.1) 72%, transparent 85%),
-        radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.32) 0%, transparent 56%),
-        conic-gradient(from 200deg at 50% 155%, rgba(255, 78, 205, 0.1), rgba(251, 146, 60, 0.08), rgba(250, 204, 21, 0.08), rgba(52, 211, 153, 0.1), rgba(34, 211, 238, 0.12), rgba(168, 85, 247, 0.12), rgba(255, 78, 205, 0.1));
-      filter: blur(8px);
-      opacity: 0.44;
-      animation: dockPlanetHaloShift 14s ease-in-out infinite alternate;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(0, 0, 0, 0.25) 100%);
+      opacity: 1;
+      animation: none;
     }
 
     @keyframes dockPlanetHaloShift {
@@ -5315,16 +5315,16 @@
 
     .horizontal-dock-btn {
       position: relative;
-      flex: 0 0 auto;
+      flex: 1 1 0;
       min-width: 0;
-      width: clamp(39px, 11vw, 44px);
-      height: clamp(36px, 4.6dvh, 41px);
-      border-radius: 13px;
-      border: 1px solid var(--dock-nat-border, rgba(255, 255, 255, 0.56));
+      width: auto;
+      height: clamp(46px, 5.9dvh, 55px);
+      border-radius: 15px;
+      border: 1.75px solid var(--dock-nat-border, rgba(255, 255, 255, 0.86));
       background:
-        var(--dock-nat-outer-bg, linear-gradient(145deg, rgba(255, 255, 255, 0.26) 0%, rgba(168, 237, 255, 0.1) 50%, rgba(255, 110, 199, 0.12) 100%));
-      backdrop-filter: blur(10px) saturate(185%);
-      -webkit-backdrop-filter: blur(10px) saturate(185%);
+        var(--dock-nat-outer-bg, linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(12, 12, 16, 0.92) 100%));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--dock-nat-icon, #ffffff);
       display: inline-flex;
       flex-direction: row;
@@ -5332,15 +5332,14 @@
       white-space: nowrap;
       align-items: center;
       justify-content: center;
-      padding: 2.5px;
+      padding: 3px;
       cursor: pointer;
       box-shadow:
-        0 4px 12px rgba(15, 23, 42, 0.26),
-        0 0 10px var(--dock-nat-glow, rgba(255, 255, 255, 0.22)),
-        inset 0 0 0 0.75px rgba(6, 8, 20, 0.22),
-        inset 0 1px 1px rgba(255, 255, 255, 0.62),
-        inset 0 -1px 1px var(--dock-nat-glow, rgba(34, 211, 238, 0.22));
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease, color 0.25s ease;
+        0 4px 12px rgba(0, 0, 0, 0.55),
+        0 0 10px var(--dock-nat-glow, rgba(255, 255, 255, 0.2)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
 
     .horizontal-dock-btn-reflection {
@@ -5353,12 +5352,12 @@
 
     .horizontal-dock-btn:hover {
       transform: translateY(-1.5px) scale(1.03);
-      background: var(--dock-nat-outer-hover, linear-gradient(135deg, rgba(255, 110, 199, 0.34), rgba(168, 85, 247, 0.34)));
-      border-color: var(--dock-nat-border-bright, rgba(255, 255, 255, 0.92));
+      background: var(--dock-nat-outer-hover, linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(18, 18, 22, 0.94) 100%));
+      border-color: #ffffff;
       box-shadow:
-        0 6px 16px rgba(15, 23, 42, 0.32),
-        0 0 16px var(--dock-nat-glow-strong, rgba(192, 132, 252, 0.5)),
-        inset 0 1px 1px rgba(255, 255, 255, 0.78);
+        0 6px 16px rgba(0, 0, 0, 0.68),
+        0 0 14px rgba(255, 255, 255, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
     }
 
     .horizontal-dock-btn:active {
@@ -5366,14 +5365,14 @@
     }
 
     .horizontal-dock-btn.active {
-      flex: 0 0 auto;
+      flex: 1 1 0;
       z-index: 2;
-      background: var(--dock-nat-outer-hover, linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(34, 211, 238, 0.2) 55%, rgba(168, 85, 247, 0.22) 100%));
-      border-color: var(--dock-nat-border-bright, rgba(255, 255, 255, 0.95));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(20, 20, 24, 0.92) 100%);
+      border: 2px solid #ffffff;
       box-shadow:
-        0 6px 16px rgba(6, 5, 14, 0.34),
-        0 0 16px var(--dock-nat-glow-strong, rgba(34, 211, 238, 0.48)),
-        inset 0 1px 2px rgba(255, 255, 255, 0.78);
+        0 6px 16px rgba(0, 0, 0, 0.7),
+        0 0 16px rgba(255, 255, 255, 0.56),
+        inset 0 1px 2px rgba(255, 255, 255, 0.92);
     }
 
     .horizontal-dock-btn.active::before {
@@ -5388,35 +5387,35 @@
     .horizontal-dock-btn.active::after {
       content: "";
       position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 4px;
-      height: 1.5px;
+      left: 9px;
+      right: 9px;
+      bottom: 5px;
+      height: 2.5px;
       border-radius: 999px;
-      background: var(--dock-nat-icon, #ffffff);
-      box-shadow: 0 0 8px var(--dock-nat-icon, #ffffff), 0 0 14px var(--dock-nat-glow-strong, rgba(255, 255, 255, 0.9));
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff, 0 0 14px rgba(255, 255, 255, 0.92);
       pointer-events: none;
       z-index: 4;
       animation: activeDockWhiteStreakBlink 1.1s ease-in-out infinite;
     }
 
-    /* Concentric Rounded Inner Cap Nested Inside the Outer Liquid-Glass Border */
+    /* Concentric Rounded Inner Cap Nested Inside the Outer Pure-White & Black Border */
     .dock-inner-cap {
       position: relative;
       z-index: 2;
       width: 100%;
       height: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--dock-nat-inner-border, var(--dock-nat-border, rgba(255, 255, 255, 0.56)));
-      background: var(--dock-nat-fill, linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(216, 180, 254, 0.08)));
+      border-radius: 11px;
+      border: 1.25px solid var(--dock-nat-inner-border, rgba(255, 255, 255, 0.48));
+      background: var(--dock-nat-fill, linear-gradient(180deg, rgba(22, 22, 26, 0.9), rgba(6, 6, 8, 0.96)));
       display: inline-flex;
       align-items: center;
       justify-content: center;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 0 0 8px var(--dock-nat-glow, rgba(255, 255, 255, 0.12));
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 0 10px rgba(255, 255, 255, 0.08);
       pointer-events: none;
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .bottom-header-icons-footer .icon-btn-sm {
@@ -5447,13 +5446,11 @@
     }
 
     .horizontal-dock-btn.active .dock-inner-cap {
-      background:
-        linear-gradient(180deg, rgba(10, 8, 20, 0.32) 0%, rgba(18, 14, 34, 0.44) 100%),
-        var(--dock-nat-fill, transparent);
-      border-color: var(--dock-nat-border-bright, rgba(255, 255, 255, 0.9));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(10, 10, 12, 0.94) 100%);
+      border-color: rgba(255, 255, 255, 0.92);
       box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.5),
-        inset 0 0 10px var(--dock-nat-glow-strong, rgba(255, 255, 255, 0.24));
+        inset 0 1px 2px rgba(255, 255, 255, 0.65),
+        inset 0 0 12px rgba(255, 255, 255, 0.2);
     }
 
     .bottom-header-icons-footer .icon-btn-sm.active .dock-inner-cap {
@@ -5466,13 +5463,27 @@
         inset 0 0 10px var(--dock-nat-glow-strong, rgba(255, 255, 255, 0.25));
     }
 
-    /* Docker Fonts & Icons: Natural vivid tints, bold weight & crisp stroke */
+    /* Docker Fonts & Icons: Vivid pure white icons scaled to fit the taller dock */
     .horizontal-glass-dock .horizontal-dock-btn,
     .bottom-header-icons-footer .icon-btn-sm {
       font-weight: 700;
     }
 
-    .horizontal-glass-dock .horizontal-dock-btn svg,
+    .horizontal-glass-dock .horizontal-dock-btn svg {
+      position: relative;
+      z-index: 2;
+      width: clamp(22px, 5.5vw, 25px);
+      height: clamp(22px, 5.5vw, 25px);
+      stroke-width: 2.35;
+      color: #ffffff;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.44));
+    }
+
+    .horizontal-glass-dock .horizontal-dock-btn svg.profile-settings-merged-svg {
+      width: clamp(24px, 6vw, 28px);
+      height: clamp(23px, 5.6vw, 26px);
+    }
+
     .bottom-header-icons-footer .icon-btn-sm svg {
       position: relative;
       z-index: 2;
@@ -5507,83 +5518,27 @@
       50% { transform: scale(1.06) rotate(12deg); }
     }
 
-    /* Top Docker: 6 Rounded-Corner Dual Liquid-Glass Buttons With True Live Natural Colors */
-    #dock-btn-home {
-      --dock-nat-border: rgba(251, 191, 36, 0.88);
-      --dock-nat-inner-border: rgba(253, 224, 71, 0.85);
-      --dock-nat-border-bright: #fde047;
-      --dock-nat-glow: rgba(245, 158, 11, 0.42);
-      --dock-nat-glow-strong: rgba(251, 191, 36, 0.72);
-      --dock-nat-outer-bg: linear-gradient(155deg, rgba(251, 191, 36, 0.26) 0%, rgba(251, 146, 60, 0.14) 55%, rgba(255, 255, 255, 0.08) 100%);
-      --dock-nat-outer-hover: linear-gradient(155deg, rgba(251, 191, 36, 0.38) 0%, rgba(249, 115, 22, 0.24) 100%);
-      --dock-nat-fill: linear-gradient(160deg, rgba(254, 243, 199, 0.22) 0%, rgba(245, 158, 11, 0.16) 100%);
-      --dock-nat-icon: #fef08a;
-      animation: dockNaturalGlowPulse 4.2s ease-in-out infinite;
+    /* Top Docker: 6 Unified Pure White & Black-Tinted Matching Buttons */
+    #dock-btn-home,
+    #dock-btn-vinyl,
+    #dock-btn-video,
+    #dock-btn-storage,
+    #dock-btn-search,
+    #dock-btn-settings {
+      --dock-nat-border: rgba(255, 255, 255, 0.86);
+      --dock-nat-inner-border: rgba(255, 255, 255, 0.48);
+      --dock-nat-border-bright: #ffffff;
+      --dock-nat-glow: rgba(255, 255, 255, 0.22);
+      --dock-nat-glow-strong: rgba(255, 255, 255, 0.56);
+      --dock-nat-outer-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(12, 12, 16, 0.92) 100%);
+      --dock-nat-outer-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(18, 18, 22, 0.94) 100%);
+      --dock-nat-fill: linear-gradient(180deg, rgba(24, 24, 28, 0.9) 0%, rgba(6, 6, 8, 0.96) 100%);
+      --dock-nat-icon: #ffffff;
+      animation: none;
     }
 
-    #dock-btn-vinyl {
-      --dock-nat-border: rgba(56, 189, 248, 0.88);
-      --dock-nat-inner-border: rgba(192, 132, 252, 0.88);
-      --dock-nat-border-bright: #67e8f9;
-      --dock-nat-glow: rgba(34, 211, 238, 0.44);
-      --dock-nat-glow-strong: rgba(168, 85, 247, 0.72);
-      --dock-nat-outer-bg: linear-gradient(145deg, rgba(34, 211, 238, 0.26) 0%, rgba(168, 85, 247, 0.18) 58%, rgba(15, 23, 42, 0.24) 100%);
-      --dock-nat-outer-hover: linear-gradient(145deg, rgba(34, 211, 238, 0.38) 0%, rgba(168, 85, 247, 0.32) 100%);
-      --dock-nat-fill: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.24) 0%, rgba(15, 23, 42, 0.56) 62%, rgba(34, 211, 238, 0.2) 100%);
-      --dock-nat-icon: #a5f3fc;
-    }
     #dock-btn-vinyl svg {
       animation: dockVinylNaturalSpin 14s linear infinite;
-    }
-
-    #dock-btn-video {
-      --dock-nat-border: rgba(251, 113, 133, 0.88);
-      --dock-nat-inner-border: rgba(244, 63, 94, 0.86);
-      --dock-nat-border-bright: #fda4af;
-      --dock-nat-glow: rgba(244, 63, 94, 0.42);
-      --dock-nat-glow-strong: rgba(251, 113, 133, 0.74);
-      --dock-nat-outer-bg: linear-gradient(145deg, rgba(251, 113, 133, 0.26) 0%, rgba(244, 63, 94, 0.14) 58%, rgba(56, 189, 248, 0.12) 100%);
-      --dock-nat-outer-hover: linear-gradient(145deg, rgba(251, 113, 133, 0.4) 0%, rgba(244, 63, 94, 0.26) 100%);
-      --dock-nat-fill: linear-gradient(155deg, rgba(255, 228, 230, 0.2) 0%, rgba(244, 63, 94, 0.18) 100%);
-      --dock-nat-icon: #fecdd3;
-      animation: dockNaturalGlowPulse 3.4s ease-in-out infinite;
-    }
-
-    #dock-btn-storage {
-      --dock-nat-border: rgba(45, 212, 191, 0.88);
-      --dock-nat-inner-border: rgba(34, 211, 238, 0.84);
-      --dock-nat-border-bright: #5eead4;
-      --dock-nat-glow: rgba(20, 184, 166, 0.42);
-      --dock-nat-glow-strong: rgba(45, 212, 191, 0.72);
-      --dock-nat-outer-bg: linear-gradient(160deg, rgba(45, 212, 191, 0.26) 0%, rgba(6, 182, 212, 0.16) 60%, rgba(15, 23, 42, 0.16) 100%);
-      --dock-nat-outer-hover: linear-gradient(160deg, rgba(45, 212, 191, 0.4) 0%, rgba(6, 182, 212, 0.28) 100%);
-      --dock-nat-fill: linear-gradient(180deg, rgba(153, 246, 228, 0.22) 0%, rgba(13, 148, 136, 0.2) 100%);
-      --dock-nat-icon: #99f6e4;
-    }
-
-    #dock-btn-search {
-      --dock-nat-border: rgba(96, 165, 250, 0.9);
-      --dock-nat-inner-border: rgba(125, 211, 252, 0.88);
-      --dock-nat-border-bright: #bae6fd;
-      --dock-nat-glow: rgba(59, 130, 246, 0.42);
-      --dock-nat-glow-strong: rgba(96, 165, 250, 0.74);
-      --dock-nat-outer-bg: radial-gradient(circle at 38% 36%, rgba(224, 242, 254, 0.3) 0%, rgba(56, 189, 248, 0.18) 55%, rgba(37, 99, 235, 0.16) 100%);
-      --dock-nat-outer-hover: radial-gradient(circle at 38% 36%, rgba(224, 242, 254, 0.42) 0%, rgba(56, 189, 248, 0.3) 65%, rgba(37, 99, 235, 0.24) 100%);
-      --dock-nat-fill: radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.28) 0%, rgba(56, 189, 248, 0.16) 68%, rgba(30, 64, 175, 0.18) 100%);
-      --dock-nat-icon: #e0f2fe;
-    }
-
-    #dock-btn-settings {
-      --dock-nat-border: rgba(167, 139, 250, 0.88);
-      --dock-nat-inner-border: rgba(203, 213, 225, 0.85);
-      --dock-nat-border-bright: #ddd6fe;
-      --dock-nat-glow: rgba(139, 92, 246, 0.42);
-      --dock-nat-glow-strong: rgba(167, 139, 250, 0.74);
-      --dock-nat-outer-bg: linear-gradient(145deg, rgba(196, 181, 253, 0.26) 0%, rgba(148, 163, 184, 0.18) 55%, rgba(99, 102, 241, 0.16) 100%);
-      --dock-nat-outer-hover: linear-gradient(145deg, rgba(167, 139, 250, 0.4) 0%, rgba(129, 140, 248, 0.28) 100%);
-      --dock-nat-fill: linear-gradient(160deg, rgba(226, 232, 240, 0.2) 0%, rgba(139, 92, 246, 0.18) 100%);
-      --dock-nat-icon: #ede9fe;
-      animation: dockNaturalGlowPulse 4.8s ease-in-out infinite;
     }
 
     /* Bottom Footer Docker: 7 Rounded-Corner Dual Liquid-Glass Buttons With True Live Natural Colors */
@@ -5712,9 +5667,10 @@
 
     @media (max-width: 360px) {
       .horizontal-dock-btn {
-        width: 35px;
-        height: 35px;
-        border-radius: 11px;
+        flex: 1 1 0;
+        width: auto;
+        height: 46px;
+        border-radius: 13px;
         padding: 2.5px;
       }
       .bottom-header-icons-footer .icon-btn-sm {
@@ -5725,6 +5681,9 @@
       }
       .dock-inner-cap {
         border-radius: 8px;
+      }
+      .horizontal-glass-dock .dock-inner-cap {
+        border-radius: 10px;
       }
     }
 
@@ -5923,7 +5882,8 @@
     /* Admin vs Player Role Visibility */
     body[data-user-role="player"] #home-btn-full-player,
     body[data-user-role="player"] #home-discover-card,
-    body[data-user-role="player"] .home-discover-card {
+    body[data-user-role="player"] .home-discover-card,
+    body[data-user-role="player"] [data-admin-only="true"] {
       display: none !important;
     }
 
@@ -10231,8 +10191,9 @@
     }
 
     .home-catalogue-card {
-      border-radius: 18px;
-      padding: 10px 11px;
+      position: relative;
+      border-radius: 18px 18px 0 0;
+      padding: 10px 11px calc(8px + env(safe-area-inset-bottom, 0px));
       background:
         radial-gradient(circle at 18% 12%, rgba(248, 250, 252, 0.16) 0%, transparent 48%),
         linear-gradient(162deg, rgba(241, 245, 249, 0.13) 0%, rgba(255, 255, 255, 0.03) 26%, rgba(12, 14, 28, 0.46) 64%, rgba(6, 8, 18, 0.62) 100%),
@@ -10240,16 +10201,21 @@
       backdrop-filter: blur(12px) saturate(150%);
       -webkit-backdrop-filter: blur(12px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.34);
+      border-bottom: none;
       box-shadow: var(--pad-line-streak), var(--card-inset), 0 10px 24px rgba(6, 8, 18, 0.32);
       display: flex;
       flex-direction: column;
       gap: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      isolation: isolate;
     }
 
     .home-catalogue-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 6px;
       flex-wrap: wrap;
     }
@@ -10669,6 +10635,99 @@
     .syseq-status-note.info {
       color: #67e8f9;
     }
+
+    .admin-access-card {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(160deg, rgba(16, 16, 22, 0.56), rgba(8, 8, 12, 0.48));
+    }
+
+    .admin-access-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .admin-access-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .admin-access-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .admin-access-badge.is-unlocked {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #ffffff;
+      color: #09090b;
+    }
+
+    .admin-access-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .admin-access-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(10, 10, 14, 0.72);
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .admin-access-btn {
+      flex: 0 0 auto;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .admin-access-btn.is-primary {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #09090b;
+    }
+
+    .admin-access-note {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.3;
+    }
+
+    .admin-access-note.error {
+      color: #fda4af;
+    }
   </style>
 </head>
 <body>
@@ -10745,7 +10804,18 @@
     <canvas class="weather-fx-canvas" id="weather-fx-canvas"></canvas>
   </div>
 
-  <div class="viewport-wrapper">
+  <div class="viewport-wrapper" id="viewport-wrapper">
+    <!-- Vertical Floating Left Sliding Docker Drawer: My Heats NumberedAHits -->
+    <aside class="vertical-left-docker-drawer" id="vld-drawer" aria-label="My Heats NumberedAHits Imported Audio Drawer">
+      <div class="vld-header">
+        <span class="vld-brand">My Heats NumberedAHits</span>
+        <button type="button" class="vld-close-btn" id="vld-close-btn" aria-label="Close Drawer">✕</button>
+      </div>
+      <div class="vld-track-list" id="vld-track-list">
+        <div class="vld-empty">No imported audios yet. Upload local audio files or import CSV tracks to see them here.</div>
+      </div>
+    </aside>
+
     <main id="pastel-player-shell" class="is-vinyl-tab">
       <div class="player-water-droplets-layer" id="player-water-droplets-layer" aria-hidden="true"></div>
       <div class="panel-overlay-backdrop" id="panel-overlay-backdrop" aria-hidden="true"></div>
@@ -11092,9 +11162,19 @@
             </div>
           </section>
 
-          <section class="home-catalogue-card" aria-label="Directorial Genre and Release Audio Catalogue">
+          <section class="home-catalogue-card" aria-label="Audio Catalogue">
+            <!-- Vertical Floating Left Sliding Docker Drawer: My Heats NumberedAHits (Fitted inside filelist border) -->
+            <aside class="vertical-left-docker-drawer" id="vld-drawer" aria-label="My Heats NumberedAHits Imported Audio Drawer">
+              <div class="vld-header">
+                <span class="vld-brand">My Heats NumberedAHits</span>
+                <button type="button" class="vld-close-btn" id="vld-close-btn" aria-label="Close Drawer">✕</button>
+              </div>
+              <div class="vld-track-list" id="vld-track-list">
+                <div class="vld-empty">No imported audios yet. Upload local audio files or import CSV tracks to see them here.</div>
+              </div>
+            </aside>
+
             <div class="home-catalogue-controls">
-              <span class="home-dir-title">Audio Directory (By Genre &amp; Release)</span>
               <select class="home-sort-select" id="home-catalogue-sort" aria-label="Arrange catalogue order">
                 <option value="genre_release">Genre &amp; Release</option>
                 <option value="release_desc">Newest Releases</option>
@@ -11702,16 +11782,20 @@
           <div class="stream-status" id="cloud-sync-status" role="status" aria-live="polite"></div>
         </section>
 
-        <section class="import-source-card" aria-label="Working CSV Filelist and Google Music Extractor">
+        <section class="import-source-card" data-admin-only="true" aria-label="Working CSV Filelist and Google Music Extractor (Admin Only)">
           <div class="import-source-head">
             <span class="import-source-title">CSV Filelist &amp; Google Extractor</span>
             <span class="stream-sync-chip">Auto Genre/Release</span>
           </div>
-          <div class="import-source-sub">Import a <strong>.csv</strong> filelist or paste a webpage/CSV URL to extract working audio links and auto-arrange every genre &amp; release in your homepage directory.</div>
+          <div class="import-source-sub">Import a <strong>.csv</strong> filelist or search open-access genres to extract working audio links and auto-arrange every genre &amp; release.</div>
           <div class="import-source-btn-grid">
+            <button type="button" class="neu-glass-btn import-file-btn" id="btn-import-search-amapiano">Search Amapiano / Electronic</button>
+            <button type="button" class="neu-glass-btn import-file-btn" id="btn-import-upload-csv-audio">Upload CSV / Audio</button>
             <button type="button" class="neu-glass-btn import-file-btn" id="btn-import-pick-csv">Import .CSV Filelist</button>
             <button type="button" class="neu-glass-btn import-file-btn" id="btn-import-export-csv">Export Catalogue .CSV</button>
           </div>
+          <div class="stream-status" id="import-discover-status" role="status" aria-live="polite"></div>
+          <div class="home-dir-track-list" id="import-discover-results" style="margin-top:6px;"></div>
         </section>
       </div>
 
@@ -11921,6 +12005,19 @@
 
                   <div class="import-source-sub">After syncing, a top-header bubble asks your permission to transfer the synced audio or playlist into your Library.</div>
                   <div class="stream-status" id="settings-sync-status" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="admin-access-card" id="admin-access-card" aria-label="Admin Mode Access">
+                  <div class="admin-access-head">
+                    <span class="admin-access-title">Admin Mode Access</span>
+                    <span class="admin-access-badge" id="admin-access-badge">Player Mode</span>
+                  </div>
+                  <form class="admin-access-row" id="admin-access-form" autocomplete="off">
+                    <input type="password" class="admin-access-input" id="admin-pin-input" placeholder="Set or enter Admin PIN" minlength="4" aria-label="Admin PIN" />
+                    <button type="submit" class="admin-access-btn is-primary" id="btn-admin-unlock">Set PIN</button>
+                    <button type="button" class="admin-access-btn" id="btn-admin-lock" style="display:none;">Lock</button>
+                  </form>
+                  <div class="admin-access-note" id="admin-access-note">Admin-only tools (Extractor, CSV Filelist &amp; Full Player shortcut) stay hidden until unlocked by Admin.</div>
                 </div>
               </section>
 
@@ -12192,14 +12289,14 @@
           </span>
         </button>
 
-        <button type="button" class="neu-glass-btn icon-btn-sm active" id="btn-mic-toggle" title="Microphone On/Off (Gemini Voice)" aria-label="Toggle Microphone" aria-pressed="true">
+        <button type="button" class="neu-glass-btn icon-btn-sm" id="btn-mic-toggle" title="Microphone Off (Click to Enable)" aria-label="Toggle Microphone" aria-pressed="false">
           <span class="dock-inner-cap">
-            <svg id="icon-mic-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="icon-mic-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
               <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
               <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
               <line x1="12" y1="19" x2="12" y2="22"></line>
             </svg>
-            <svg id="icon-mic-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;color:#fb7185;">
+            <svg id="icon-mic-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;color:#fb7185;">
               <line x1="2" y1="2" x2="22" y2="22"></line>
               <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"></path>
               <path d="M5 10v2a7 7 0 0 0 12 5"></path>
@@ -13437,7 +13534,7 @@
     const vinylPlatterBtn = document.getElementById("vinyl-platter-btn");
     const vinylCenterTitleEl = document.getElementById("vinyl-center-title");
     const vinylRpmBadge = document.getElementById("vinyl-rpm-badge");
-    let currentUserRole = "admin";
+    let currentUserRole = "player";
     let isVinylTabOpen = true;
     let isVinylPopupOpen = false;
     let isVinylStageActive = false;
@@ -17551,6 +17648,9 @@
       if (typeof window.syncAdminXpState === "function") {
         window.syncAdminXpState();
       }
+      if (typeof window.syncAdminAccessUI === "function") {
+        window.syncAdminAccessUI();
+      }
     }
 
     function syncEmptyPageButtonVisibility() {
@@ -18102,8 +18202,13 @@
 
       let wakeRecognition = null;
       let voiceRecognition = null;
-      let isMicEnabled = true;
+      let isMicEnabled = false;
       let isVoiceChatActive = false;
+      let wakeIsRunning = false;
+      let wakeManualStop = true;
+      let wakeRestartTimer = null;
+      let wakeErrorCount = 0;
+      let lastMicToggleTs = 0;
       let holdTimer = null;
       let bubbleHideTimer = null;
       let replyDelayTimer = null;
@@ -18111,27 +18216,75 @@
       let latestGeminiReply = "";
       const recentActionLog = [];
 
+      function clearWakeRestartTimer() {
+        if (wakeRestartTimer) {
+          clearTimeout(wakeRestartTimer);
+          wakeRestartTimer = null;
+        }
+      }
+
+      function stopWakeWordListener(manual = true) {
+        clearWakeRestartTimer();
+        wakeManualStop = manual;
+        wakeIsRunning = false;
+        const rec = wakeRecognition;
+        wakeRecognition = null;
+        if (rec) {
+          rec.onstart = null;
+          rec.onresult = null;
+          rec.onerror = null;
+          rec.onend = null;
+          try { rec.abort(); } catch (_) {
+            try { rec.stop(); } catch (__) {}
+          }
+        }
+      }
+
+      function stopActiveVoiceRecognition() {
+        const rec = voiceRecognition;
+        voiceRecognition = null;
+        if (rec) {
+          rec.onresult = null;
+          rec.onerror = null;
+          rec.onend = null;
+          try { rec.abort(); } catch (_) {
+            try { rec.stop(); } catch (__) {}
+          }
+        }
+      }
+
       function syncMicButtonUI() {
         if (!micToggleBtn) return;
         micToggleBtn.classList.toggle("active", isMicEnabled);
         micToggleBtn.setAttribute("aria-pressed", String(isMicEnabled));
         micToggleBtn.title = isMicEnabled
-          ? "Microphone On (Say 'Hi Gemini' or 'Float')"
+          ? "Microphone On (Click to Mute)"
           : "Microphone Off (Click to Enable)";
         if (iconMicOn) iconMicOn.style.display = isMicEnabled ? "block" : "none";
         if (iconMicOff) iconMicOff.style.display = isMicEnabled ? "none" : "block";
       }
 
-      function setMicEnabledState(enabled, announce = false) {
+      function setMicEnabledState(enabled, announce = false, startListener = true) {
         isMicEnabled = Boolean(enabled);
         if (!isMicEnabled) {
           isVoiceChatActive = false;
+          wakeErrorCount = 0;
           thumbprintBtn.classList.remove("listening");
           thumbprintBtn.setAttribute("aria-pressed", "false");
-          try { if (voiceRecognition) voiceRecognition.stop(); } catch (_) {}
-          try { if (wakeRecognition) wakeRecognition.stop(); } catch (_) {}
+          stopActiveVoiceRecognition();
+          stopWakeWordListener(true);
         } else {
-          startWakeWordListener();
+          wakeManualStop = false;
+          wakeErrorCount = 0;
+          if (startListener) {
+            if (!SpeechRec) {
+              isMicEnabled = false;
+              syncMicButtonUI();
+              if (announce) showToast("Voice recognition isn't supported in this browser", 1800);
+              return;
+            }
+            startWakeWordListener();
+          }
         }
         syncMicButtonUI();
         pulsePlayerObject(micToggleBtn);
@@ -18144,7 +18297,10 @@
       if (micToggleBtn) {
         micToggleBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
-          setMicEnabledState(!isMicEnabled, true);
+          const now = Date.now();
+          if (now - lastMicToggleTs < 220) return;
+          lastMicToggleTs = now;
+          setMicEnabledState(!isMicEnabled, true, true);
         });
       }
 
@@ -18516,9 +18672,8 @@
       }
 
       function beginVoiceCapture() {
-        if (!isMicEnabled) {
-          setMicEnabledState(true, false);
-        }
+        stopWakeWordListener(true);
+        stopActiveVoiceRecognition();
         isVoiceChatActive = true;
         thumbprintBtn.classList.add("listening");
         thumbprintBtn.setAttribute("aria-pressed", "true");
@@ -18544,42 +18699,52 @@
           });
           isVoiceChatActive = false;
           thumbprintBtn.classList.remove("listening");
+          thumbprintBtn.setAttribute("aria-pressed", "false");
           return;
         }
 
         try {
-          if (wakeRecognition) {
-            try { wakeRecognition.stop(); } catch (_) {}
-          }
-          voiceRecognition = new SpeechRec();
-          voiceRecognition.lang = "en-US";
-          voiceRecognition.interimResults = false;
-          voiceRecognition.maxAlternatives = 1;
+          const rec = new SpeechRec();
+          voiceRecognition = rec;
+          rec.lang = "en-US";
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
 
-          voiceRecognition.onresult = (event) => {
+          rec.onresult = (event) => {
             const spoken = (event.results[0]?.[0]?.transcript || "").trim();
             if (spoken) {
               handleGeminiUserPrompt(spoken);
             }
           };
 
-          voiceRecognition.onerror = () => {
+          rec.onerror = (event) => {
+            const errCode = event && event.error ? String(event.error) : "";
             isVoiceChatActive = false;
+            voiceRecognition = null;
             thumbprintBtn.classList.remove("listening");
             thumbprintBtn.setAttribute("aria-pressed", "false");
-            if (isMicEnabled) setTimeout(startWakeWordListener, 800);
+            if (errCode === "not-allowed" || errCode === "service-not-allowed" || errCode === "audio-capture") {
+              setMicEnabledState(false, false, false);
+              showToast("Microphone permission blocked or unavailable", 2000);
+            }
           };
 
-          voiceRecognition.onend = () => {
+          rec.onend = () => {
+            if (voiceRecognition !== rec) return;
             isVoiceChatActive = false;
+            voiceRecognition = null;
             thumbprintBtn.classList.remove("listening");
             thumbprintBtn.setAttribute("aria-pressed", "false");
-            if (isMicEnabled) setTimeout(startWakeWordListener, 800);
+            if (isMicEnabled && !wakeManualStop && wakeErrorCount < 4) {
+              clearWakeRestartTimer();
+              wakeRestartTimer = setTimeout(startWakeWordListener, 1200);
+            }
           };
 
-          voiceRecognition.start();
+          rec.start();
         } catch (_) {
           isVoiceChatActive = false;
+          voiceRecognition = null;
           thumbprintBtn.classList.remove("listening");
           thumbprintBtn.setAttribute("aria-pressed", "false");
         }
@@ -18634,23 +18799,35 @@
       });
 
       function startWakeWordListener() {
-        if (!SpeechRec || !isMicEnabled || isVoiceChatActive) return;
+        if (!SpeechRec || !isMicEnabled || isVoiceChatActive || wakeIsRunning) return;
+        clearWakeRestartTimer();
         try {
-          wakeRecognition = new SpeechRec();
-          wakeRecognition.lang = "en-US";
-          wakeRecognition.continuous = true;
-          wakeRecognition.interimResults = true;
+          const rec = new SpeechRec();
+          wakeRecognition = rec;
+          wakeIsRunning = true;
+          wakeManualStop = false;
+          rec.lang = "en-US";
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.maxAlternatives = 1;
 
-          wakeRecognition.onresult = (event) => {
+          rec.onstart = () => {
+            if (wakeRecognition !== rec) return;
+            wakeErrorCount = 0;
+            syncMicButtonUI();
+          };
+
+          rec.onresult = (event) => {
+            if (wakeRecognition !== rec || !isMicEnabled) return;
             for (let i = event.resultIndex; i < event.results.length; i++) {
               const transcript = (event.results[i][0]?.transcript || "").toLowerCase();
               if (/\b(mic off|microphone off|mute mic)\b/.test(transcript)) {
-                setMicEnabledState(false, true);
+                setMicEnabledState(false, true, false);
                 return;
               }
               if (transcript.includes("hi gemini") || transcript.includes("hey gemini")) {
                 isVoiceChatActive = true;
-                try { wakeRecognition.stop(); } catch (_) {}
+                stopWakeWordListener(true);
                 const greeting = "Hi! I'm listening—what can I do for you?";
                 latestGeminiReply = greeting;
                 openGeminiChatBubble({
@@ -18667,18 +18844,43 @@
             }
           };
 
-          wakeRecognition.onend = () => {
-            if (isMicEnabled && !isVoiceChatActive) {
-              setTimeout(startWakeWordListener, 1200);
+          rec.onerror = (event) => {
+            if (wakeRecognition !== rec) return;
+            const errCode = event && event.error ? String(event.error) : "";
+            if (errCode === "not-allowed" || errCode === "service-not-allowed" || errCode === "audio-capture") {
+              setMicEnabledState(false, false, false);
+              showToast("Microphone permission denied or unavailable", 2000);
+              return;
+            }
+            if (errCode === "aborted" && wakeManualStop) return;
+            if (errCode !== "no-speech") {
+              wakeErrorCount += 1;
+              if (wakeErrorCount >= 4) {
+                setMicEnabledState(false, false, false);
+                showToast("Mic paused after repeated errors — tap mic to retry", 2200);
+              }
             }
           };
 
-          wakeRecognition.start();
-        } catch (_) {}
+          rec.onend = () => {
+            if (wakeRecognition !== rec) return;
+            wakeIsRunning = false;
+            wakeRecognition = null;
+            if (isMicEnabled && !isVoiceChatActive && !wakeManualStop && wakeErrorCount < 4) {
+              clearWakeRestartTimer();
+              wakeRestartTimer = setTimeout(startWakeWordListener, 1600);
+            }
+          };
+
+          rec.start();
+        } catch (_) {
+          wakeIsRunning = false;
+          wakeRecognition = null;
+        }
       }
 
+      // Command-only: NEVER start the microphone automatically when the webapp is accessed
       syncMicButtonUI();
-      startWakeWordListener();
     }
 
     /* =========================================================================
@@ -21048,11 +21250,12 @@
             }
           });
 
-        let initialRole = "admin";
+        let initialRole = "player";
         try {
-          const urlRole = new URLSearchParams(window.location.search).get("role");
-          if (urlRole === "admin" || urlRole === "player") {
-            initialRole = urlRole;
+          const savedRole = localStorage.getItem(ROLE_STORAGE_KEY);
+          const hasAdminPin = Boolean(localStorage.getItem("glasskit_admin_pin_hash_v1"));
+          if (savedRole === "admin" && hasAdminPin) {
+            initialRole = "admin";
           }
         } catch (_) {}
         applyUserRole(initialRole, true);
@@ -21736,10 +21939,12 @@
         if (btnSettingsLogout) {
           btnSettingsLogout.addEventListener("click", () => {
             savePortalSession(null);
+            applyUserRole("player", true);
+            if (typeof window.syncAdminAccessUI === "function") window.syncAdminAccessUI();
             closeAllPanels();
             setVinylTabOpen(false);
             updateFooterActiveTab("home");
-            showToast("Logged out — returning to portal", 1600);
+            showToast("Logged out — Admin Mode locked", 1600);
             startPortalVinylLoader();
           });
         }
@@ -22720,11 +22925,20 @@
     const homeDirTotalBadge = document.getElementById("home-dir-total-badge");
     const btnImportPickCsv = document.getElementById("btn-import-pick-csv");
     const btnImportExportCsv = document.getElementById("btn-import-export-csv");
+    const btnImportSearchAmapiano = document.getElementById("btn-import-search-amapiano");
+    const btnImportUploadCsvAudio = document.getElementById("btn-import-upload-csv-audio");
+    const importDiscoverStatus = document.getElementById("import-discover-status");
+    const importDiscoverResults = document.getElementById("import-discover-results");
 
     function setHomeDiscoverStatus(msg, type = "") {
-      if (!homeDiscoverStatus) return;
-      homeDiscoverStatus.textContent = msg || "";
-      homeDiscoverStatus.className = "stream-status" + (type ? ` ${type}` : "");
+      if (homeDiscoverStatus) {
+        homeDiscoverStatus.textContent = msg || "";
+        homeDiscoverStatus.className = "stream-status" + (type ? ` ${type}` : "");
+      }
+      if (importDiscoverStatus) {
+        importDiscoverStatus.textContent = msg || "";
+        importDiscoverStatus.className = "stream-status" + (type ? ` ${type}` : "");
+      }
     }
 
     function parseCsvRowsClient(csvText) {
@@ -22834,6 +23048,85 @@
       return s;
     }
 
+    const USER_IMPORT_TRACKS_KEY = "glasskit_user_imported_tracks_v1";
+
+    function getActiveUserStorageKey() {
+      try {
+        const sess = JSON.parse(localStorage.getItem("glasskit_portal_session_v1") || "null");
+        if (sess && (sess.email || sess.name)) {
+          return `usr_${String(sess.email || sess.name).trim().toLowerCase()}`;
+        }
+      } catch (_) {}
+      return "usr_guest_default";
+    }
+
+    function loadUserImportedTracksStore() {
+      try {
+        const raw = localStorage.getItem(USER_IMPORT_TRACKS_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        const key = getActiveUserStorageKey();
+        return Array.isArray(all[key]) ? all[key] : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveUserImportedTracksStore(userTracks) {
+      try {
+        const raw = localStorage.getItem(USER_IMPORT_TRACKS_KEY);
+        const all = raw ? JSON.parse(raw) : {};
+        const key = getActiveUserStorageKey();
+        all[key] = Array.isArray(userTracks) ? userTracks : [];
+        localStorage.setItem(USER_IMPORT_TRACKS_KEY, JSON.stringify(all));
+      } catch (_) {}
+    }
+
+    function renderUserVerticalDocker() {
+      const listEl = document.getElementById("vld-track-list");
+      if (!listEl) return;
+      const userTracks = loadUserImportedTracksStore();
+      listEl.innerHTML = "";
+      if (!userTracks.length) {
+        listEl.innerHTML = `<div class="vld-empty">No imported audios yet. Your user-isolated imported songs will appear here with album art and titles.</div>`;
+        return;
+      }
+      userTracks.forEach((t) => {
+        const row = document.createElement("div");
+        row.className = "vld-track-row";
+        const art = document.createElement("div");
+        art.className = "vld-art";
+        if (t.albumArtUrl && /^https?:\/\/|^data:image\//i.test(t.albumArtUrl)) {
+          art.style.backgroundImage = `url("${String(t.albumArtUrl).replace(/"/g, "&quot;")}")`;
+        } else {
+          art.textContent = "♪";
+        }
+        const meta = document.createElement("div");
+        meta.className = "vld-meta";
+        const title = document.createElement("div");
+        title.className = "vld-title";
+        title.textContent = t.title || "Untitled";
+        const sub = document.createElement("div");
+        sub.className = "vld-sub";
+        sub.textContent = [t.artist || "Artist", t.genre || "General"].filter(Boolean).join(" • ");
+        meta.appendChild(title);
+        meta.appendChild(sub);
+        row.appendChild(art);
+        row.appendChild(meta);
+        row.addEventListener("click", () => {
+          const liveIdx = playlist.findIndex((p) => p.url === t.url || (p.dbId && p.dbId === t.dbId));
+          if (liveIdx >= 0) {
+            loadTrack(liveIdx, true);
+          } else {
+            addPlaylistTrackAndPersist(t, { kind: "user_import", title: t.title, artist: t.artist, streamUrl: t.url }, true);
+          }
+          const drawer = document.getElementById("vld-drawer");
+          if (drawer) drawer.classList.remove("is-open");
+        });
+        listEl.appendChild(row);
+      });
+    }
+    window.renderUserVerticalDocker = renderUserVerticalDocker;
+
     function addExtractedItemsToCatalogue(items, autoPlayFirst = false) {
       if (!Array.isArray(items) || !items.length) return 0;
       let addedCount = 0;
@@ -22918,6 +23211,16 @@
 
       if (addedCount > 0) {
         autoArrangeCatalogue({ sortMode: activeDirectorySort, notify: false });
+        const userTracks = loadUserImportedTracksStore();
+        playlist.forEach((p) => {
+          if (!userTracks.some((ut) => ut.url === p.url || (ut.dbId && ut.dbId === p.dbId))) {
+            userTracks.unshift(p);
+          }
+        });
+        saveUserImportedTracksStore(userTracks);
+        if (typeof renderUserVerticalDocker === "function") {
+          renderUserVerticalDocker();
+        }
         if (autoPlayFirst && firstPlayableTrack) {
           const playIdx = playlist.indexOf(firstPlayableTrack);
           if (playIdx >= 0) loadTrack(playIdx, true);
@@ -23076,6 +23379,43 @@
         row.appendChild(acts);
         homeDiscoverResultsList.appendChild(row);
       });
+
+      if (importDiscoverResults) {
+        importDiscoverResults.innerHTML = "";
+        lastDiscoveredItems.slice(0, 8).forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "home-discover-item-row";
+          const meta = document.createElement("div");
+          meta.className = "home-discover-item-meta";
+          const tDiv = document.createElement("div");
+          tDiv.className = "home-discover-item-title";
+          tDiv.textContent = item.title || "Untitled";
+          const sDiv = document.createElement("div");
+          sDiv.className = "home-discover-item-sub";
+          const bits = [item.artist, item.genre, item.releaseYear, item.playable ? (item.format || "AUDIO") : (item.format || "LINK")].filter(Boolean);
+          sDiv.textContent = bits.join(" • ");
+          meta.appendChild(tDiv);
+          meta.appendChild(sDiv);
+
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "home-dir-mini-btn";
+          addBtn.textContent = item.playable ? "+ Play" : "+ Save";
+          addBtn.addEventListener("click", () => {
+            const count = addExtractedItemsToCatalogue([item], Boolean(item.playable));
+            if (count > 0) {
+              setHomeDiscoverStatus(`Added "${item.title}" (${item.genre || "General"}) to library.`, "info");
+              addBtn.textContent = "✓ Added";
+              addBtn.disabled = true;
+            } else {
+              showToast("Already in library", 1600);
+            }
+          });
+          row.appendChild(meta);
+          row.appendChild(addBtn);
+          importDiscoverResults.appendChild(row);
+        });
+      }
     }
 
     async function extractFromPublicUrl(rawUrl, silent = false) {
@@ -23219,7 +23559,7 @@
                 <td class="col-art"><div class="home-recent-album-pic">♪</div></td>
                 <td class="col-title">
                   <div class="home-recent-track-title">No Recently Added Audio</div>
-                  <div class="home-recent-track-sub">Import tracks or search Google below to populate slideshow</div>
+                  <div class="home-recent-track-sub">Open Import to add tracks to your slideshow</div>
                 </td>
                 <td class="col-action"><span class="home-recent-play-pill">Add</span></td>
               </tr>
@@ -23227,8 +23567,7 @@
           </table>
         `;
         emptySlide.addEventListener("click", () => {
-          const inp = document.getElementById("home-discover-input");
-          if (inp) inp.focus();
+          openPanel("panel-import");
         });
         homeRecentSlideTrack.appendChild(emptySlide);
         if (homeRecentSlideCounter) homeRecentSlideCounter.textContent = "0 / 0";
@@ -23361,29 +23700,7 @@
       if (!filtered.length) {
         const emptyBox = document.createElement("div");
         emptyBox.className = "home-dir-empty";
-        emptyBox.innerHTML = `
-          <div>Your homepage musical directory is ready. Search Google for genres &amp; releases, extract an audio/CSV link, or import audio files.</div>
-        `;
-        const quickRow = document.createElement("div");
-        quickRow.className = "home-dir-header-actions";
-        const b1 = document.createElement("button");
-        b1.type = "button";
-        b1.className = "home-dir-mini-btn";
-        b1.textContent = "Search Amapiano / Electronic";
-        b1.addEventListener("click", () => {
-          if (homeDiscoverInput) homeDiscoverInput.value = "Electronic & Amapiano open access MP3 releases";
-          runGoogleMusicDiscovery("Electronic & Amapiano open access MP3 releases");
-        });
-        const b2 = document.createElement("button");
-        b2.type = "button";
-        b2.className = "home-dir-mini-btn";
-        b2.textContent = "Upload CSV / Audio";
-        b2.addEventListener("click", () => {
-          if (homeCsvAudioInput) homeCsvAudioInput.click();
-        });
-        quickRow.appendChild(b1);
-        quickRow.appendChild(b2);
-        emptyBox.appendChild(quickRow);
+        emptyBox.textContent = "No audio tracks yet.";
         homeDirectoryGroupsEl.appendChild(emptyBox);
         return;
       }
@@ -23565,7 +23882,8 @@
 
     function ensureExtractorAdminMode() {
       if (currentUserRole !== "admin") {
-        setHomeDiscoverStatus("Google & Filelist Extractor is only available in Admin Mode.", "error");
+        setHomeDiscoverStatus("Admin-only feature. Unlock Admin Mode in Settings.", "error");
+        showToast("Admin access required", 1800);
         return false;
       }
       return true;
@@ -23611,6 +23929,7 @@
 
     if (btnHomeScanLinks) {
       btnHomeScanLinks.addEventListener("click", async () => {
+        if (!ensureExtractorAdminMode()) return;
         if (!lastDiscoveredItems.length) return;
         btnHomeScanLinks.disabled = true;
         setHomeDiscoverStatus("Scanning discovered links for direct MP3/WAV/OGG/CSV files...", "info");
@@ -23650,6 +23969,7 @@
 
     if (btnHomeAddAllDiscovered) {
       btnHomeAddAllDiscovered.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
         const count = addExtractedItemsToCatalogue(lastDiscoveredItems, true);
         if (count > 0) {
           setHomeDiscoverStatus(`Uploaded & auto-arranged ${count} item${count === 1 ? "" : "s"} into your catalogue.`, "info");
@@ -23668,6 +23988,7 @@
 
     if (btnHomeAutoArrange) {
       btnHomeAutoArrange.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
         autoArrangeCatalogue({ sortMode: activeDirectorySort, notify: true });
       });
     }
@@ -23684,6 +24005,10 @@
         homeCsvAudioInput.click();
       });
       homeCsvAudioInput.addEventListener("change", async (e) => {
+        if (!ensureExtractorAdminMode()) {
+          e.target.value = "";
+          return;
+        }
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
         const csvFiles = files.filter((f) => /\.csv$/i.test(f.name) || /csv/i.test(f.type || ""));
@@ -23710,18 +24035,153 @@
     }
 
     if (btnHomeExportCsv) {
-      btnHomeExportCsv.addEventListener("click", exportCatalogueCsv);
+      btnHomeExportCsv.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        exportCatalogueCsv();
+      });
     }
 
     if (btnImportPickCsv && homeCsvAudioInput) {
-      btnImportPickCsv.addEventListener("click", () => homeCsvAudioInput.click());
+      btnImportPickCsv.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        homeCsvAudioInput.click();
+      });
     }
 
     if (btnImportExportCsv) {
-      btnImportExportCsv.addEventListener("click", exportCatalogueCsv);
+      btnImportExportCsv.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        exportCatalogueCsv();
+      });
+    }
+
+    if (btnImportSearchAmapiano) {
+      btnImportSearchAmapiano.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        if (homeDiscoverInput) homeDiscoverInput.value = "Electronic & Amapiano open access MP3 releases";
+        runGoogleMusicDiscovery("Electronic & Amapiano open access MP3 releases");
+      });
+    }
+
+    if (btnImportUploadCsvAudio && homeCsvAudioInput) {
+      btnImportUploadCsvAudio.addEventListener("click", () => {
+        if (!ensureExtractorAdminMode()) return;
+        homeCsvAudioInput.click();
+      });
     }
 
     renderHomeMusicDirectory();
+
+    /* =========================================================================
+       Admin Mode Access Control (PIN-protected, locked by default)
+       ========================================================================= */
+    (function initAdminAccessControl() {
+      const ADMIN_PIN_HASH_KEY = "glasskit_admin_pin_hash_v1";
+      const ADMIN_PIN_SALT_KEY = "glasskit_admin_pin_salt_v1";
+      const form = document.getElementById("admin-access-form");
+      const pinInput = document.getElementById("admin-pin-input");
+      const btnUnlock = document.getElementById("btn-admin-unlock");
+      const btnLock = document.getElementById("btn-admin-lock");
+      const badge = document.getElementById("admin-access-badge");
+      const note = document.getElementById("admin-access-note");
+
+      async function hashPin(pin, salt) {
+        const raw = `${salt}:${pin}`;
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const bytes = new TextEncoder().encode(raw);
+            const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+            return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+          } catch (_) {}
+        }
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          h ^= raw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      function setNote(text, isErr = false) {
+        if (!note) return;
+        note.textContent = text;
+        note.classList.toggle("error", isErr);
+      }
+
+      function syncAdminAccessUI() {
+        let hasPin = false;
+        try { hasPin = Boolean(localStorage.getItem(ADMIN_PIN_HASH_KEY)); } catch (_) {}
+        const unlocked = currentUserRole === "admin";
+        if (badge) {
+          badge.textContent = unlocked ? "Admin Mode" : "Player Mode";
+          badge.classList.toggle("is-unlocked", unlocked);
+        }
+        if (btnLock) btnLock.style.display = unlocked ? "inline-flex" : "none";
+        if (btnUnlock) {
+          btnUnlock.style.display = unlocked ? "none" : "inline-flex";
+          btnUnlock.textContent = hasPin ? "Unlock" : "Set PIN";
+        }
+        if (pinInput) {
+          pinInput.style.display = unlocked ? "none" : "block";
+          pinInput.placeholder = hasPin ? "Enter Admin PIN" : "Create Admin PIN (4+ chars)";
+        }
+      }
+      window.syncAdminAccessUI = syncAdminAccessUI;
+
+      if (form) {
+        form.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const pin = (pinInput ? pinInput.value : "").trim();
+          if (pin.length < 4) {
+            setNote("PIN must be at least 4 characters.", true);
+            return;
+          }
+          let savedHash = "";
+          let savedSalt = "";
+          try {
+            savedHash = localStorage.getItem(ADMIN_PIN_HASH_KEY) || "";
+            savedSalt = localStorage.getItem(ADMIN_PIN_SALT_KEY) || "";
+          } catch (_) {}
+          if (!savedHash) {
+            const salt = Math.random().toString(36).slice(2, 12);
+            const hashed = await hashPin(pin, salt);
+            try {
+              localStorage.setItem(ADMIN_PIN_SALT_KEY, salt);
+              localStorage.setItem(ADMIN_PIN_HASH_KEY, hashed);
+            } catch (_) {}
+            if (pinInput) pinInput.value = "";
+            applyUserRole("admin", true);
+            syncAdminAccessUI();
+            setNote("Admin PIN created. Admin-only items are now unlocked.", false);
+            showToast("Admin Mode Unlocked", 1800);
+          } else {
+            const attempt = await hashPin(pin, savedSalt || "hnh");
+            if (attempt !== savedHash) {
+              if (pinInput) pinInput.value = "";
+              setNote("Incorrect Admin PIN. Access denied.", true);
+              showToast("Incorrect Admin PIN", 1600);
+              return;
+            }
+            if (pinInput) pinInput.value = "";
+            applyUserRole("admin", true);
+            syncAdminAccessUI();
+            setNote("Admin Mode unlocked. Extractor & admin items are visible.", false);
+            showToast("Admin Mode Unlocked", 1800);
+          }
+        });
+      }
+
+      if (btnLock) {
+        btnLock.addEventListener("click", () => {
+          applyUserRole("player", true);
+          syncAdminAccessUI();
+          setNote("Admin Mode locked. Admin-only items are now hidden.", false);
+          showToast("Admin Mode Locked", 1600);
+        });
+      }
+
+      syncAdminAccessUI();
+    })();
 
     /* =========================================================================
        System EQ Software Bridge, External Audio Capture & Status-Bar Sync
@@ -24301,13 +24761,7 @@
       syncMediaSessionState();
       refreshOutputDevices();
 
-      // Pop status-bar activation prompt on startup if not previously permitted or dismissed
-      const notifNeedsPrompt = ("Notification" in window) && Notification.permission === "default";
-      if (!prefs.bannerDismissed && (!prefs.activated || notifNeedsPrompt)) {
-        setTimeout(() => {
-          showStatusBanner("Activate System EQ & Audio Sync", "Allow status-bar controls & sync playing audio with EQ");
-        }, 1400);
-      }
+      // Command-only: show status-bar permission prompt when user clicks "Status Prompt" or "Allow & Activate"
     })();
   </script>
 </body>
